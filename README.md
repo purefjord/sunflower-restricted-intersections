@@ -4,7 +4,7 @@
 
 Research notes, **Lean 4 / Mathlib machine-checked proofs** of the four headline theorems, explicit constructions, and reproducible finite verification scripts investigating **restricted-intersection sunflower-free set families** ($M_r(k, d)$) and **overlap-moment criteria**, motivated by **Erdős Problem #20** (the Erdős–Rado Sunflower Conjecture).
 
-> **Status & Provenance:** These notes **do not settle Erdős Problem #20**, nor the general cap-four quadratic conjecture $M_3(k,4) = O(k^2)$. The four headline results below are formally machine-checked in Lean 4 (`lean/`, zero `sorry`, standard axioms only). This work was developed with substantial AI assistance (ChatGPT/Codex and Gemini) in exploration, calculation, formalization, and exposition; independent expert review and full literature-priority verification remain open.
+> **Status & Provenance:** On November 24, 2026, OpenAI released a Lean-formalized preprint ([*An exponential bound for sunflowers*](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf)) proving the unrestricted fixed-petal bound $S_r(k) \le C_r^k$ (Erdős Problem #20). That result does **not** address the fixed-cap polynomial regime $M_r(k, d)$ studied here (such as $M_r(k,3) = \Theta_r(k^2)$, $M_3(k,8) = \Omega(k^3)$, $M_3(k,D_m) = \Omega_m(k^m)$, or the open superquadratic threshold $d \in \{4,5,6,7,8\}$ and cap-four quadratic question $M_3(k,4) = O(k^2)$), and it combines directly with our recurring-pair theorem to yield $N \le 4(r-1)^2 k^2 C_r^{2 w_1}$. The four headline results below are formally machine-checked in Lean 4 (`lean/`, zero `sorry`, standard axioms only). This work was developed with substantial AI assistance (ChatGPT/Codex and Gemini) in exploration, calculation, formalization, and exposition; independent expert review and full literature-priority verification remain open.
 
 > **Start Here (Standalone Paper):** For a concise, self-contained presentation of the core unconditional theorems (cap-three quadratic ceiling, cap-two quadratic lower bound, binary cubic cap-eight construction, arbitrary polynomial-degree lower bounds, and the cap-free recurring-pair reduction), see [`papers/restricted_intersection_sunflowers.tex`](papers/restricted_intersection_sunflowers.tex) (compiled PDFs are also uploaded automatically as the `compiled-papers` artifact on each [CI run](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml)).
 
@@ -50,14 +50,14 @@ Contained in [`papers/erdos20_research_record.pdf`](papers/erdos20_research_reco
   * Unique balanced bipartite point-link graphon (density $0$ within sides, $2/3$ across) for typical point links in any hypothetical superquadratic cap-four family (PDF pp. 20–22; Markdown).
   * **Two-orbit quadratic theorem:** Any cap-four 3-sunflower-free family whose ground-permutation symmetry group has at most two orbits on unordered pairs of distinct sets satisfies $n = O(k^2)$, via canonical eigenvector bipartitions and the Graham–Pollak theorem (Markdown).
   * Multiplicity bound $N = O\bigl(k^2(1 + \sqrt{D})\bigr)$ where $D$ bounds the number of distinct four-point intersections containing any ground pair (PDF p. 45; Markdown).
-* **Cap-free reductions of Erdős Problem #20 (all $r \ge 3$):**
+* **Cap-free recurring-pair bounds (all $r \ge 3$):**
   * **Recurring-pair clique bound:** If $w_L$ is the largest subset inside one row whose every pair appears in more than $L$ rows, then
 
     $$
     N \le 4 L k^2 \bigl((r-1)S_r(w_L) + \frac{1}{4}\bigr)^2
     $$
 
-    (PDF pp. 55–56), unconditionally giving $N \le 4(r-1)^2 k^2 [Cr\log(w_1+1)]^{2w_1}$ and showing Problem #20 is equivalent to $N \le k^2 B_r^{w_1}$.
+    (PDF pp. 55–56), giving $N \le 4(r-1)^2 k^2 [Cr\log(w_1+2)]^{2w_1}$ via Bell–Chueluecha–Warnke and $N \le 4(r-1)^2 k^2 C_r^{2 w_1}$ when combined with any constant-base bound $S_r(w) \le C_r^w$ (such as OpenAI's November 2026 preprint).
   * **Cap-free row-marking deletion & incidence-coloring entropy bounds:** PDF pp. 69–71 and Markdown.
 * **Cubic-chart deletion obstructions & forced-mate equidistribution:**
   * Analysis of edited ternary cubic charts $ax^3+bx+c$ (PDF pp. 73–187, including a Deligne Weil II weight-gap bootstrap to constant Weyl-operator norms on pp. 169–171) and characteristic-five forced-mate equidistribution for polynomial trace masks and prime-field coordinate masks of degree $\le 4$ (Markdown).
@@ -66,7 +66,7 @@ Contained in [`papers/erdos20_research_record.pdf`](papers/erdos20_research_reco
 
 Contained in [`overlap-moment-note/`](overlap-moment-note/):
 
-* [`overlap-moment-note/erdos20_review_note.pdf`](overlap-moment-note/erdos20_review_note.pdf) (LaTeX source: [`erdos20_review_note.tex`](overlap-moment-note/erdos20_review_note.tex)): Proves that any probability law $\mu$ on distinct sets of size $\ge 2$ avoiding $r$-sunflowers of core size 0 or 1 with $\mathbb{E}\lvert A\cap B\rvert \le 1$ and $\mathrm{Var}(\lvert A\cap B\rvert) \le \mathbb{E}\lvert A\cap B\rvert$ must have a ground point of frequency $> q_r^{\ast}$ ($q_3^{\ast} = 1/288$). Explicitly states the unproved extraction target ("Missing theorem E") and proves it is conjecture-strength.
+* [`overlap-moment-note/erdos20_review_note.pdf`](overlap-moment-note/erdos20_review_note.pdf) (LaTeX source: [`erdos20_review_note.tex`](overlap-moment-note/erdos20_review_note.tex)): Proves that any probability law $\mu$ on distinct sets of size $\ge 2$ avoiding $r$-sunflowers of core size 0 or 1 with $\mathbb{E}\lvert A\cap B\rvert \le 1$ and $\mathrm{Var}(\lvert A\cap B\rvert) \le \mathbb{E}\lvert A\cap B\rvert$ must have a ground point of frequency $> q_r^{\ast}$ ($q_3^{\ast} = 1/288$). *(Note: Its accompanying extraction target "Missing theorem E" becomes vacuous under a constant-base bound $S_r(k) \le C_r^k$ such as OpenAI's November 2026 preprint, so this note is kept solely as a standalone companion record of the moment criterion.)*
 
 ---
 

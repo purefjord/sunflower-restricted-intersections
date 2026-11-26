@@ -57,7 +57,7 @@ Let $M_r(k,d)$ denote the maximum cardinality of an $r$-sunflower-free family of
   \[
     |\F| \le 4 L k^2 \left((r-1) S_r(w_L) + \frac{L-1}{4L}\right)^2,
   \]
-  where $S_r(w)$ is the unrestricted $w$-uniform $r$-sunflower-free maximum. For $L=1$, $|\F| \le 4k^2((r-1)S_r(w_1))^2$, reducing the Erd\H{o}s--Rado sunflower conjecture for fixed $r$ to bounding $|\F| \le k^2 B_r^{w_1}$.
+  where $S_r(w)$ is the unrestricted $w$-uniform $r$-sunflower-free maximum. For $L=1$, $|\F| \le 4k^2((r-1)S_r(w_1))^2$, which upgrades any exponential bound $S_r(w) \le C_r^w$ to a bound exponential in $w_1$ rather than $k$ (and is conversely equivalent to constant-base bounds in $k$).
 \end{enumerate}
 The cap-three upper bound, the binary cubic cap-eight construction, and the recurring-pair bound are formally machine-checked in Lean~4 / Mathlib with zero \texttt{sorry} and standard axioms only.
 \end{abstract}
@@ -69,7 +69,7 @@ The cap-three upper bound, the binary cubic cap-eight construction, and the recu
 
 A collection of $r$ distinct finite sets $A_1,\dots,A_r$ is an \emph{$r$-sunflower} (or \emph{$\Delta$-system}) with \emph{core} $K$ if $A_i \cap A_j = K$ for all $1 \le i < j \le r$. The empty core $K = \emptyset$ is permitted, so $r$ pairwise disjoint sets form an $r$-sunflower. A family $\F$ of finite sets is \emph{$r$-sunflower-free} if it contains no $r$-sunflower.
 
-Let $S_r(k)$ denote the maximum cardinality of an $r$-sunflower-free $k$-uniform family (a family of distinct $k$-element sets). Erd\H{o}s and Rado~\cite{erdosrado1960} proved $S_r(k) \le k!(r-1)^k$ and conjectured that for each fixed $r \ge 3$ there is a constant $C_r$ such that $S_r(k) \le C_r^k$ for all $k \ge 1$ (Erd\H{o}s Problem~\#20). In a landmark breakthrough, Alweiss, Lovett, Wu, and Zhang~\cite{alwz2021} introduced the spread method to obtain $(C r \log k \log\log k)^k$, subsequently sharpened by Rao~\cite{rao2020} and by Bell, Chueluecha, and Warnke~\cite{bcw2021} to $S_r(k) \le (C r \log(k+1))^k$. Recent preprints have also settled the constant-base bound under bounded VC-dimension~\cite{ge2026,shangguan2026} and studied explicit recursive lower-bound constructions~\cite{axante2026}. The unrestricted conjecture remains open even for $r=3$.
+Let $S_r(k)$ denote the maximum cardinality of an $r$-sunflower-free $k$-uniform family (a family of distinct $k$-element sets). Erd\H{o}s and Rado~\cite{erdosrado1960} proved $S_r(k) \le k!(r-1)^k$ and conjectured that for each fixed $r \ge 3$ there is a constant $C_r$ such that $S_r(k) \le C_r^k$ for all $k \ge 1$ (Erd\H{o}s Problem~\#20). In a landmark breakthrough, Alweiss, Lovett, Wu, and Zhang~\cite{alwz2021} introduced the spread method to obtain $(C r \log k \log\log k)^k$, subsequently sharpened by Rao~\cite{rao2020} and by Bell, Chueluecha, and Warnke~\cite{bcw2021} to $S_r(k) \le (C r \log(k+1))^k$. Recent preprints have also settled the constant-base bound under bounded VC-dimension~\cite{ge2026,shangguan2026} and studied explicit recursive lower-bound constructions~\cite{axante2026}. Most recently, a November 2026 preprint and Lean~4 formalization from OpenAI~\cite{openai2026} proves the fixed-petal constant-base bound $S_r(k) \le C_r^k$ (with $\log C_r = O((\log r)^4(\log\log(2r))^{5/2})$ in the manuscript) via the Euclidean geometry of the asymptotic spectrum of tensors. Regardless of exponential bounds in $k$, the polynomial behavior of sunflower-free families under a \emph{fixed} pairwise intersection cap is completely separate and remains largely open.
 
 This paper investigates the closely related \emph{bounded-intersection} extremal function.
 
@@ -143,8 +143,8 @@ In particular, for $L = 1$ (pairs occurring in at least two sets of $\F$),
 \end{equation}
 \end{theorem}
 
-\begin{corollary}[Unconditional bound and equivalence to Erd\H{o}s Problem~\#20]\label{cor:recurring-equiv}
-For fixed $r \ge 3$, combining~\eqref{eq:recurring-L1} with Bell--Chueluecha--Warnke~\cite{bcw2021} gives $|\F| \le 4(r-1)^2 k^2 \bigl(C r \log(w_1 + 2)\bigr)^{2 w_1}$ unconditionally. Moreover, the Erd\H{o}s--Rado sunflower conjecture for fixed $r$ holds if and only if there exists a constant $B_r > 0$ such that every $r$-sunflower-free family $\F$ of sets of size at most $k$ satisfies $|\F| \le k^2 B_r^{w_1(\F)}$.
+\begin{corollary}[Sharp $w_1$-dependent bounds and equivalence]\label{cor:recurring-equiv}
+For fixed $r \ge 3$, combining~\eqref{eq:recurring-L1} with Bell--Chueluecha--Warnke~\cite{bcw2021} gives $|\F| \le 4(r-1)^2 k^2 \bigl(C r \log(w_1 + 2)\bigr)^{2 w_1}$, and combining~\eqref{eq:recurring-L1} with any constant-base bound $S_r(w) \le C_r^w$ (such as~\cite{openai2026}) yields $|\F| \le 4(r-1)^2 k^2 C_r^{2 w_1(\F)}$ (exponential in $w_1(\F)$ rather than $k$). Conversely, a bound of the form $|\F| \le k^2 B_r^{w_1(\F)}$ implies $S_r(k) \le (3 B_r)^k$.
 \end{corollary}
 
 \begin{table}[ht]
@@ -169,7 +169,7 @@ Cap-free & --- & Eq.~\eqref{eq:recurring-sharp}--\eqref{eq:recurring-L1} (Thm.~\
 \end{table}
 
 \begin{remark}[Relation to companion notes]
-The covariance identity underlying Theorem~\ref{thm:cap3} (Lemma~\ref{lem:covariance}) also yields a separate tail-free overlap-moment criterion for sunflowers under $\E|A\cap B| \le 1$ and $\Var(|A\cap B|) \le \E|A\cap B|$, documented in a standalone companion note and formalized in \texttt{OverlapMoment.lean}. Because its extraction target is conjecture-strength and logically independent of restricted-intersection bounds, we keep the present paper focused entirely on the unconditional results above.
+The covariance identity underlying Theorem~\ref{thm:cap3} (Lemma~\ref{lem:covariance}) also yields a separate tail-free overlap-moment criterion for sunflowers under $\E|A\cap B| \le 1$ and $\Var(|A\cap B|) \le \E|A\cap B|$, documented in a standalone companion note and formalized in \texttt{OverlapMoment.lean}. Because its associated extraction target (``Missing theorem~E'') is logically independent of restricted-intersection bounds---and becomes vacuous under a constant-base bound $S_r(k) \le C_r^k$ such as~\cite{openai2026}---we keep the present paper focused entirely on the unconditional results above.
 \end{remark}
 
 %=============================================================================
@@ -675,7 +675,7 @@ which is~\eqref{eq:recurring-sharp}. Setting $L = 1$ eliminates the term $(L-1)/
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:recurring-equiv}]
-Bell, Chueluecha, and Warnke~\cite{bcw2021} give $S_r(w) \le (C r \log(w+2))^w$ for an absolute constant $C$, which plugged into~\eqref{eq:recurring-L1} yields the unconditional bound. If the Erd\H{o}s--Rado conjecture holds with $S_r(w) \le C_r^w$, then for any family $\F$ containing a nonempty set (so $w_1 \ge 1$),~\eqref{eq:recurring-L1} implies $|\F| \le 4(r-1)^2 k^2 C_r^{2 w_1} \le k^2 B_r^{w_1}$ with $B_r = 4(r-1)^2 C_r^2$ (and if $\F \subseteq \{\emptyset\}$, $|\F| \le 1 \le k^2 B_r^0$). Conversely, since $w_1(\F) \le k$ for every family of sets of size at most $k$ and $k^2 \le 3^k$ for all $k \ge 1$, the bound $|\F| \le k^2 B_r^{w_1(\F)}$ immediately implies $S_r(k) \le k^2 B_r^k \le (3 B_r)^k$.
+Bell, Chueluecha, and Warnke~\cite{bcw2021} give $S_r(w) \le (C r \log(w+2))^w$ for an absolute constant $C$, and any constant-base bound $S_r(w) \le C_r^w$ (such as~\cite{openai2026}) plugs directly into~\eqref{eq:recurring-L1} to yield $|\F| \le 4(r-1)^2 k^2 C_r^{2 w_1(\F)}$ (which is at most $k^2 B_r^{w_1(\F)}$ with $B_r = 4(r-1)^2 C_r^2$ whenever $\F$ contains a nonempty set, so $w_1 \ge 1$, and holds trivially when $\F \subseteq \{\emptyset\}$). Conversely, since $w_1(\F) \le k$ for every family of sets of size at most $k$ and $k^2 \le 3^k$ for all $k \ge 1$, any bound $|\F| \le k^2 B_r^{w_1(\F)}$ immediately implies $S_r(k) \le k^2 B_r^k \le (3 B_r)^k$.
 \end{proof}
 
 %=============================================================================
@@ -714,12 +714,12 @@ Can $D_m$ in Theorem~\ref{thm:poly-degree} be reduced to polynomial (or linear) 
 Does there exist an absolute constant $d$ independent of $r$ such that $M_r(k, d) = \omega(k^2)$ for every fixed $r \ge 3$ (or for $r = 4$), or does the superquadratic threshold cap grow with $r$? Note that Theorem~\ref{thm:cap3} holds for all fixed $r \ge 3$, whereas Theorems~\ref{thm:cap8} and~\ref{thm:poly-degree} forbid $3$-sunflowers only.
 \end{problem}
 
-\begin{problem}[Bounding recurring-pair cliques]\label{prob:w1}
-By Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}, any bound of the form $|\F| \le k^2 B_r^{w_1(\F)}$ settles the Erd\H{o}s--Rado conjecture for fixed $r$. Can spread or structural methods be used to obtain nontrivial savings when $w_1(\F) = o(k)$ or to relate $w_L(\F)$ to Chizewer's large-intersection criterion~\cite[Question~1.7]{chizewer2024}?
+\begin{problem}[Sharpening recurring-pair clique bounds]\label{prob:w1}
+By Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}, combining~\eqref{eq:recurring-L1} with a constant-base bound $S_r(w) \le C_r^w$~\cite{openai2026} forces $|\F| = 2^{o(k)}$ whenever $w_1(\F) = o(k)$. Can the exponent $2 w_1(\F)$ in~\eqref{eq:recurring-L1} be tightened to $w_1(\F)$, or can $w_L(\F)$ be quantitatively linked to the maximum pairwise intersection size (cf.\ Chizewer~\cite[Question~1.7]{chizewer2024})?
 \end{problem}
 
 %=============================================================================
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 
 \bibitem{alwz2021}
 R.~Alweiss, S.~Lovett, K.~Wu, and J.~Zhang,
@@ -763,6 +763,12 @@ U.~Mart\'{\i}nez-Pe\~{n}as,
 \emph{Skew and linearized Reed--Solomon codes and maximum sum rank distance codes over any division ring},
 J.\ Algebra \textbf{504} (2018), 587--612.
 \url{https://arxiv.org/abs/1710.03109}
+
+\bibitem{openai2026}
+OpenAI,
+\emph{An exponential bound for sunflowers},
+OpenAI Math Release preprint and Lean~4 formalization (November 24, 2026).
+\url{https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf}
 
 \bibitem{rao2020}
 A.~Rao,
