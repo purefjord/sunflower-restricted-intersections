@@ -15,8 +15,8 @@ The [`lean/`](lean/) directory contains a complete **Lean 4 (`v4.37.0-rc1`) + Ma
 | Module | Formalized Theorem(s) | Mathematical Statement | Paper Reference |
 | :--- | :--- | :--- | :--- |
 | [`CapThree.lean`](lean/SunflowerCrownJewels/CapThree.lean) | `card_le_of_pairCap_two`, `card_le_of_pairCap_three` | $3\lvert F\rvert \le 4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3+1\bigr)k^2$ for every $r \ge 3$, $k \ge 1$ | PDF pp. 2–3, Eqs. (1)–(6) |
-| [`OverlapMoment.lean`](lean/SunflowerCrownJewels/OverlapMoment.lean) | `weighted_turan`, `exists_frequent_point_three`, `exists_frequent_point_general`, `sunflower_bound_of_missing_theorem_E` | Under $M \le 1$, $\operatorname{Var}(J) \le M$, and no core-$\le 1$ $r$-sunflower, $\exists x,\; p_x > q_r^*$ ($q_3^* = \tfrac{1}{288}$); plus maximal-core reduction from Missing Theorem E | `overlap-moment-note/erdos20_review_note.tex`, Thm. 1, Prop. 2, Thm. 3 |
-| [`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean) | `card_le_recurring_pairs_sharp`, `card_le_recurring_pairs`, `card_le_recurring_pairs_one` | $\lvert F\rvert \le 4Lk^2\bigl((r-1)S_r(w_L)+\tfrac{1}{4}\bigr)^2$ (and $\lvert F\rvert \le 4k^2((r-1)S_r(w_1))^2$ for $L=1$) | PDF pp. 55–56, Eq. (38) |
+| [`OverlapMoment.lean`](lean/SunflowerCrownJewels/OverlapMoment.lean) | `weighted_turan`, `exists_frequent_point_three`, `exists_frequent_point_general`, `sunflower_bound_of_missing_theorem_E` | Under $M \le 1$, $\mathrm{Var}(J) \le M$, and no $r$-sunflower of core size $\le 1$, $\exists x,\, p_x > q_r^{\ast}$ ($q_3^{\ast} = \frac{1}{288}$); plus maximal-core reduction from Missing Theorem E | `overlap-moment-note/erdos20_review_note.tex`, Thm. 1, Prop. 2, Thm. 3 |
+| [`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean) | `card_le_recurring_pairs_sharp`, `card_le_recurring_pairs`, `card_le_recurring_pairs_one` | $\lvert F\rvert \le 4Lk^2\bigl((r-1)S_r(w_L)+\frac{1}{4}\bigr)^2$ (and $\lvert F\rvert \le 4k^2((r-1)S_r(w_1))^2$ for $L=1$) | PDF pp. 55–56, Eq. (38) |
 | [`CubicCapEight.lean`](lean/SunflowerCrownJewels/CubicCapEight.lean) | `exists_cubic_cap_eight_field`, `exists_cubic_cap_eight_pow_two`, `exists_cubic_cap_eight_all_ranks` | Explicit binary-field $\mathbb{F}_{2^m}$ cap-8 $3$-sunflower-free family of size $q^3$, width $6q-4$, and $(k+4)^3 < 12^3 \lvert F\rvert$ for all $k \ge 20$ | PDF pp. 25–27, Eq. (18) |
 
 See [`lean/README.md`](lean/README.md) for build and axiom-verification commands.
@@ -32,7 +32,11 @@ Let $M_r(k, d)$ denote the maximum size of a family of distinct $k$-element sets
 Contained in [`papers/erdos20_research_record.pdf`](papers/erdos20_research_record.pdf) (19–20 Nov 2026, pp. 1–187) and [`papers/quadratic_and_cubic_scales.md`](papers/quadratic_and_cubic_scales.md) (23–26 Nov 2026):
 
 * **Quadratic cap-three bound for all petal counts:** For every fixed $r \ge 3$,
-  $$M_r(k, 3) \le 4^{\binom{r}{2}}\binom{r}{2}\bigl[4(r-1)^3 + 1\bigr]\frac{k^2}{3} = \Theta_r(k^2)$$
+
+  $$
+  M_r(k, 3) \le 4^{\binom{r}{2}}\binom{r}{2}\bigl[4(r-1)^3 + 1\bigr]\frac{k^2}{3} = \Theta_r(k^2)
+  $$
+
   (PDF pp. 2–4, matched by orthogoval projective planes).
 * **Sharp cap-two sunflower density & stability:** When $N/k^2 \to \infty$ at cap 2, three-petal sunflower density satisfies $p_3 \ge \frac{1}{36} - o(1)$, with unique stability around two disjoint triangles on 6 coordinates — while quadratic graphs $az^2 + bz + c$ show the quadratic-scale density bound fails at large petal counts such as $r = 20$ (PDF pp. 4–7, 15).
 * **Superquadratic and arbitrary polynomial-degree lower bounds:**
@@ -46,17 +50,21 @@ Contained in [`papers/erdos20_research_record.pdf`](papers/erdos20_research_reco
   * Multiplicity bound $N = O\bigl(k^2(1 + \sqrt{D})\bigr)$ where $D$ bounds the number of distinct four-point intersections containing any ground pair (PDF p. 45; Markdown).
 * **Cap-free reductions of Erdős Problem #20 (all $r \ge 3$):**
   * **Recurring-pair clique bound:** If $w_L$ is the largest subset inside one row whose every pair appears in more than $L$ rows, then
-    $$N \le 4 L k^2 \bigl((r-1)S_r(w_L) + \tfrac{1}{4}\bigr)^2$$
+
+    $$
+    N \le 4 L k^2 \bigl((r-1)S_r(w_L) + \frac{1}{4}\bigr)^2
+    $$
+
     (PDF pp. 55–56), unconditionally giving $N \le 4(r-1)^2 k^2 [Cr\log(w_1+1)]^{2w_1}$ and showing Problem #20 is equivalent to $N \le k^2 B_r^{w_1}$.
   * **Cap-free row-marking deletion & incidence-coloring entropy bounds:** PDF pp. 69–71 and Markdown.
 * **Cubic-chart deletion obstructions & forced-mate equidistribution:**
-  * Analysis of edited ternary cubic charts $ax^3+bx+c$ (PDF pp. 73–187, including a Deligne Weil II weight-gap bootstrap to constant Weyl-operator norms on pp. 169–171) and characteristic-five forced-mate equidistribution for polynomial trace masks and degree-$\le 4$ prime-field coordinate masks (Markdown).
+  * Analysis of edited ternary cubic charts $ax^3+bx+c$ (PDF pp. 73–187, including a Deligne Weil II weight-gap bootstrap to constant Weyl-operator norms on pp. 169–171) and characteristic-five forced-mate equidistribution for polynomial trace masks and prime-field coordinate masks of degree $\le 4$ (Markdown).
 
 ### 2. Overlap-moment frequent-point criterion (October 2026)
 
 Contained in [`overlap-moment-note/`](overlap-moment-note/):
 
-* [`overlap-moment-note/erdos20_review_note.pdf`](overlap-moment-note/erdos20_review_note.pdf) (LaTeX source: [`erdos20_review_note.tex`](overlap-moment-note/erdos20_review_note.tex)): Proves that any probability law $\mu$ on distinct sets of size $\ge 2$ avoiding $r$-sunflowers of core size 0 or 1 with $\mathbb{E}|A\cap B| \le 1$ and $\operatorname{Var}(|A\cap B|) \le \mathbb{E}|A\cap B|$ must have a ground point of frequency $> q_r^*$ ($q_3^* = 1/288$). Explicitly states the unproved extraction target ("Missing theorem E") and proves it is conjecture-strength.
+* [`overlap-moment-note/erdos20_review_note.pdf`](overlap-moment-note/erdos20_review_note.pdf) (LaTeX source: [`erdos20_review_note.tex`](overlap-moment-note/erdos20_review_note.tex)): Proves that any probability law $\mu$ on distinct sets of size $\ge 2$ avoiding $r$-sunflowers of core size 0 or 1 with $\mathbb{E}\lvert A\cap B\rvert \le 1$ and $\mathrm{Var}(\lvert A\cap B\rvert) \le \mathbb{E}\lvert A\cap B\rvert$ must have a ground point of frequency $> q_r^{\ast}$ ($q_3^{\ast} = 1/288$). Explicitly states the unproved extraction target ("Missing theorem E") and proves it is conjecture-strength.
 
 ---
 
