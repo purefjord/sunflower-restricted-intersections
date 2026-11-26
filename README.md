@@ -2,9 +2,24 @@ Note, I don't know if this is anything, it sat unused in my chatgpt.com library 
 
 # Sunflower-Free Families with Restricted Intersections
 
-Research notes, constructions, and reproducible finite verification scripts investigating **restricted-intersection sunflower-free set families** ($M_r(k, d)$) and **overlap-moment criteria**, motivated by **Erdős Problem #20** (the Erdős–Rado Sunflower Conjecture).
+Research notes, **Lean 4 / Mathlib machine-checked proofs** of the four headline theorems, explicit constructions, and reproducible finite verification scripts investigating **restricted-intersection sunflower-free set families** ($M_r(k, d)$) and **overlap-moment criteria**, motivated by **Erdős Problem #20** (the Erdős–Rado Sunflower Conjecture).
 
-> **Status & Provenance:** These notes **do not settle Erdős Problem #20**, nor the general cap-four quadratic conjecture $M_3(k,4) = O(k^2)$. They were developed with substantial AI assistance (ChatGPT/Codex) for exploration, calculation, verification, and exposition. Independent expert review and full literature-priority verification remain open.
+> **Status & Provenance:** These notes **do not settle Erdős Problem #20**, nor the general cap-four quadratic conjecture $M_3(k,4) = O(k^2)$. The four headline results below are formally machine-checked in Lean 4 (`lean/`, zero `sorry`, standard axioms only). The research notes were developed with substantial AI assistance (ChatGPT/Codex) for exploration, calculation, verification, and exposition; independent expert review and full literature-priority verification remain open.
+
+---
+
+## Lean 4 Formal Verification (Crown Jewels)
+
+The [`lean/`](lean/) directory contains a complete **Lean 4 (`v4.37.0-rc1`) + Mathlib** formalization (`SunflowerCrownJewels`, ~5,100 lines, **0 `sorry`**, **0 custom axioms**, verified via `#print axioms` to depend only on `propext`, `Classical.choice`, and `Quot.sound`) of the four core standalone theorems:
+
+| Module | Formalized Theorem(s) | Mathematical Statement | Paper Reference |
+| :--- | :--- | :--- | :--- |
+| [`CapThree.lean`](lean/SunflowerCrownJewels/CapThree.lean) | `card_le_of_pairCap_two`, `card_le_of_pairCap_three` | $3\lvert F\rvert \le 4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3+1\bigr)k^2$ for every $r \ge 3$, $k \ge 1$ | PDF pp. 2–3, Eqs. (1)–(6) |
+| [`OverlapMoment.lean`](lean/SunflowerCrownJewels/OverlapMoment.lean) | `weighted_turan`, `exists_frequent_point_three`, `exists_frequent_point_general`, `sunflower_bound_of_missing_theorem_E` | Under $M \le 1$, $\operatorname{Var}(J) \le M$, and no core-$\le 1$ $r$-sunflower, $\exists x,\; p_x > q_r^*$ ($q_3^* = \tfrac{1}{288}$); plus maximal-core reduction from Missing Theorem E | `overlap-moment-note/erdos20_review_note.tex`, Thm. 1, Prop. 2, Thm. 3 |
+| [`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean) | `card_le_recurring_pairs_sharp`, `card_le_recurring_pairs`, `card_le_recurring_pairs_one` | $\lvert F\rvert \le 4Lk^2\bigl((r-1)S_r(w_L)+\tfrac{1}{4}\bigr)^2$ (and $\lvert F\rvert \le 4k^2((r-1)S_r(w_1))^2$ for $L=1$) | PDF pp. 55–56, Eq. (38) |
+| [`CubicCapEight.lean`](lean/SunflowerCrownJewels/CubicCapEight.lean) | `exists_cubic_cap_eight_field`, `exists_cubic_cap_eight_pow_two`, `exists_cubic_cap_eight_all_ranks` | Explicit binary-field $\mathbb{F}_{2^m}$ cap-8 $3$-sunflower-free family of size $q^3$, width $6q-4$, and $(k+4)^3 < 12^3 \lvert F\rvert$ for all $k \ge 20$ | PDF pp. 25–27, Eq. (18) |
+
+See [`lean/README.md`](lean/README.md) for build and axiom-verification commands.
 
 ---
 
@@ -49,6 +64,18 @@ Contained in [`overlap-moment-note/`](overlap-moment-note/):
 
 ```text
 .
+├── lean/                                # Lean 4 + Mathlib formalizations of the 4 headline theorems
+│   ├── lakefile.toml                    # Lake project manifest (Mathlib dependency)
+│   ├── lean-toolchain                   # Pinned Lean 4 toolchain (v4.37.0-rc1)
+│   ├── lake-manifest.json               # Exact Mathlib commit lockfile
+│   ├── README.md                        # Lean build & axiom-audit instructions
+│   ├── SunflowerCrownJewels.lean        # Library root module
+│   └── SunflowerCrownJewels/
+│       ├── Basic.lean                   # Shared definitions (IsSunflower, SunflowerFree, PairCap, ...)
+│       ├── CapThree.lean                # M_r(k, 3) = O_r(k^2) for all r >= 3
+│       ├── OverlapMoment.lean           # Weighted Turán, q > 1/288, q > q_r^*, Theorem 3 reduction
+│       ├── RecurringPairs.lean          # Cap-free recurring-pair clique bound (Eq. 38)
+│       └── CubicCapEight.lean           # Explicit F_{2^m} cubic cap-8 construction (M_3(k,8) = Omega(k^3))
 ├── papers/
 │   ├── erdos20_research_record.pdf      # 201-page compiled record (19–20 Nov 2026, numbered pp. 1–187)
 │   └── quadratic_and_cubic_scales.md    # Continuation notes (23–26 Nov 2026)
@@ -71,6 +98,18 @@ Contained in [`overlap-moment-note/`](overlap-moment-note/):
 │   └── ...
 └── archive/
     └── erdos20_capacity_and_ground27.zip # Finite support-30, rank-5 equality-case search archive (19 Oct 2026)
+```
+
+---
+
+## Building the Lean 4 Formalization
+
+Requires [elan](https://github.com/leanprover/elan) (which automatically installs the pinned Lean toolchain from `lean/lean-toolchain`):
+
+```bash
+cd lean
+lake exe cache get   # downloads prebuilt Mathlib .olean files
+lake build           # verifies all four crown-jewel modules (0 sorry)
 ```
 
 ---
@@ -108,5 +147,5 @@ python3 verify_review_note.py
 
 ## License
 
-* **Verification scripts (`scripts/`, `*.py`, `*.js`):** Licensed under the [MIT License](LICENSE).
+* **Lean 4 formalizations & verification scripts (`lean/`, `scripts/`, `*.py`, `*.js`):** Licensed under the [MIT License](LICENSE).
 * **Mathematical notes, TeX sources, and PDFs (`papers/`, `overlap-moment-note/*.pdf`, `*.tex`, `*.md`, `*.txt`):** Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE](LICENSE)).

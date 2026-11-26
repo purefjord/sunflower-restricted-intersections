@@ -13,6 +13,10 @@ venv/
 *.fdb_latexmk
 *.synctex.gz
 
+# Lean 4 / Lake
+lean/.lake/
+.lake/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
