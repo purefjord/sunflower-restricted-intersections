@@ -1,10 +1,12 @@
-Note, I don't know if this is anything, it sat unused in my chatgpt.com library until I downloaded it, showed it to Gemnin 4 Neon today who said I should publish it. So I did.
-
 # Sunflower-Free Families with Restricted Intersections
+
+[![CI](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml/badge.svg)](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml)
 
 Research notes, **Lean 4 / Mathlib machine-checked proofs** of the four headline theorems, explicit constructions, and reproducible finite verification scripts investigating **restricted-intersection sunflower-free set families** ($M_r(k, d)$) and **overlap-moment criteria**, motivated by **Erdős Problem #20** (the Erdős–Rado Sunflower Conjecture).
 
-> **Status & Provenance:** These notes **do not settle Erdős Problem #20**, nor the general cap-four quadratic conjecture $M_3(k,4) = O(k^2)$. The four headline results below are formally machine-checked in Lean 4 (`lean/`, zero `sorry`, standard axioms only). The research notes were developed with substantial AI assistance (ChatGPT/Codex) for exploration, calculation, verification, and exposition; independent expert review and full literature-priority verification remain open.
+> **Status & Provenance:** These notes **do not settle Erdős Problem #20**, nor the general cap-four quadratic conjecture $M_3(k,4) = O(k^2)$. The four headline results below are formally machine-checked in Lean 4 (`lean/`, zero `sorry`, standard axioms only). This work was developed with substantial AI assistance (ChatGPT/Codex and Gemini) in exploration, calculation, formalization, and exposition; independent expert review and full literature-priority verification remain open.
+
+> **Start Here (Standalone Paper):** For a concise, self-contained presentation of the core unconditional theorems (cap-three quadratic ceiling, cap-two quadratic lower bound, binary cubic cap-eight construction, arbitrary polynomial-degree lower bounds, and the cap-free recurring-pair reduction), see [`papers/restricted_intersection_sunflowers.tex`](papers/restricted_intersection_sunflowers.tex) (compiled PDFs are also uploaded automatically as the `compiled-papers` artifact on each [CI run](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml)).
 
 ---
 
@@ -85,8 +87,9 @@ Contained in [`overlap-moment-note/`](overlap-moment-note/):
 │       ├── RecurringPairs.lean          # Cap-free recurring-pair clique bound (Eq. 38)
 │       └── CubicCapEight.lean           # Explicit F_{2^m} cubic cap-8 construction (M_3(k,8) = Omega(k^3))
 ├── papers/
-│   ├── erdos20_research_record.pdf      # 201-page compiled record (19–20 Nov 2026, numbered pp. 1–187)
-│   └── quadratic_and_cubic_scales.md    # Continuation notes (23–26 Nov 2026)
+│   ├── restricted_intersection_sunflowers.tex  # Standalone LaTeX manuscript of the core unconditional theorems
+│   ├── erdos20_research_record.pdf             # 201-page compiled record (19–20 Nov 2026, numbered pp. 1–187)
+│   └── quadratic_and_cubic_scales.md           # Continuation notes (23–26 Nov 2026)
 ├── scripts/                             # Standalone verifiers extracted from quadratic_and_cubic_scales.md
 │   ├── verify_mate_checks.py            # Characteristic-3/5 forced-mate identities (stdlib only)
 │   ├── verify_exceptional_density.py    # Degree-(2p-1) resonance & two-line counts (stdlib only)

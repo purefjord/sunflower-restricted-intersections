@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean 4 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '\r\n' < lean-toolchain)"
+
+      - name: Fetch Mathlib olean cache
+        run: lake exe cache get
+
+      - name: Build SunflowerCrownJewels
+        run: lake build
+
+      - name: Audit axioms (zero sorry, standard axioms only)
+        run: |
+          cat <<'EOF' > /tmp/audit_axioms.lean
+          import SunflowerCrownJewels
+          #print axioms SunflowerCrownJewels.CapThree.card_le_of_pairCap_two
+          #print axioms SunflowerCrownJewels.CapThree.card_le_of_pairCap_three
+          #print axioms SunflowerCrownJewels.OverlapMoment.weighted_turan
+          #print axioms SunflowerCrownJewels.OverlapMoment.exists_frequent_point_three
+          #print axioms SunflowerCrownJewels.OverlapMoment.exists_frequent_point_general
+          #print axioms SunflowerCrownJewels.OverlapMoment.sunflower_bound_of_missing_theorem_E
+          #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_sharp
+          #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs
+          #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one
+          #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_field
+          #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_pow_two
+          #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks
+          EOF
+
+          set -o pipefail
+          lake env lean /tmp/audit_axioms.lean 2>&1 | tee /tmp/axioms.out
+
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          expected = [
+              "SunflowerCrownJewels.CapThree.card_le_of_pairCap_two",
+              "SunflowerCrownJewels.CapThree.card_le_of_pairCap_three",
+              "SunflowerCrownJewels.OverlapMoment.weighted_turan",
+              "SunflowerCrownJewels.OverlapMoment.exists_frequent_point_three",
+              "SunflowerCrownJewels.OverlapMoment.exists_frequent_point_general",
+              "SunflowerCrownJewels.OverlapMoment.sunflower_bound_of_missing_theorem_E",
+              "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_sharp",
+              "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs",
+              "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one",
+              "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_field",
+              "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_pow_two",
+              "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+
+          out = Path("/tmp/axioms.out").read_text(encoding="utf-8")
+          if "sorryAx" in out:
+              sys.exit("FAIL: sorryAx detected in axiom output")
+
+          found = {}
+          for m in re.finditer(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out, re.S):
+              thm = m.group(1)
+              axioms = {a.strip() for a in m.group(2).split(",") if a.strip()}
+              found[thm] = axioms
+          for m in re.finditer(r"'([^']+)' does not depend on any axioms", out):
+              found[m.group(1)] = set()
+
+          missing = [t for t in expected if t not in found]
+          if missing:
+              sys.exit(f"FAIL: missing axiom lines for: {missing}")
+
+          bad = {t: sorted(found[t] - allowed) for t in expected if not found[t] <= allowed}
+          if bad:
+              sys.exit(f"FAIL: disallowed axioms detected: {bad}")
+
+          print(f"PASS: all {len(expected)} theorems depend only on {sorted(allowed)}")
+          PY
+
+  verifiers:
+    name: Python & Node.js Verifiers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install NumPy (for verify_shuffled_cubic_charts.py)
+        run: python3 -m pip install --upgrade pip && pip install numpy
+
+      - name: Run Python verification scripts
+        run: |
+          python3 scripts/verify_mate_checks.py
+          python3 scripts/verify_exceptional_density.py
+          python3 scripts/verify_cubic_cap8.py
+          python3 scripts/verify_four_parameter_stage.py
+          python3 scripts/verify_point_link_triples.py
+          python3 scripts/verify_two_orbit_symmetry.py
+          python3 scripts/verify_shuffled_cubic_charts.py
+
+      - name: Run Node.js verification scripts
+        run: |
+          node scripts/verify_link_extremum.js
+          node scripts/verify_projective_normals.js
+          node scripts/verify_quadratic_survival.js
+
+      - name: Run overlap-moment review verifiers
+        working-directory: overlap-moment-note
+        run: |
+          python3 verify_tail_free.py
+          python3 verify_review_note.py
+
+  latex:
+    name: LaTeX Paper Builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile standalone restricted-intersection paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: restricted_intersection_sunflowers.tex
+          working_directory: papers
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Compile companion overlap-moment review note
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: erdos20_review_note.tex
+          working_directory: overlap-moment-note
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-papers
+          path: |
+            papers/restricted_intersection_sunflowers.pdf
+            overlap-moment-note/erdos20_review_note.pdf
