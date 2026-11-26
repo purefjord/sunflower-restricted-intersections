@@ -1,3 +1,5 @@
+Note, I don't know if this is anything, it sat unused in my chatgpt.com library until I downloaded it, showed it to Gemnin 4 Neon today who said I should publish it. So I did.
+
 # Sunflower-Free Families with Restricted Intersections
 
 Research notes, constructions, and reproducible finite verification scripts investigating **restricted-intersection sunflower-free set families** ($M_r(k, d)$) and **overlap-moment criteria**, motivated by **Erdős Problem #20** (the Erdős–Rado Sunflower Conjecture).
