@@ -3,7 +3,7 @@
 [![CI](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml/badge.svg)](https://github.com/purefjord/sunflower-restricted-intersections/actions/workflows/ci.yml)
 [![Latest PDFs](https://img.shields.io/badge/PDF-latest--papers-blue)](https://github.com/purefjord/sunflower-restricted-intersections/releases/tag/latest-papers)
 
-This repository contains mathematical manuscripts, **Lean 4 / Mathlib machine-checked proofs**, explicit finite-field constructions, and reproducible finite verification scripts studying **restricted-intersection sunflower-free set families** ($M_r(k, d)$) in the fixed-cap, growing-rank regime, together with a cap-free recurring-pair bound and a companion overlap-moment criterion.
+This repository contains mathematical manuscripts, **Lean 4 / Mathlib machine-checked proofs**, explicit finite-field constructions, and reproducible finite verification scripts studying **restricted-intersection sunflower-free set families** ($`M_r(k, d)`$) in the fixed-cap, growing-rank regime, together with a cap-free recurring-pair bound and a companion overlap-moment criterion.
 
 ### Direct PDF Downloads
 
@@ -18,7 +18,7 @@ Compiled automatically by GitHub Actions on every push to `main` (no login requi
 
 * Use the **[manuscript & theorem map](CONTENTS.md)** for a complete catalogue of every result, its Lean formalization, and its finite verifiers.
 * [`preprints/`](preprints/) holds the standalone manuscripts, LaTeX sources, build instructions, and BibTeX blocks:
-  * [`preprints/restricted-intersection-sunflowers/`](preprints/restricted-intersection-sunflowers/) — the main unconditional paper ($M_r(k,3) = \Theta_r(k^2)$, $M_r(k,d) = O_{r,d}(k^{d-1})$, $M_3(k,8) = \Omega(k^3)$, $M_3(k,D_m) = \Omega_m(k^m)$, and the cap-free recurring-pair bound).
+  * [`preprints/restricted-intersection-sunflowers/`](preprints/restricted-intersection-sunflowers/) — the main unconditional paper ($`M_r(k,3) = \Theta_r(k^2)`$, $`M_r(k,d) = O_{r,d}(k^{d-1})`$, $`M_3(k,8) = \Omega(k^3)`$, $`M_3(k,D_m) = \Omega_m(k^m)`$, and the cap-free recurring-pair bound).
   * [`preprints/overlap-moment-criterion/`](preprints/overlap-moment-criterion/) — the standalone October 2026 overlap-moment frequent-point criterion and finite stress checks.
 * [`lean/`](lean/) contains the Lean 4 (`v4.37.0-rc1`) + Mathlib library (`SunflowerCrownJewels`, ~5,100 lines, **0 `sorry`**, audited in CI to depend only on `propext`, `Classical.choice`, and `Quot.sound`) and its machine-readable [formalization catalogue](lean/formalization.yaml).
 * [`scripts/`](scripts/) contains standalone Python and Node.js finite verification scripts ([index](scripts/README.md)).
@@ -28,21 +28,21 @@ Compiled automatically by GitHub Actions on every push to `main` (no login requi
 
 ## Summary of Main Results
 
-Let $M_r(k, d)$ denote the maximum cardinality of an $r$-sunflower-free family of distinct sets of size at most $k$ with all pairwise intersections of size at most $d$ (empty core allowed).
+Let $`M_r(k, d)`$ denote the maximum cardinality of an $`r`$-sunflower-free family of distinct sets of size at most $`k`$ with all pairwise intersections of size at most $`d`$ (empty core allowed).
 
 | Result | Statement | Verification |
 | :--- | :--- | :--- |
-| **Cap-three quadratic ceiling** | $3 M_r(k, 3) \le 4^{\binom{r}{2}} \binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^2 = \Theta_r(k^2)$ for all $r \ge 3$, $k \ge 1$; hence $M_r(k, d) = O_{r,d}(k^{d-1})$ for $d \ge 3$ | Lean 4 ([`CapThree.lean`](lean/SunflowerCrownJewels/CapThree.lean)) |
-| **Cap-eight cubic lower bound** | Explicit $\mathbb{F}_{2^m}$ $(6q-4)$-uniform cap-8 $3$-sunflower-free family of size $q^3$, giving $M_3(k, 8) > \bigl((k+4)/12\bigr)^3$ for all $k \ge 20$; narrows the superquadratic cap threshold to $d \in \{4,5,6,7,8\}$ | Lean 4 ([`CubicCapEight.lean`](lean/SunflowerCrownJewels/CubicCapEight.lean)) |
-| **Arbitrary polynomial degree** | For every fixed $m \ge 2$, an inductive linearized-polynomial construction gives $M_3(k, D_m) = \Omega_m(k^m)$ with $D_m \le (4m)^{m-1}$ and max point frequency $\le 1/q$ | Python checks ([`verify_four_parameter_stage.py`](scripts/verify_four_parameter_stage.py)) |
-| **Cap-free recurring-pair bound** | $\lvert\mathcal{F}\rvert \le 4 L k^2 \bigl((r-1)S_r(w_L) + \frac{L-1}{4L}\bigr)^2$ (and $\lvert\mathcal{F}\rvert \le 4 k^2 ((r-1)S_r(w_1))^2$ for $L=1$), where $w_L$ is the within-set clique number of pairs of codegree $> L$ | Lean 4 ([`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean)) |
-| **Overlap-moment criterion** *(companion)* | Under $\mathbb{E}\lvert A\cap B\rvert \le 1$, $\mathrm{Var}(\lvert A\cap B\rvert) \le \mathbb{E}\lvert A\cap B\rvert$, and no core-$\le 1$ $r$-sunflower, $\max_x p_x > q_r^{\ast}$ ($q_3^{\ast} = 1/288$) | Lean 4 ([`OverlapMoment.lean`](lean/SunflowerCrownJewels/OverlapMoment.lean)) |
+| **Cap-three quadratic ceiling** | $`3 M_r(k, 3) \le 4^{\binom{r}{2}} \binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^2 = \Theta_r(k^2)`$ for all $`r \ge 3`$, $`k \ge 1`$; hence $`M_r(k, d) = O_{r,d}(k^{d-1})`$ for $`d \ge 3`$ | Lean 4 ([`CapThree.lean`](lean/SunflowerCrownJewels/CapThree.lean)) |
+| **Cap-eight cubic lower bound** | Explicit $`\mathbb{F}_{2^m}`$ $`(6q-4)`$-uniform cap-8 $`3`$-sunflower-free family of size $`q^3`$, giving $`M_3(k, 8) > \bigl((k+4)/12\bigr)^3`$ for all $`k \ge 20`$; narrows the superquadratic cap threshold to $`d \in \{4,5,6,7,8\}`$ | Lean 4 ([`CubicCapEight.lean`](lean/SunflowerCrownJewels/CubicCapEight.lean)) |
+| **Arbitrary polynomial degree** | For every fixed $`m \ge 2`$, an inductive linearized-polynomial construction gives $`M_3(k, D_m) = \Omega_m(k^m)`$ with $`D_m \le (4m)^{m-1}`$ and max point frequency $`\le 1/q`$ | Python checks ([`verify_four_parameter_stage.py`](scripts/verify_four_parameter_stage.py)) |
+| **Cap-free recurring-pair bound** | $`\lvert\mathcal{F}\rvert \le 4 L k^2 \bigl((r-1)S_r(w_L) + \frac{L-1}{4L}\bigr)^2`$ (and $`\lvert\mathcal{F}\rvert \le 4 k^2 ((r-1)S_r(w_1))^2`$ for $`L=1`$), where $`w_L`$ is the within-set clique number of pairs of codegree $`> L`$ | Lean 4 ([`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean)) |
+| **Overlap-moment criterion** *(companion)* | Under $`\mathbb{E}\lvert A\cap B\rvert \le 1`$, $`\mathrm{Var}(\lvert A\cap B\rvert) \le \mathbb{E}\lvert A\cap B\rvert`$, and no core-$`\le 1`$ $`r`$-sunflower, $`\max_x p_x > q_r^{\ast}`$ ($`q_3^{\ast} = 1/288`$) | Lean 4 ([`OverlapMoment.lean`](lean/SunflowerCrownJewels/OverlapMoment.lean)) |
 
 ---
 
 ## Scope, Context & Provenance
 
-* **Relation to Erdős Problem #20:** On November 24, 2026, OpenAI released a Lean-formalized preprint ([*An exponential bound for sunflowers*](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf)) proving the unrestricted fixed-petal bound $S_r(k) \le C_r^k$. That exponential bound is orthogonal to the **fixed-cap polynomial regime** $M_r(k, d)$ studied here (the superquadratic threshold $d \in \{4,5,6,7,8\}$, the cap-four quadratic question $M_3(k,4) = O(k^2)$, and the polynomial exponent growth $\alpha(d)$ all remain open). Combining any constant-base bound $S_r(w) \le C_r^w$ with our recurring-pair theorem upgrades it to $\lvert\mathcal{F}\rvert \le 4(r-1)^2 k^2 C_r^{2 w_1}$; meanwhile, the companion note's extraction target ("Missing theorem E") becomes vacuous under $S_r(k) \le C_r^k$.
+* **Relation to Erdős Problem #20:** On November 24, 2026, OpenAI released a Lean-formalized preprint ([*An exponential bound for sunflowers*](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf)) proving the unrestricted fixed-petal bound $`S_r(k) \le C_r^k`$. That exponential bound is orthogonal to the **fixed-cap polynomial regime** $`M_r(k, d)`$ studied here (the superquadratic threshold $`d \in \{4,5,6,7,8\}`$, the cap-four quadratic question $`M_3(k,4) = O(k^2)`$, and the polynomial exponent growth $`\alpha(d)`$ all remain open). Combining any constant-base bound $`S_r(w) \le C_r^w`$ with our recurring-pair theorem upgrades it to $`\lvert\mathcal{F}\rvert \le 4(r-1)^2 k^2 C_r^{2 w_1}`$; meanwhile, the companion note's extraction target ("Missing theorem E") becomes vacuous under $`S_r(k) \le C_r^k`$.
 * **How the results were produced:** The mathematical exploration, constructions, proofs, Lean 4 formalizations, and exposition in this repository were developed with substantial AI assistance (ChatGPT/Codex and Gemini). The formalized theorems in `lean/` are machine-checked by Lean 4 with zero `sorry` and standard axioms only; unformalized results in [`preprints/`](preprints/) and [`archive/`](archive/) have not undergone independent expert peer review. We defer fully to the mathematics community on matters of credit, priority, and concurrent work.
 
 ---
