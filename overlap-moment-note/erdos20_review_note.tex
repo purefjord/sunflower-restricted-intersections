@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{enumitem,fancyhdr,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{RGB}{23,43,66}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Overlap moments and sunflowers}}
+\fancyhead[R]{\small Research review draft}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{target}{Missing theorem E (unproved)}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\qstar}{q_r^*}
+\newcommand{\pageheading}[1]{\section*{\textcolor{ink}{#1}}}
+\begin{document}
+\thispagestyle{empty}
+{\LARGE\bfseries\textcolor{ink}{An overlap-moment criterion\\[4pt]for sunflowers}}\par
+{\large A complete argument and its extraction gap}\par
+19 October 2026 \quad\textbar\quad Prepared for independent mathematical review
+
+\pageheading{What this note establishes}
+This note isolates an argument developed in our working notes and makes its
+connection to the sunflower conjecture explicit. The argument below is
+self-contained. Its novelty and correctness have not been independently
+assessed. It gives \emph{no improved unrestricted sunflower bound} at present.
+
+In ordinary language, the proved statement says that controlled average
+overlap and controlled fluctuations force a frequently occurring point in a
+sunflower-free family. The missing statement would produce that overlap
+control while keeping all point frequencies small. Those two conclusions
+would contradict each other. Producing the control is the unresolved step.
+
+\pageheading{Definitions and the main result}
+All ground sets and families are finite. An $r$-sunflower consists of $r$
+\emph{distinct} sets with identical pairwise intersections, called its core.
+The empty core is allowed. A probability law $\mu$ is supported on distinct
+sets. Samples $A,B\sim\mu$ are independent, \emph{with replacement}. Write
+\[
+ J=|A\cap B|,\qquad M=\E J,\qquad V=\Var(J),\qquad
+ p_x=\Prob(x\in A),\qquad q=\max_x p_x.
+\]
+In particular, diagonal pairs $A=B$ contribute to the moments. Since
+$\E J(J-1)=V+M^2-M$, the condition $V\le M$ is equivalent to
+$\E J(J-1)\le M^2$.
+
+\begin{theorem}[Three petals]\label{thm:three}
+Suppose each member has at least two elements and the support has no
+three-petal sunflower whose core has size zero or one. If
+\[
+                         M\le1\quad\text{and}\quad V\le M,
+\]
+then $q>1/288$.
+\end{theorem}
+The theorem permits arbitrary weights and nonuniform member sizes. It
+requires no bound on VC dimension, third overlap moments, or maximum member
+size. Proposition~\ref{prop:r} gives a weaker explicit constant for every
+fixed number of petals. The only graph input is the elementary weighted
+Tur\'an bound, proved below.
+
+\pageheading{Scope relative to known work}
+Alweiss--Lovett--Wu--Zhang and subsequent refinements obtain bounds on the
+scale $(C_r\log(k+1))^k$ for $k$-uniform families \cite{alwz,bcw}.
+Recent preprints establish constant-base bounds when VC dimension is fixed
+\cite{ge,shangguan}. Our moment assumptions are different; no implication
+from arbitrary sunflower-freeness to these assumptions has been proved.
+The small finite classifications in the working archive are not needed for
+any proof in this note.
+
+\newpage
+\pageheading{1. Two ingredients for the proof}
+\textbf{Weighted Tur\'an bound.} In a $K_r$-free simple graph, nonnegative
+vertex weights of total mass $b$ give ordered edge mass at most
+$(1-1/(r-1))b^2$. To see this, normalize to total mass one and choose an
+edge-mass maximizer with minimum positive support. If two supported vertices
+are nonadjacent, moving their combined weight to the one with the larger
+weighted neighborhood does not decrease the objective and reduces support.
+Thus the supported graph is a clique of order $t\le r-1$, whose ordered edge
+mass is $1-\sum_{i=1}^t w_i^2\le1-1/t$. Rescale by $b^2$.
+
+\textbf{The local intersection inequality.} For a subfamily $\Hh$, let
+\[
+ \begin{aligned}
+ \alpha&=\mu(\Hh),\qquad I_{\Hh}=\E[\ind_{A,B\in\Hh}J],\\
+ e_{\Hh}&=\Prob(A,B\in\Hh,J=0),\qquad
+ u_{\Hh}=\Prob(A,B\in\Hh,J=1).
+ \end{aligned}
+\]
+For each $x$, join two members of $\Hh$ containing $x$ when their intersection
+is exactly $\{x\}$. The graph is $K_r$-free if singleton-core $r$-sunflowers
+are forbidden. The minimum-size-two assumption excludes diagonal edges.
+Summing weighted Tur\'an over $x$ gives
+\[
+ u_{\Hh}\le\frac{r-2}{r-1}I_{\Hh}.
+\]
+Also $I_{\Hh}\ge2(\alpha^2-e_{\Hh})-u_{\Hh}$. Hence, with
+$c_r=(2r-3)/(2r-2)$,
+\begin{equation}\label{eq:local}
+                    e_{\Hh}\ge\alpha^2-c_r I_{\Hh}.
+\end{equation}
+For $r=3$, $c_3=3/4$. An intersecting $\Hh$ then satisfies
+$I_{\Hh}\ge(4/3)\alpha^2$.
+
+\textbf{The covariance estimate.} Put
+\[
+ \begin{aligned}
+ p_{xy}&=\Prob(x,y\in A),\qquad a(A)=\sum_{x\in A}p_x,\\
+ V_a&=\Var(a(A)),\qquad G=\sum_{x<y}(p_{xy}-p_xp_y)^2,\qquad D=V_a+G.
+ \end{aligned}
+\]
+Since $M=\sum_xp_x^2$ and $\E J^2=M+2\sum_{x<y}p_{xy}^2$, expansion gives
+\begin{align}
+ V_a&=\sum_x(p_x^3-p_x^4)+2\sum_{x<y}(p_xp_yp_{xy}-p_x^2p_y^2),\notag\\
+ D&=\frac{V-M}{2}+\sum_xp_x^3-\frac12\sum_xp_x^4.\label{eq:identity}
+\end{align}
+Under the moment assumptions, $D\le qM\le q$. Let
+$X=(\ind_{x\in A}-p_x)_x$, let $C$ be its covariance matrix, and set
+$h=\E[\ind_{A\in\Hh}X]$. The diagonal of $C$ is at most $q$ and its
+off-diagonal Frobenius norm is $\sqrt{2G}$, so
+$\|C\|_{\mathrm{op}}\le q+\sqrt{2G}$. Cauchy--Schwarz gives
+\[
+ \|h\|^2\le(q+\sqrt{2G})\alpha(1-\alpha),\qquad
+ |p\cdot h|\le\sqrt{V_a\alpha(1-\alpha)}.
+\]
+Using $I_{\Hh}=\|\alpha p+h\|^2$ yields
+\begin{equation}\label{eq:restriction}
+ I_{\Hh}\le M\alpha^2+2\alpha\sqrt{V_a\alpha(1-\alpha)}
+                  +(q+\sqrt{2G})\alpha(1-\alpha).
+\end{equation}
+Combining the terms involving $V_a,G$ by Cauchy--Schwarz also yields
+\begin{equation}\label{eq:coarse}
+ I_{\Hh}\le M\alpha^2+q\alpha(1-\alpha)
+              +\sqrt{2\alpha^2(1-\alpha^2)D}
+ \le\alpha^2+\alpha(q+\sqrt{2q}).
+\end{equation}
+
+\newpage
+\pageheading{2. Completion, and the fixed-petal extension}
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+Apply \eqref{eq:local} to the whole support. Its ordered disjointness
+probability is at least $1-3M/4\ge1/4$. Some supported member $A_0$ therefore
+has a disjoint neighborhood $\Hh$ of mass $\alpha\ge1/4$. No two members of
+$\Hh$ can be disjoint, since together with $A_0$ they would form an
+empty-core three-sunflower. Thus $I_{\Hh}\ge4\alpha^2/3$.
+
+Divide \eqref{eq:restriction} by $\alpha^2$ and use $M\le1$ and
+$(1-\alpha)/\alpha\le3$. We obtain
+\[
+ \frac13\le2\sqrt{3V_a}+3q+3\sqrt{2G}
+       \le3q+\sqrt{30D}\le3q+\sqrt{30q}.
+\]
+Consequently $1/9\le q+\sqrt{10q/3}$. If $q\le1/288$, monotonicity and
+squaring positive quantities would imply
+\[
+ \left(\frac19-\frac1{288}\right)^2
+       =\frac{961}{82944}
+       \le\frac{10}{3\cdot288}=\frac{960}{82944},
+\]
+a contradiction. No preservation of moments under conditioning was used.
+\end{proof}
+
+\begin{proposition}[Any fixed number of petals]\label{prop:r}
+For $r\ge3$, define
+\[
+ \beta_r=\frac1{4(r-1)},\qquad
+ q_r^*=\begin{cases}
+       1/288,&r=3,\\
+       \beta_r^{\,2r-2}/8,&r\ge4.
+       \end{cases}
+\]
+If all members have size at least two, the support has no $r$-sunflower with
+core of size zero or one, and $M\le1$, $V\le M$, then $q>q_r^*$.
+\end{proposition}
+\begin{proof}
+The case $r=3$ is proved above. For $r\ge4$, write $\beta=\beta_r$ and
+suppose $q\le\beta^{2r-2}/8$. With $\eta=q+\sqrt{2q}$,
+\[
+ \eta\le\beta^{2r-2}/8+\beta^{r-1}/2
+                  \le(5/8)\beta^{r-1}<\beta^{r-1}.
+\]
+Equations \eqref{eq:local} and \eqref{eq:coarse}, using
+$1-c_r=2\beta$ and $c_r\le1$, give for every subfamily of mass $\alpha$
+\[
+ e_{\Hh}\ge2\beta\alpha^2-\alpha\eta
+            \ge\beta\alpha^2\quad\text{if }\alpha\ge\beta^{r-2}.
+\]
+Start with $\Hh_0$ equal to the whole support. If
+$\mu(\Hh_j)=\alpha_j\ge\beta^j$, for $0\le j\le r-2$, the preceding bound
+and weighted averaging give a member $A_{j+1}\in\Hh_j$ whose disjoint
+neighborhood within $\Hh_j$ has mass at least $\beta\alpha_j$.
+Call that neighborhood $\Hh_{j+1}$. It consists of sets disjoint from
+all $A_1,\ldots,A_{j+1}$, and has mass at least $\beta^{j+1}$.
+After $r-1$ choices, select $A_r$ in the nonempty $\Hh_{r-1}$.
+The $r$ chosen nonempty sets are distinct and pairwise disjoint, a contradiction.
+\end{proof}
+The extension is recorded to distinguish the three-petal target from the
+full fixed-$r$ conjecture. The constants are deliberately unoptimized; no
+novelty claim is made for either result.
+
+\newpage
+\pageheading{3. One precise missing theorem}
+A law $\mu$ is \emph{$\kappa$-spread} if, for every ground subset $T$,
+\[
+                     \Prob_{\mu}(T\subseteq A)\le\kappa^{-|T|}.
+\]
+Here the empty-subset condition is equality. A law $\nu$ on the same family
+is dominated by $B\mu$ if $\nu(A)\le B\mu(A)$ for every member; zero weights
+are permitted. Necessarily $B\ge1$.
+
+\begin{target}
+For each fixed $r\ge3$, there are constants $\kappa_r>r-1$ and $B_r\ge1$
+with $B_r/\kappa_r\le q_r^*$ such that the following holds, independently of
+the rank $m\ge2$. If an $r$-sunflower-free $m$-uniform family has a
+$\kappa_r$-spread uniform law $\mu$, then it admits a probability law
+$\nu\le B_r\mu$ for which
+\[
+ \E_{\nu\times\nu}|A\cap B|\le1,\qquad
+ \Var_{\nu\times\nu}(|A\cap B|)\le\E_{\nu\times\nu}|A\cap B|.
+\]
+\end{target}
+For three petals the numerical requirement is simply $\kappa_3\ge288B_3$.
+The equality case is sufficient because the proved frequency bound is strict.
+It suffices to establish E for uniform input laws, even though the output
+law and the proved criterion allow arbitrary weights.
+
+\begin{theorem}[Exact consequence of E]\label{thm:reduction}
+If E holds for a fixed $r$, every $r$-sunflower-free $k$-uniform family has
+at most $\kappa_r^k$ members, for every $k\ge1$.
+\end{theorem}
+\begin{proof}
+Suppose $N=|\F|>\kappa^k$, where $\kappa=\kappa_r$. Under the uniform law
+on $\F$, write $p_C=\Prob(C\subseteq A)$. Choose a feasible core $C$
+maximizing $p_C\kappa^{|C|}$, including $C=\varnothing$. Its value is at
+least one. A full member has value $\kappa^k/N<1$, so $s=|C|<k$.
+
+Let $\Gg=\{A\setminus C:A\in\F,\ C\subseteq A\}$, of rank $m=k-s>0$,
+with uniform law $\mu$. Removing $C$ is injective on this link and preserves
+$r$-sunflower-freeness: a sunflower in $\Gg$ lifts to one in $\F$ by adding
+$C$. Maximality gives, for every $T$ in the residual ground set,
+\[
+ \Prob_{\mu}(T\subseteq A)=\frac{p_{C\cup T}}{p_C}
+       \le\kappa^{-|T|},\qquad
+ |\Gg|=Np_C\ge N\kappa^{-s}>\kappa^{m}.
+\]
+If $m=1$, then $|\Gg|>\kappa>r-1$ supplies $r$ distinct singletons, a
+sunflower. Otherwise E applies. Its output satisfies
+\[
+ \Prob_{\nu}(x\in A)\le B_r\Prob_{\mu}(x\in A)
+                      \le B_r/\kappa_r\le q_r^*.
+\]
+This contradicts Proposition~\ref{prop:r}. Thus $N>\kappa^k$ is impossible.
+\end{proof}
+This is a single extraction argument after a standard maximal-core
+reduction. There is no hidden iteration or accumulation of repair costs:
+the core costs at most $\kappa^s$, and the output law costs at most $B_r$.
+
+\newpage
+\pageheading{4. How much would a partial result buy?}
+The target can be stated quantitatively. Fix $r$. Let $h(m)>r-1$ be
+nondecreasing, and let $B(m)\ge1$ satisfy $B(m)/h(m)\le q_r^*$. Suppose
+every sunflower-free $m$-uniform family with an $h(m)$-spread uniform law
+admits the moment-controlled output law at density cost $B(m)$.
+Then the same proof gives
+\begin{equation}\label{eq:param}
+                 |\F|\le h(k)^k\qquad(k\ge1).
+\end{equation}
+Indeed, maximize using $\kappa=h(k)$. At residual rank $m\le k$ the law is
+$h(k)$-spread and therefore $h(m)$-spread. The output point probabilities
+are at most $B(m)/h(k)\le B(m)/h(m)\le q_r^*$. The rank-one case is handled
+as before.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Extraction threshold proved for all ranks & Consequence\\\midrule
+$h(k)=C_r$ & $|\F|\le C_r^k$\\[3pt]
+$h(k)=C_r\sqrt{\log(k+1)}$ & $|\F|\le(C_r\sqrt{\log(k+1)})^k$\\[3pt]
+$h(k)=C_r\log(k+1)$ & $|\F|\le(C_r\log(k+1))^k$\\\bottomrule
+\end{tabular}
+\end{center}
+The constants must also satisfy the stated rank-one and density conditions.
+The middle line would improve the logarithmic scale of the bounds cited in
+\cite{alwz,bcw}. It is a proposed target, not a proved intermediate result
+or a claim of greater tractability. No row has been obtained by our
+extraction method.
+
+\textbf{The constant target is conjecture-strength.}
+This is not merely a small missing technical lemma. Theorem~\ref{thm:reduction}
+shows E implies the fixed-$r$ sunflower conjecture. Conversely, if that
+conjecture holds with base $C_r$, choose
+$\kappa_r>\max(C_r,r-1,1/q_r^*)$ and $B_r=1$.
+An $m$-uniform $\kappa_r$-spread uniform law has
+$1/|\Gg|\le\kappa_r^{-m}$ by taking $T$ to be a member. Thus
+$|\Gg|\ge\kappa_r^m>C_r^m$, contradicting sunflower-freeness. There are no
+inputs to E, so E holds vacuously. Its existence-of-constants form is
+therefore equivalent to the fixed-$r$ conjecture, using the proved criterion.
+
+\textbf{Why the variance assumption matters.}
+Take two disjoint copies of $K_t$; use graph edges as ground points and
+vertex-stars as family members. This is a three-sunflower-free family of
+$2t$ sets of size $t-1$. Three stars in one component have three different
+pair intersections; a triple meeting both components has unequal empty
+and nonempty intersections. Under the uniform law,
+\[
+ q=1/t,\quad M=(t-1)/t<1,\quad
+ \E J(J-1)=(t-1)(t-2)/(2t).
+\]
+For $t\ge4$, $V>M$, and $q$ tends to zero. The mean bound alone cannot
+replace both moment assumptions. These examples do not disprove E: for a
+whole member the spread condition forces
+$\kappa\le(2t)^{1/(t-1)}$, which tends to one.
+
+\newpage
+\pageheading{5. Review questions, checks, and limitations}
+The most useful first review would address these narrow questions:
+\begin{enumerate}
+\item Is Theorem~\ref{thm:three}, Proposition~\ref{prop:r}, or a stronger
+statement under the same hypotheses already known?
+\item Are the covariance identity, restriction estimate, and weighted
+graph arguments correct, including the diagonal contribution from sampling
+with replacement?
+\item Is a bound of the form \eqref{eq:param} a useful research target, or
+is there a known obstruction or standard theorem that changes the proposed
+route? Does the moment criterion merit a standalone note?
+\end{enumerate}
+
+\textbf{Verification.} The accompanying package includes the complete
+\LaTeX\ source, the earlier exact verifier \texttt{verify\_tail\_free.py},
+its explanatory note and results, and a small verifier for this note's
+fixed-petal constants, local inequalities, and maximal-core reduction on
+finite examples. Computations use integer and rational arithmetic.
+These checks supplement the displayed proofs; they do not prove E or
+replace independent mathematical review.
+
+\textbf{What is deliberately not claimed.} The note gives no improved
+unrestricted bound, no proof of E, and no novelty determination.
+The finite support-30, rank-five classifications are outside its proof.
+No automatic preservation of the moments under point-conditioning is
+asserted. In fact the earlier supplement gives a 36-member rank-four
+example satisfying the moments for which every full one-point link fails
+$V\le M$. The route in Section 3 does not require that preservation.
+
+\textbf{Provenance.} This draft was prepared with substantial assistance
+from ChatGPT/Codex in mathematical exploration, calculation, checking, and
+writing. It records a proposed mathematical contribution for review, not a
+claim of expert certification. Any public submission requires identified
+human authors who have reviewed and accept responsibility for its contents;
+authorship and public submission have not been arranged.
+
+\begin{thebibliography}{9}
+\bibitem{alwz}
+R. Alweiss, S. Lovett, K. Wu, and J. Zhang,
+\emph{Improved bounds for the sunflower lemma},
+arXiv:1908.08483, version 3 (2021).
+\url{https://arxiv.org/abs/1908.08483}.
+\bibitem{bcw}
+T. Bell, S. Chueluecha, and L. Warnke,
+\emph{Note on Sunflowers}, arXiv:2009.09327, version 2 (2021).
+\url{https://arxiv.org/abs/2009.09327}.
+\bibitem{ge}
+G. Ge, J. Wang, Z. Xu, and X. Zhao,
+\emph{Bounded VC-dimension implies the Erd\H{o}s--Rado sunflower conjecture},
+arXiv:2609.18995, preprint (2026).
+\url{https://arxiv.org/abs/2609.18995}.
+\bibitem{shangguan}
+C. Shangguan,
+\emph{Thresholds and spread in set systems of bounded VC-dimension},
+arXiv:2609.30263, version 1, preprint (2026).
+\url{https://arxiv.org/abs/2609.30263}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,445 @@
+SUNFLOWER RESEARCH: A TAIL-FREE FREQUENT-POINT CRITERION
+19 October 2026
+Status: self-contained proof and exact finite checks; novelty and independent review unestablished.
+
+WHAT CHANGED
+------------
+The previous frequent-point argument required a third-moment bound
+R = E[J^2(J-1)]. This note removes that requirement when the input is
+sunflower-free. In fact it suffices to forbid sunflowers whose cores have
+size zero or one.
+
+The proof uses weighted Mantel inside every one-point link, and applies
+the resulting restriction inequality to a disjoint neighborhood of a
+third member. This retains information discarded by the earlier
+overlap-size-only relaxation.
+
+A further exact counterexample shows that simply enlarging the permitted
+mean cannot make bare one-point conditioning preserve the variance
+condition. An explicit bounded-density reweighting repairs that example.
+
+This removes one bottleneck from the proposed approach. It does not prove
+cheap initial extraction or repeated repair, and gives no improved bound
+for an arbitrary sunflower-free uniform family.
+
+1. MAIN STATEMENT
+----------------
+Let mu be a probability law on a finite family of distinct sets, each of
+size at least two. For independent samples A,B from mu, with replacement,
+write
+
+    J = |A intersection B|,
+    M = E[J],       W = Var(J),
+    p_x = Pr(x in A),       q = max_x p_x.
+
+Theorem. If the support of mu has no three-petal sunflower with core of
+size zero or one, and
+
+    M <= 1,       W <= M,
+
+then
+
+    q > 1/288.                                                   (1)
+
+Consequently, a three-sunflower-free uniform family satisfying these
+moment conditions has a point contained in more than 1/288 of its members.
+The same probability statement holds for arbitrary real weights.
+
+Equivalently, M<=1, W<=M, and q<=1/288 force a three-petal sunflower with
+core of size at most one. No assumption is made on R, the maximum member
+size, VC dimension, or higher-order spread.
+
+For a 1-uniform sunflower-free family, the frequent-point conclusion is
+immediate: there are at most two members. Thus positive uniform ranks
+are covered.
+
+The constant is not claimed optimal. The argument gives the slightly
+stronger threshold (16-sqrt(255))/9 = 1/[9(16+sqrt(255))].
+
+2. THE LOCAL COMBINATORIAL INEQUALITY
+-----------------------------------
+We first recall weighted Mantel: if a graph is triangle-free and its
+vertices carry nonnegative weights of total mass b, then the ordered
+edge mass is at most b^2/2.
+
+One proof normalizes b=1 and maximizes the edge mass over all weight
+vectors. Among maximizers choose one with smallest positive support.
+Two nonadjacent positive-weight vertices can have their total weight
+moved to one of them without decreasing the objective, contradicting
+minimality. The positive support is therefore a clique, of size at
+most two. Its ordered edge mass is at most 2t(1-t)<=1/2.
+
+Let H be any subfamily, and use unnormalized probabilities:
+
+    alpha = mu(H),
+    I_H = E[1_H(A)1_H(B) J],
+    u_H = Pr(A,B in H and J=1),
+    e_H = Pr(A,B in H and J=0).
+
+For each point x, consider the sets in H containing x, delete x, and
+join two residual sets when they are disjoint. No residual set is empty,
+because original sets have size at least two. A triangle in this graph
+would give a sunflower with core exactly {x}. Weighted Mantel therefore
+gives
+
+    Pr(A,B in H and A intersection B = {x})
+        <= (1/2) Pr(A in H and x in A)^2.
+
+Summing over x,
+
+    u_H <= I_H/2.                                               (2)
+
+Also J>=2 whenever J is neither zero nor one, so
+
+    I_H >= u_H + 2(alpha^2-e_H-u_H).
+
+Combining this with (2) yields
+
+    e_H >= alpha^2 - (3/4) I_H.                                 (3)
+
+Two consequences are central:
+
+* Taking H to be the whole support gives
+      Pr(A disjoint B) >= 1 - 3M/4.
+* If H is pairwise intersecting, then e_H=0 and
+      I_H >= (4/3) alpha^2.                                    (4)
+
+The latter says that every weighted intersecting family under the
+singleton-core prohibition has mean overlap at least 4/3.
+A triangle's three edges with equal weights attain 4/3.
+
+Combining (3) with ordinary weighted Mantel for the whole disjointness
+graph also gives M>=2/3. Two disjoint triangles' six edges attain this.
+
+3. THE COVARIANCE IDENTITY AND RESTRICTION ESTIMATE
+-------------------------------------------------
+Write
+
+    p_xy = Pr(x,y in A),       a(A) = sum_{x in A} p_x,
+    V_a = Var(a(A)),
+    G = sum_{x<y} (p_xy-p_x*p_y)^2,
+    D = V_a+G.
+
+Direct expansion gives
+
+    D = (W-M)/2 + sum_x p_x^3 - (1/2)sum_x p_x^4.                (5)
+
+For completeness, E[J^2]=M+2 sum_{x<y} p_xy^2, while
+
+    V_a = sum_x p_x^3 - sum_x p_x^4
+          + 2 sum_{x<y} p_x*p_y*p_xy
+          - 2 sum_{x<y} p_x^2*p_y^2.
+
+Adding G and expanding M^2 verifies (5). In particular, W<=M implies
+
+    D <= qM.                                                   (6)
+
+Let X(A) be the vector with entries 1_{x in A}-p_x, and let C be its
+covariance matrix. The diagonal of C is at most q and the squared sum
+of its off-diagonal entries is 2G. Hence
+
+    ||C||_op <= q + sqrt(2G).
+
+For a subfamily H of mass alpha, set h=E[1_H X]. Since E[X]=0,
+Cauchy-Schwarz, applied to 1_H-alpha, gives
+
+    ||h||^2 <= (q+sqrt(2G)) alpha(1-alpha),
+    |p dot h| <= sqrt(V_a alpha(1-alpha)).
+
+Finally,
+
+    I_H = ||alpha*p+h||^2
+        <= M alpha^2
+           + 2alpha sqrt(V_a alpha(1-alpha))
+           + (q+sqrt(2G)) alpha(1-alpha).                       (7)
+
+These estimates do not use higher moments of J.
+
+An entirely rational consequence, used by the verifier, is
+
+    [I_H-M alpha^2-q alpha(1-alpha)]_+^2
+        <= 2 alpha^2(1-alpha^2) D,                             (8)
+
+where [z]_+ = max(z,0). It follows from (7) and Cauchy-Schwarz
+applied to the two terms involving sqrt(V_a) and sqrt(G).
+
+4. PROOF OF THE CONSTANT-FREQUENCY THEOREM
+-----------------------------------------
+By (3) and M<=1, the ordered disjointness probability is at least 1/4.
+There is therefore a member A whose disjoint neighborhood
+
+    H = {B : A intersection B is empty}
+
+has mass alpha>=1/4.
+
+Because the family has no sunflower with empty core, no two members of
+H are disjoint: together with A they would form three disjoint members.
+Thus H is pairwise intersecting. Equation (4) and (7) imply
+
+    4/3 <= M
+           + 2 sqrt(V_a (1-alpha)/alpha)
+           + (q+sqrt(2G))(1-alpha)/alpha.
+
+Using M<=1 and (1-alpha)/alpha<=3 gives
+
+    1/3 <= 2 sqrt(3V_a) + 3q + 3 sqrt(2G)
+         <= 3q + sqrt(30D).
+
+By (6), D<=qM<=q. Consequently
+
+    1/9 <= q + sqrt(10q/3).                                   (9)
+
+If q<=1/288, then (9) would imply
+
+    (1/9-1/288)^2 <= (10/3)(1/288).
+
+But the left side is 961/82944 and the right side is 960/82944.
+This contradiction proves (1).
+
+The proof uses only the exclusions of cores zero and one. It does not
+assume that the relevant residual laws preserve the moment conditions.
+
+5. A MORE GENERAL NECESSARY INEQUALITY
+--------------------------------------
+The same argument applies when 0<M<4/3, without assuming W<=M. Put
+
+    lambda = 4/3-M > 0.
+
+Equation (3) supplies a disjoint neighborhood of mass at least
+3lambda/4. Applying (4) and (7) to that neighborhood, and then
+Cauchy-Schwarz, gives
+
+    lambda^2 <= qM + sqrt(2M(8/3-M)D).
+
+Equivalently,
+
+    [lambda^2-qM]_+^2 <= 2M(8/3-M)D.                            (10)
+
+To check the intermediate constants, the neighborhood mass alpha obeys
+(1-alpha)/alpha <= M/lambda. Thus (7), after division by alpha^2 and
+multiplication by lambda, gives
+
+    lambda^2 <= qM + 2 sqrt(V_a M lambda) + M sqrt(2G).
+
+The last two terms are at most
+sqrt((4M lambda+2M^2)(V_a+G)), and
+4M lambda+2M^2 = 2M(8/3-M).
+
+Using (5) and sum p_x^3 <= qM, (10) implies the explicit variance bound
+
+    W-M >= [((4/3-M)^2-qM)_+]^2 / [M(8/3-M)] - 2qM.             (11)
+
+For example, if M tends to one and q tends to zero in a sequence of
+families satisfying the small-core prohibition, then
+
+    liminf (W-M) >= 1/135.
+
+Thus the obstruction has a fixed variance gap in that regime; it is not
+an artifact of insisting on exact moment equalities. For every fixed
+mean cap m<4/3, (10) also gives a positive constant lower bound on q
+under W<=M. No optimality is asserted for the threshold 4/3.
+
+6. STRESS TEST: ALL FULL ONE-POINT LINKS CAN FAIL VARIANCE
+--------------------------------------------------------
+The new theorem does not make conditioning automatic.
+
+Here is a uniform family of 36 four-element sets. Use root points
+x_0,...,x_5 and separate points y_0,...,y_15. The root pairs are
+
+    P_0=01, P_1=12, P_2=02, P_3=34, P_4=45, P_5=35.
+
+For each i, choose a pair of disjoint triangles on the y-points:
+
+    i    first triangle       second triangle
+    0    (9,14,10)            (15,12,13)
+    1    (1,4,10)             (11,8,7)
+    2    (5,2,3)              (1,0,9)
+    3    (13,9,4)             (0,10,2)
+    4    (5,11,1)             (2,12,8)
+    5    (3,15,7)             (1,10,14).
+
+For each of the six edges e in the two triangles, include P_i union e.
+This yields six members per root pair.
+
+Sunflower-freeness has a short structural proof. Three different root
+pairs cannot form a sunflower, since the root family is two disjoint
+triangles. If precisely two root pairs are equal, a root point belongs
+to exactly two members. If all three root pairs are equal, the three
+y-edges lie in two disjoint triangles, which are sunflower-free.
+All cases exclude a three-petal sunflower.
+
+Under the uniform law,
+
+    M = 155/162,
+    F2 = 74/81,
+    W = 25061/26244 = M - 49/26244.
+
+Thus the parent satisfies both inequalities strictly. The complete
+overlap distribution for J=0,1,2,3,4 is
+
+    13/36, 35/81, 10/81, 1/18, 1/36.
+
+In EVERY full one-point link,
+
+    W_x-M_x >= 7/162 > 0.
+
+The exact link types are listed below. Numerical point labels 0,...,5
+mean x_0,...,x_5; labels 6+j mean y_j. The unused y_6 is omitted.
+
+    points                         size    M_x      F2_x     W_x
+    0,1,2,3,4,5                    12      8/9      5/6      151/162
+    6,9,10,11,13,14,17,18,19,21     4      5/4      2        27/16
+    7                               8      29/32    1        1111/1024
+    8,15                            6      19/18    4/3      413/324
+    16                              8      15/16    1        271/256
+    20                              4      11/8     2        95/64.
+
+This defeats bare one-point closure regardless of how high a mean cap
+is allowed, provided the variance condition W<=M is retained.
+
+It does not defeat reweighting. In the link of x_0, give weight 1/8 to
+each of the four residual members containing y_9, and weight 1/16 to
+each of the other eight. The two relevant y-fibres share just y_9,
+which makes these moments easy to enumerate:
+
+    M = 63/64,
+    F2 = 29/32,
+    W = 3775/4096,
+    R = 19/8.
+
+Both desired inequalities hold. The original uniform law gives each
+member weight 1/36, so the maximum density cost is
+
+    max_A nu(A minus {x_0}) / (1/36) = 36/8 = 9/2.
+
+Conditioning alone costs 3; the further reweighting costs at most 3/2.
+Deleting the two-point core {x_0,x_1} instead retains six members with
+an admissible uniform residual law, at density cost 6.
+
+These are explicit repairs for this witness, not a universal repair
+theorem. A rank-four counterexample also does not exclude an asymptotic
+closure theorem with separately treated low-rank cases.
+
+7. TWO ASSUMPTION CHECKS
+------------------------
+A. The third moment can be genuinely unbounded.
+
+Start with two disjoint triangles' six edges. Replace edge {0,1} by
+a set of size L>=2 obtained by adding L-2 private points. Give that
+member weight t=1/(4L) and each other edge weight r=(1-t)/5.
+
+The support remains sunflower-free, since restricting its members to
+the original six points recovers the sunflower-free edge family.
+It is NONUNIFORM; this example illustrates the general minimum-size-two
+version of the theorem, not a uniform construction.
+
+Exact calculation gives
+
+    M = (288L^2-39L-2)/(400L^2),
+    F2 = (185L^2-105L+10)/(400L^2),
+    R = (4L-1)^2/(20L^2) + (L-1)/16.
+
+We have M<1 and
+
+    M^2-F2 =
+      (8944L^4+19536L^3-3631L^2+156L+4)/(160000L^4) > 0.
+
+Nevertheless R tends to infinity. The new bound is therefore not merely
+a restatement of a fixed-R result for this class.
+
+B. The mean condition alone is insufficient.
+
+Take two disjoint copies of K_t. Regard their graph edges as ground
+points and their vertex-stars as members. There are 2t distinct sets
+of size t-1. Three stars in one copy have three different pairwise
+intersections; a triple using both copies has unequal empty/nonempty
+intersections. Hence the family is sunflower-free.
+
+For the uniform law,
+
+    q=1/t,
+    M=(t-1)/t<1,
+    F2=(t-1)(t-2)/(2t).
+
+For t>=4, W>M, and q tends to zero. This verifies that the variance
+condition is doing real work. It also illustrates a small-base family,
+not an obstruction surviving a large-constant spread reduction.
+
+8. CONSEQUENCES FOR THE RESEARCH PROGRAM
+----------------------------------------
+The earlier estimate q >= 1/(6400 K^10), with K>=max(4,R), remains a
+valid matching statement under its hypotheses. For sunflower-free
+inputs satisfying the two moment conditions, (1) replaces it with a
+fixed constant. The repeated inflation of R no longer needs to be
+tracked merely to obtain a frequent point.
+
+This distinction matters: the new criterion guarantees a sunflower
+with core of size at most one when q is small. It does not replace an
+arbitrary quantitative lower bound on three DISJOINT samples.
+
+If moment-admissible laws could be maintained at every restriction,
+conditioning on the frequent point would cost at most 288 per rank
+removed. The counterexample in Section 6 prevents assuming that
+maintenance for free. Additional pruning, reweighting, or larger
+cores still need their own density accounting.
+
+Two substantial gaps remain:
+
+1. Cheap entry: obtain useful moment control, with point frequencies
+   still small, from a sufficiently large family after core reduction.
+2. Cheap repair: restore or replace the conditions after restriction,
+   with a total density cost exponential in the rank removed.
+
+One precise sufficient extraction target is the following, UNPROVED:
+find absolute constants kappa and B with kappa>288B such that a
+kappa-spread sunflower-free uniform law admits a law nu on the same
+support with density at most B, M_nu<=1, and W_nu<=M_nu.
+Then q_nu<=B/kappa<1/288, contradicting the theorem. Combined with
+maximal-core reduction, such a statement would settle the three-petal
+constant-base conjecture. It is a substantive missing theorem, not
+a routine consequence of this note.
+
+A more local research route is a repair/decomposition lemma. The
+36-set witness makes the test concrete: full links may fail variance,
+yet a small reweighting can restore it. The tree examples from the
+previous note show why some structured cases should instead be
+counted directly.
+
+9. VERIFICATION AND LITERATURE STATUS
+-------------------------------------
+Run, with Python 3 and no third-party packages:
+
+    python3 verify_tail_free.py
+
+All verification arithmetic uses integers and fractions.Fraction.
+The completed run checked 768 weighted laws and 3,965 restrictions,
+including all nonempty subfamilies of the earlier eight-set witness,
+all 252 sunflower-free nonempty subgraphs of K5, the new rank-four
+example and its repair, and a family allowing larger-core sunflowers.
+All 7,140 distinct triples of the new example are checked. The
+unbounded-tail and mean-only examples are also checked exactly.
+
+The exploratory finite search used floating point only to locate a
+candidate. The delivered verifier reconstructs the family and checks
+all reported numbers and sunflower exclusions exactly. No numerical
+optimizer establishes the universal result; Sections 2-5 prove it.
+
+Relevant background checked during this continuation:
+* Ge, Wang, Xu, Zhao, "Bounded VC-dimension implies the Erdos--Rado
+  sunflower conjecture," arXiv:2609.18995.
+  https://arxiv.org/abs/2609.18995
+* Shangguan, "Thresholds and spread in set systems of bounded
+  VC-dimension," arXiv:2609.30263.
+  https://arxiv.org/abs/2609.30263
+* The previous notes in this workspace contain the covariance
+  identity, core-Mantel constraints, conditioning audit, and tree
+  repair obstruction used as starting points.
+
+The present combination is new relative to those saved notes. A
+literature search did not establish priority, and no claim of
+publication-level novelty is made. No external expert has reviewed
+the argument, and no messages were sent to anyone.
+
+Files: README.txt, verify_tail_free.py, verification_results.json,
+SHA256.json.
+

@@ -1,0 +1,12 @@
+{
+  "README.txt": "3b1fc0c575c6a3056e0bf0ddd45c427b29a9a0d793de9adbe51d6435d0b302ea",
+  "erdos20_review_note.pdf": "02f574e412b5371dcbab6746c5ed691f3602021dcb97e1c7271f299c657bee2f",
+  "erdos20_review_note.tex": "de007eab4aef6d080b14b4edd06becd73e06382a3cf94a256b5248da275da6f1",
+  "feedback_and_arxiv.txt": "2528516ea45db5f038a42e4fb40e11718fa19d6ca3c67bdaac0117c4cd464a7b",
+  "verify_tail_free.py": "775653097e34c80620c8a4f37e863951cdd75518a309039131ab8349cdf9603c",
+  "verification_results.json": "1494492817885bf4c2963243df44197688eca290994120710b7d85e771a40948",
+  "prior_moment_note.txt": "8140a6665afd10c4d17c3866076f58dbec95903ade0f15103ca2546a5670356d",
+  "verify_review_note.py": "20c01108fc18124f46121eda65f5feec2964d2f744d6ca5b6e529f682f2d47f3",
+  "review_verification_results.json": "65c82a65d73b6af10d8cc191a7aedbc8a6f1abdba6e2364e93ad38fd99939bf6",
+  "build_review_pdf.py": "1f33d212ea01cd360aa9d6c1d1394d126dde45f97410039bf37942ce1cc8847e"
+}
