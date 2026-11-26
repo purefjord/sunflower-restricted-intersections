@@ -135,38 +135,64 @@ jobs:
           node scripts/verify_projective_normals.js
           node scripts/verify_quadratic_survival.js
 
-      - name: Run overlap-moment review verifiers
-        working-directory: overlap-moment-note
+      - name: Run overlap-moment companion verifiers
+        working-directory: preprints/overlap-moment-criterion
         run: |
           python3 verify_tail_free.py
           python3 verify_review_note.py
 
   latex:
-    name: LaTeX Paper Builds
+    name: LaTeX Paper Builds & Release
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile standalone restricted-intersection paper
+      - name: Compile restricted-intersection manuscript
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: restricted_intersection_sunflowers.tex
-          working_directory: papers
+          root_file: main.tex
+          working_directory: preprints/restricted-intersection-sunflowers
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
-      - name: Compile companion overlap-moment review note
+      - name: Compile companion overlap-moment note
         uses: xu-cheng/latex-action@v3
         with:
           root_file: erdos20_review_note.tex
-          working_directory: overlap-moment-note
+          working_directory: preprints/overlap-moment-criterion
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
-      - name: Upload compiled PDFs
+      - name: Stage named PDFs
+        run: |
+          mkdir -p /tmp/release-pdfs
+          cp preprints/restricted-intersection-sunflowers/main.pdf /tmp/release-pdfs/restricted_intersection_sunflowers.pdf
+          cp preprints/overlap-moment-criterion/erdos20_review_note.pdf /tmp/release-pdfs/erdos20_review_note.pdf
+
+      - name: Upload compiled PDFs as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: compiled-papers
-          path: |
-            papers/restricted_intersection_sunflowers.pdf
-            overlap-moment-note/erdos20_review_note.pdf
+          path: /tmp/release-pdfs/*.pdf
+
+      - name: Publish compiled PDFs to latest-papers release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NOTES="Automatically compiled PDFs from \`main\` (\`${GITHUB_SHA::7}\`).
+
+          - \`restricted_intersection_sunflowers.pdf\` — Main standalone manuscript
+          - \`erdos20_review_note.pdf\` — Companion overlap-moment note"
+
+          if gh release view latest-papers >/dev/null 2>&1; then
+            gh release upload latest-papers /tmp/release-pdfs/*.pdf --clobber
+            gh release edit latest-papers --notes "$NOTES"
+          else
+            gh release create latest-papers /tmp/release-pdfs/*.pdf \
+              --target "$GITHUB_SHA" \
+              --title "Compiled Manuscripts (Latest)" \
+              --notes "$NOTES"
+          fi

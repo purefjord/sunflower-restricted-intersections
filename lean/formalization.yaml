@@ -1,0 +1,67 @@
+project: SunflowerCrownJewels
+toolchain: leanprover/lean4:v4.37.0-rc1
+permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+
+formalizations:
+  - id: cap-three-quadratic-ceiling
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Equation (1) (M_r(k, 2) <= (r-1)^3 k^2)
+      - Theorem 1.2 (M_r(k, 3) = O_r(k^2) for all r >= 3, k >= 1)
+    module: SunflowerCrownJewels.CapThree
+    file: lean/SunflowerCrownJewels/CapThree.lean
+    theorems:
+      - name: SunflowerCrownJewels.CapThree.card_le_of_pairCap_two
+        line: 241
+      - name: SunflowerCrownJewels.CapThree.card_le_of_pairCap_three
+        line: 957
+
+  - id: cubic-cap-eight-construction
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Theorem 1.5 (Explicit F_{2^m} cap-8 3-sunflower-free family of size q^3; M_3(k, 8) > ((k+4)/12)^3 for all k >= 20)
+    module: SunflowerCrownJewels.CubicCapEight
+    file: lean/SunflowerCrownJewels/CubicCapEight.lean
+    theorems:
+      - name: SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_field
+        line: 1332
+      - name: SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_pow_two
+        line: 1348
+      - name: SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks
+        line: 1370
+
+  - id: recurring-pairs-clique-bound
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Theorem 1.7 (Cap-free recurring-pair clique bound and sharp L = 1 integer corollary)
+    module: SunflowerCrownJewels.RecurringPairs
+    file: lean/SunflowerCrownJewels/RecurringPairs.lean
+    theorems:
+      - name: SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_sharp
+        line: 698
+      - name: SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs
+        line: 943
+      - name: SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one
+        line: 970
+
+  - id: overlap-moment-criterion
+    preprint: preprints/overlap-moment-criterion/erdos20_review_note.tex
+    preprint_results:
+      - Weighted Turan bound
+      - Theorem 1 (Three petals: q > 1/288)
+      - Proposition 2 (General r >= 3: q > q_r^*)
+      - Theorem 3 (Exact maximal-core reduction from Missing Theorem E)
+    module: SunflowerCrownJewels.OverlapMoment
+    file: lean/SunflowerCrownJewels/OverlapMoment.lean
+    theorems:
+      - name: SunflowerCrownJewels.OverlapMoment.weighted_turan
+        line: 75
+      - name: SunflowerCrownJewels.OverlapMoment.exists_frequent_point_three
+        line: 1303
+      - name: SunflowerCrownJewels.OverlapMoment.exists_frequent_point_general
+        line: 1314
+      - name: SunflowerCrownJewels.OverlapMoment.sunflower_bound_of_missing_theorem_E
+        line: 1335

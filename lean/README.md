@@ -36,6 +36,8 @@ Every theorem above depends exclusively on Lean's three standard foundations: `[
 
 ## Modules
 
+See [`formalization.yaml`](formalization.yaml) for the machine-readable mapping between manuscript theorems and Lean declarations.
+
 * [`SunflowerCrownJewels/Basic.lean`](SunflowerCrownJewels/Basic.lean): Core definitions (`IsSunflower`, `IsSmallCoreSunflower`, `SunflowerFree`, `SmallCoreSunflowerFree`, `PairCap`, `RankLe`, `Uniform`) and monotonicity lemmas.
 * [`SunflowerCrownJewels/CapThree.lean`](SunflowerCrownJewels/CapThree.lean): Hitting-set bounds for caps 0, 1, 2 (`M_r(k,2) ≤ (r-1)^3 k^2`), covariance inequality, disjoint-pair lower bound, normalized clique induction, and the full cap-3 quadratic bound (`3 * |F| ≤ 4^C(r,2) * C(r,2) * (4(r-1)^3 + 1) * k^2`) for all `r ≥ 3`, `k ≥ 1`.
 * [`SunflowerCrownJewels/OverlapMoment.lean`](SunflowerCrownJewels/OverlapMoment.lean): Elementary finite-induction proof of the weighted Turán bound, local intersection inequality, exact covariance energy identity, restriction bounds, Theorem 1 (`q > 1/288` for `r = 3`), Proposition 2 (`q > q_r^*` for all `r ≥ 3`), and Theorem 3 (exact maximal-core reduction from Missing Theorem E to `|F| ≤ κ_r^k`).
