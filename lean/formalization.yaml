@@ -126,11 +126,11 @@ formalizations:
     preprint: preprints/cap-four-rigidity/main.tex
     preprint_results:
       - Theorem 2.1 & Lemma 2.2 (Exact cap-4 factorial-moment defect identity and triangle-free disjointness dichotomy)
-      - Theorem 2.4(1) & Proposition 3.5 (Spectral C_3 / C_4 cycle supersaturation and multiplicity-two threshold t_3 >= 1/36, t_4 <= 1/72)
+      - Theorem 2.5(1) & Proposition 3.4 (Spectral C_3 / C_4 cycle supersaturation and multiplicity-two threshold t_3 >= 1/36, t_4 <= 1/72)
       - Theorem 3.1 (Finite Graham-Pollak defect inequality and classical biclique partition bound h >= n - 1)
-      - Theorem 3.6 (Symmetric two-orbit {1, 4} quadratic construction over F_q for q = 3 mod 4 and all ranks k >= 14 with explicit transitive ground automorphisms)
+      - Theorem 3.5 (Symmetric two-orbit {1, 4} quadratic construction over F_q for q = 3 mod 4 and all ranks k >= 14 with explicit transitive ground automorphisms)
       - Theorems 4.1, 4.3 & 4.4 (Four-set multiplicity bound 72 |C|^2 <= d (|F| C(k,2))^2, variable-intersection finite bound, and m - 1 distinct realized pair intersections)
-      - Theorems 5.1 & 5.4 (Odd-conflict 3-sunflower-freeness, exact subset-parity double-counting identity, sharp m = 2 private-subset bound 3 S_odd <= 2 S_all + S_{priv,odd}, and finite zero-conflict clique bound |F| <= 2^k omega(H))
+      - Theorems 5.1 & 5.6 (Odd-conflict 3-sunflower-freeness, exact subset-parity double-counting identity, sharp m = 2 private-subset bound 3 S_odd <= 2 S_all + S_{priv,odd}, and finite zero-conflict clique bound |F| <= 2^k omega(H))
     module: SunflowerCrownJewels.CapFourRigidity
     file: lean/SunflowerCrownJewels/CapFourRigidity.lean
     theorems:
@@ -164,3 +164,17 @@ formalizations:
         line: 2447
       - name: SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
         line: 2470
+
+  - id: signed-two-sided-point-link
+    preprint: preprints/cap-four-rigidity/main.tex
+    preprint_results:
+      - Theorem 5.8 (Explicit F_{3^e}/F_{2^b} single-root and two-root signed two-sided cap-4 point-link constructions of width 2q + 2Q + 2, exact {1, 4} intersections, exact 1 sign conflict per pair, 3-sunflower-freeness, >= C(q, 2) private triples through the root per row, and exact (2/3, 1/3 - 1/n) global pair densities)
+    module: SunflowerCrownJewels.SignedPointLink
+    file: lean/SunflowerCrownJewels/SignedPointLink.lean
+    theorems:
+      - name: SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_field
+        line: 1994
+      - name: SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_pow_three
+        line: 2066
+      - name: SunflowerCrownJewels.SignedPointLink.exists_two_root_signed_point_link_pow_three
+        line: 2135

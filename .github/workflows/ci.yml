@@ -80,6 +80,9 @@ jobs:
           #print axioms SunflowerCrownJewels.CapFourRigidity.subset_parity_identity
           #print axioms SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound
           #print axioms SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
+          #print axioms SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_field
+          #print axioms SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_pow_three
+          #print axioms SunflowerCrownJewels.SignedPointLink.exists_two_root_signed_point_link_pow_three
           EOF
 
           set -o pipefail
@@ -132,6 +135,9 @@ jobs:
               "SunflowerCrownJewels.CapFourRigidity.subset_parity_identity",
               "SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound",
               "SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique",
+              "SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_field",
+              "SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_pow_three",
+              "SunflowerCrownJewels.SignedPointLink.exists_two_root_signed_point_link_pow_three",
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
 

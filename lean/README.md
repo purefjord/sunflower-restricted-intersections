@@ -12,7 +12,7 @@ lake exe cache get   # fetch prebuilt Mathlib .olean cache
 lake build           # compile and check all modules
 ```
 
-To audit the exact axiom footprint of all 42 headline theorems:
+To audit the exact axiom footprint of all 45 headline theorems:
 
 ```bash
 lake env lean --stdin <<'EOF'
@@ -59,6 +59,9 @@ import SunflowerCrownJewels
 #print axioms SunflowerCrownJewels.CapFourRigidity.subset_parity_identity
 #print axioms SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound
 #print axioms SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
+#print axioms SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_field
+#print axioms SunflowerCrownJewels.SignedPointLink.exists_signed_point_link_pow_three
+#print axioms SunflowerCrownJewels.SignedPointLink.exists_two_root_signed_point_link_pow_three
 EOF
 ```
 
@@ -77,3 +80,4 @@ See [`formalization.yaml`](formalization.yaml) for the machine-readable mapping 
 * [`SunflowerCrownJewels/CubicCapEight.lean`](SunflowerCrownJewels/CubicCapEight.lean): Characteristic-2 finite-field geometry and index-2 Artin–Schreier subgroup pigeonhole lemma, explicit `(6q - 4)`-uniform cap-8 `3`-sunflower-free family of size `q^3` over any binary field `F` (`|F| ≥ 4`), instantiation on `GaloisField 2 m` (`m ≥ 2`), and privately padded universal lower bound `(k + 4)^3 < 12^3 * |F|` for all `k ≥ 20`.
 * [`SunflowerCrownJewels/BinaryPolyDegree.lean`](SunflowerCrownJewels/BinaryPolyDegree.lean): Characteristic-2 subspace-scaled linearized polynomial construction achieving every fixed polynomial degree `m ≥ 2` at exponential pair cap `D_m ≤ 2^{2m-1} - 6`, width `< 2^{m+1} q`, and max point frequency `≤ 1/q`, yielding `k^m < (2^{m+2})^m * |F|` for all `r ≥ 3`, `m ≥ 2`, `k ≥ 2^{2m}`, plus growing-cap (`8 ≤ d ≤ k/2`) and half-rank diagonal (`d = k/2`) superpolynomial lower bounds.
 * [`SunflowerCrownJewels/CapFourRigidity.lean`](SunflowerCrownJewels/CapFourRigidity.lean): Fifteen finite structural rigidity theorems for cap-four sunflower-free families: exact cap-4 factorial-moment defect identity, triangle-free disjointness dichotomy, spectral `C_3`/`C_4` cycle supersaturation and multiplicity-two thresholds, finite Graham–Pollak defect inequality and biclique partition bound, symmetric two-orbit `{1, 4}` quadratic construction over `𝔽_q` (`q ≡ 3 mod 4`) and all ranks `k ≥ 14` with explicit transitive ground automorphisms, four-set multiplicity bound (`72 |C|^2 ≤ d (|F| C(k,2))^2`), variable-intersection finite bound, `m - 1` distinct realized pair intersections, odd-conflict 3-sunflower-freeness, exact subset-parity double-counting identity, sharp `m = 2` private-subset bound (`3 S_odd ≤ 2 S_all + S_{priv,odd}`), and finite signed zero-conflict clique inequality (`|F| ≤ 2^k ω(H)`).
+* [`SunflowerCrownJewels/SignedPointLink.lean`](SunflowerCrownJewels/SignedPointLink.lean): Three headline theorems formalizing Theorem 5.8 (explicit `𝔽_{3^e}/𝔽_{2^b}` single-root and two-root signed two-sided cap-4 point-link constructions of width `2q + 2Q + 2`, exact `{1, 4}` pairwise intersections, exact `1` sign conflict per distinct pair, `SunflowerFree 3`, exact `q * s` grid private triples through the root per row saturating `C(q, 2)` when `s = (q - 1)/2`, and exact `(2/3, 1/3 - 1/n)` global pair densities in the two-root family).

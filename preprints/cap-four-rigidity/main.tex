@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage[margin=25mm]{geometry}
 \usepackage{microtype}
@@ -39,8 +40,8 @@
 \newcommand{\PG}{\mathrm{PG}}
 
 \title{\textbf{Structural Rigidity of Cap-Four Sunflower-Free Set Families:\\
-Point-Link Graphons, Two-Orbit Symmetry, Multiplicities,\\
-and Signed Compatibility}}
+Point-Link Graphons, Two-Orbit Symmetry,\\
+Multiplicities, and Signed Compatibility}}
 
 \author{Christoffer Lindstr\"om\thanks{Working research draft prepared with substantial AI assistance (ChatGPT/Codex and Gemini) in exploration, proof drafting, and Lean~4 formalization; see Section~\ref{sec:verification} for verification and provenance details.}}
 \date{November 2026}
@@ -56,7 +57,7 @@ Let $M_r(k, d)$ denote the maximum cardinality of an $r$-sunflower-free family o
   \item \textbf{Four-set multiplicities, variable-intersection bounds, and $5/9$ global retention:} If every ground pair lies in at most $d$ sets of a collection $\CC$ of realized $4$-intersections, then $6|\CC| \le |\F|\binom{k}{2}\sqrt{d/2}$, yielding $|\F| = O(k^2\sqrt{\max(1, D)})$ unconditionally. Without an upper cap, minimum nonsingleton overlap $r \ge 2$ and maximum pair codegree $t \ge 1$ imply $(r-1)|\F| \le 4k((r-1)+(k-1)(t-1))$, and any $m$ sunflower-free rows realize at least $m - 1$ distinct intersections. Moreover, arbitrary retained subsets $P_i \subseteq V_i$ on a critical slice obey $\E\bigl||P_I \cap P_J| - 1\bigr| \ge 5/9 - o(1)$.
   \item \textbf{Signed compatibility dichotomy, private triples, and a quadratic point-link model:} Canonical link signs yield a dichotomy governed by the signed correlation energy $B = \sum_{x \neq y}(\E[s_x s_y])^2$: when $B = \Omega(1)$, the signed correlations have vanishing operator norm and diverging effective rank; when $B \to 0$, an intrinsic ground orientation forces a unique sink on almost every $4$-intersection (vs.\ sink probability $1/2$ on random within-row quadruples with identical pair marginals), and an exact subset-parity identity forces at least $\frac{1+2\gamma}{3} - o(1) \ge \frac{1}{3} - o(1)$ of $4$-pairs to admit a private triple through their sign-conflict point. Conversely, an explicit $\FF_{3^e}/\FF_{2^b}$ construction realizes balanced mixing links with $\Theta(k^2)$ private triples per row, showing that single-link counts cannot rule out superquadratic families.
 \end{enumerate}
-All fifteen finite structural theorems in this paper---including the exact defect identity, triangle-free disjointness dichotomy, spectral cycle bounds, Graham--Pollak defect and biclique partition bounds, symmetric two-orbit $\{1, 4\}$ family with transitive ground automorphisms, four-set multiplicity bound, variable-intersection bound, distinct realized intersections, odd-conflict parity criterion, subset-parity identity, private-subset bound, and finite signed clique bound---are formally verified in Lean~4 / Mathlib (\texttt{SunflowerCrownJewels.CapFourRigidity}) with zero \texttt{sorry} and standard axioms only.
+All eighteen finite structural theorems and explicit constructions in this paper---including the exact defect identity, triangle-free disjointness dichotomy, spectral cycle bounds, Graham--Pollak defect and biclique partition bounds, symmetric two-orbit $\{1, 4\}$ family with transitive ground automorphisms, four-set multiplicity bound, variable-intersection bound, distinct realized intersections, odd-conflict parity criterion, subset-parity identity, private-subset bound, finite signed clique bound, and both the single-root and two-root $\FF_{3^e}/\FF_{2^b}$ signed point-link constructions---are formally verified in Lean~4 / Mathlib (\texttt{SunflowerCrownJewels.CapFourRigidity} and \texttt{SunflowerCrownJewels.SignedPointLink}) with zero \texttt{sorry} and standard axioms only.
 \end{abstract}
 
 %=============================================================================
@@ -90,7 +91,10 @@ It is important to distinguish the two regimes cleanly. As noted by Chizewer~\ci
 
 \begin{table}[ht]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 Result & Statement & Nature & Verification \\
@@ -101,7 +105,7 @@ Thm.~\ref{thm:unique-graphon} & Unique balanced bipartite point-link limit $W_{\
 Thm.~\ref{thm:spectral-cycles} & Spectral $C_3$/$C_4$ bounds $\frac{9}{4}(\frac{2}{81}-t_4) \le t_3 \le 3(\frac{2}{81}-t_4)$ & Finite / Asymp. & Lean~4 \& Python \\
 Thm.~\ref{thm:gp-defect} & Graham--Pollak defect $\sum_{i \neq j}(L-1)^2 \ge \frac{n^2}{h+1} - n$ & Finite exact & Lean~4 \& Python \\
 Thm.~\ref{thm:two-orbit} & Two-orbit cap-$4$ quadratic ceiling $|\F| = O(k^2)$ & Asymptotic & Paper proof \\
-Prop.~\ref{prop:sym-supersat} & Symmetric singleton-core supersaturation $\liminf k S_1 \ge \frac{1}{324}$ & Finite / Asymp. & Lean~4 (spec.) \\
+Prop.~\ref{prop:sym-supersat} & Symmetric singleton-core supersaturation $\liminf \bar{k} S_1 \ge \frac{1}{324}$ & Finite / Asymp. & Lean~4 (spec.) \\
 Thm.~\ref{thm:two-orbit-construction} & Symmetric $\{1, 4\}$ family ($q^2$ rows, all $k \ge 14$, $2$ orbits) & Finite exact & Lean~4 \& Python \\
 Thm.~\ref{thm:four-set-mult} & Four-set multiplicity $6|\CC| \le |\F|\binom{k}{2}\sqrt{d/2}$, $O(k^2\sqrt{D})$ & Finite / Asymp. & Lean~4 \& Python \\
 Thm.~\ref{thm:var-inter} & Variable-intersection $(r-1)|\F| \le 4k((r-1)+(k-1)(t-1))$ & Finite exact & Lean~4 \& Python \\
@@ -110,9 +114,10 @@ Thm.~\ref{thm:retention} & Global retention lower bound $\E|Z - 1| \ge 5/9 - o(1
 Thm.~\ref{thm:odd-conflict} & Odd-conflict $3$-sunflower-freeness \& $|\F| \le 2^k \omega(H)$ & Finite exact & Lean~4 \& Python \\
 Thm.~\ref{thm:four-pt-sink} & $B \to 0$ four-point tournament sink test (1 vs.\ $1/2$) & Asymptotic & Paper \& Python \\
 Thm.~\ref{thm:subset-parity} & Subset-parity identity \& $3 S_{\mathrm{odd}} \le 2 S_{\mathrm{all}} + S_{\mathrm{priv,odd}}$ & Finite exact & Lean~4 \& Python \\
-Thm.~\ref{thm:signed-link-model} & $\FF_{3^e}/\FF_{2^b}$ balanced link with $\Theta(k^2)$ private triples/row & Explicit & Paper \& Python \\
+Thm.~\ref{thm:signed-link-model} & $\FF_{3^e}/\FF_{2^b}$ balanced link with $\Theta(k^2)$ private triples/row & Finite exact & Lean~4 \& Python \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Summary of results in this manuscript and their verification status.}
 \label{tab:summary}
 \end{table}
@@ -129,7 +134,7 @@ Let $\F$ be a nonempty finite family of finite sets with ground set $U = \bigcup
   T := \E\bigl[(Y - 1)(Y - 4)\mathbf{1}_{Y \ge 5}\bigr].
 \]
 
-\begin{theorem}[Exact Cap-Four Defect Identity; Lean~4: \texttt{cap\_four\_moment\_defect\_identity}]
+\begin{theorem}[Exact Cap-Four Defect Identity; Lean~4: \texttt{cap\_\allowbreak four\_\allowbreak moment\_\allowbreak defect\_\allowbreak identity}]
 \label{thm:defect-id}
 For every nonempty finite family $\F$ of finite sets (without any cap or sunflower assumption),
 \begin{equation}\label{eq:defect-id}
@@ -150,7 +155,7 @@ On the other hand, for every integer $y \in \NN$, evaluating $(y - 1)(y - 4)$ on
 Taking expectation over $(I, J)$, substituting~\eqref{eq:fact-mom}, and writing $\mu^2 - 4\mu + 4 = (\mu - 2)^2$ produces~\eqref{eq:defect-id}.
 \end{proof}
 
-\begin{lemma}[Triangle-Free Disjointness Dichotomy; Lean~4: \texttt{exists\_subfamily\_small\_disj\_or\_intersecting}]
+\begin{lemma}[Triangle-Free Disjointness Dichotomy; Lean~4: \texttt{exists\_\allowbreak subfamily\_\allowbreak small\_\allowbreak disj\_\allowbreak or\_\allowbreak intersecting}]
 \label{lem:disj-dichotomy}
 Let $\F$ be a $3$-sunflower-free family of nonempty finite sets and let $m \ge 1$ be an integer. Either the number of ordered disjoint pairs of distinct sets in $\F$ is strictly less than $|\F|^2 / m$, or there exists a pairwise-intersecting subfamily $\F' \subseteq \F$ of cardinality $|\F'| \ge |\F| / m$.
 \end{lemma}
@@ -174,7 +179,7 @@ For \emph{any} sequence of finite families satisfying~\eqref{eq:diffuse-hyp} (ev
 \end{corollary}
 
 \begin{proof}
-For a cap-$4$ $3$-sunflower-free family $\F'_m$, deleting $x$ from its owners leaves a cap-$3$ $3$-sunflower-free family of rank $\le k_m$, which has size at most $220 k_m^2$ by~\cite{lindstrom2026restricted}; thus $\max_x p_x \le 220 k_m^2 / |\F'_m| \to 0$. For the disjoint-pair density, if $\liminf \Prob_{\F_m}(Y = 0) = 0$ pass to a subsequence with $\F'_m = \F_m$; otherwise $\Prob_{\F_m}(Y = 0) \ge c > 0$ for all large $m$, and Lemma~\ref{lem:disj-dichotomy} with $m_0 = \lceil 2/c \rceil$ extracts an intersecting subfamily $\F'_m \subseteq \F_m$ of size $|\F'_m| \ge (c/2)|\F_m|$ with $\Prob_{\F'_m}(Y = 0) = 0$. Since pair cap $4$ restricts $Y \ge 5$ to the diagonal $I = J$, $T \le k_m^2 / |\F'_m| \to 0$.
+Delete $\emptyset$ from $\F_m$ if present (removing at most one set, so $|\F_m|/k_m^2 \to \infty$ is preserved and every remaining member is nonempty; in particular $\Prob_{\F_m}(Y = 0)$ equals the normalized count of ordered disjoint pairs of distinct sets). For any cap-$4$ $3$-sunflower-free family $\F'_m$, deleting $x$ from its owners leaves a cap-$3$ $3$-sunflower-free family of rank $\le k_m$, which has size at most $220 k_m^2$ by~\cite{lindstrom2026restricted}; thus $\max_x p_x \le 220 k_m^2 / |\F'_m| \to 0$. For the disjoint-pair density, if $\liminf \Prob_{\F_m}(Y = 0) = 0$ pass to a subsequence with $\F'_m = \F_m$; otherwise $\Prob_{\F_m}(Y = 0) \ge c > 0$ for all large $m$, and Lemma~\ref{lem:disj-dichotomy} with $m_0 = \lceil 1/c \rceil$ (so $\Prob_{\F_m}(Y = 0) \ge 1/m_0$) extracts an intersecting subfamily $\F'_m \subseteq \F_m$ of size $|\F'_m| \ge |\F_m|/\lceil 1/c \rceil$ with $\Prob_{\F'_m}(Y = 0) = 0$. Since pair cap $4$ restricts $Y \ge 5$ to the diagonal $I = J$, $T \le k_m^2 / |\F'_m| \to 0$.
 
 Now assume only~\eqref{eq:diffuse-hyp} and put $u := \max_x p_x$, $R := 4\Prob(Y = 0) + T$. Since $\sum p_x^3 \le u \mu$ and $\sum p_x^4 \ge 0$, Theorem~\ref{thm:defect-id} gives $(\mu - 2)^2 - 2u\mu \le R$, i.e.,
 \[
@@ -226,12 +231,12 @@ by Cauchy--Schwarz (since $\E[(D - 2)^2] = \Var(D) + (\mu - 2)^2 \to 0$). Conseq
 \]
 uniformly over all $A \subseteq L_x$ of density at least $\varepsilon$. By Step~1, the average of $J_x$ on $A \times L_x$ is $1 - 2/3 + o_\varepsilon(1) = 1/3 + o_\varepsilon(1)$.
 
-Let $W : [0, 1]^2 \to [0, 1]$ be any graphon subsequential cut-distance limit of typical links $J_x$, with integral operator $T_W : L^2[0,1] \to L^2[0,1]$. The preceding uniform degree estimate yields $\int_0^1 W(s, t)\,dt = d := 1/3$ for a.e.\ $s$, so $T_W \mathbf{1} = d \mathbf{1}$. Moreover, for every bounded measurable $g : [0, 1] \to \RR$ with $\int g = 0$, testing step approximations against $1 - R_x/3$ gives
+Let $W : [0, 1]^2 \to [0, 1]$ be any graphon subsequential cut-distance limit of typical links $J_x$, with integral operator $T_W : L^2[0,1] \to L^2[0,1]$. The preceding uniform degree estimate yields $\int_0^1 W(s, t)\,dt = d := 1/3$ for a.e.\ $s$, so $T_W \mathbf{1} = d \mathbf{1}$. Moreover, for every bounded measurable $g : [0, 1] \to \RR$ with $\int_0^1 g = 0$ and $\|g\|_\infty =: M < \infty$, relabel each $J_x$ along the subsequence so that $\|W_{J_x} - W\|_\square \to 0$, and form its vertex-interval averages $g_i := |L_x|\int_{I_i} g(s)\,ds$ on the equal-length vertex intervals $I_i \subseteq [0, 1]$ ($i \in L_x$). Then $\sum_{i \in L_x} g_i = |L_x|\int_0^1 g = 0$, $|g_i| \le M$, and $\langle g, T_{W_{J_x}} g \rangle = \frac{1}{|L_x|^2}\sum_{i, j \in L_x} g_i g_j J_x(i, j)$. Comparing against $1 - R_x/3$ gives
 \[
   \frac{1}{|L_x|^2}\sum_{i, j \in L_x} g_i g_j \bigl(1 - R_x(i, j)/3\bigr)
   = -\frac{1}{3|L_x|^2}\sum_{i, j \in L_x} g_i g_j R_x(i, j) \le 0
 \]
-since $R_x \succeq 0$. Passing to the cut limit using Step~1 yields $\langle g, T_W g \rangle \le 0$ for all $g \perp \mathbf{1}$.
+since $R_x \succeq 0$. Since the error from replacing $J_x$ by $1 - R_x/3$ is at most $M^2 \|J_x - (1 - R_x/3)\|_{L^1(L_x^2)} \to 0$ (Step~1) and $|\langle g, T_{W_{J_x} - W} g \rangle| \le 4 M^2 \|W_{J_x} - W\|_\square \to 0$, passing to the limit yields $\langle g, T_W g \rangle \le 0$ for all bounded $g \perp \mathbf{1}$, hence by density for all $g \in L^2[0, 1]$ with $g \perp \mathbf{1}$.
 
 \smallskip\noindent\textbf{Step 3: Partition trace bound and uniqueness under triangle-freeness.}
 By Step~2, the compact self-adjoint operator $T_W$ decomposes as $T_W = d\Pi - N$, where $\Pi = \mathbf{1} \otimes \mathbf{1}$ projects onto constants and $N \succeq 0$ is compact positive semidefinite on $\mathbf{1}^\perp$ with eigenvalues $d a_1 \ge d a_2 \ge \dots \ge 0$. For any finite measurable partition $\mathcal{P} = \{E_1, \dots, E_m\}$ of $[0, 1]$ into positive-measure sets, let $P$ be the orthogonal projection onto $\mathcal{P}$-step functions. Since $P\mathbf{1} = \mathbf{1}$ and $W \ge 0$,
@@ -249,18 +254,18 @@ Up to this point triangle-freeness has not been used. Now invoke triangle-freene
 Equality forces $a_1 = 1$ and $a_2 = a_3 = \dots = 0$. Hence $W(s, t) = d(1 - f(s) f(t))$ a.e., where $f \in L^2[0, 1]$ satisfies $\int f = 0$ and $\int f^2 = 1$. Since $W \ge 0$ a.e., $f(s)f(t) \le 1$ a.e.; on $S_+ := \{f > 1\}$ we have $f(s)f(t) > 1$ on $S_+ \times S_+$, forcing $\mu(S_+) = 0$, and similarly $\mu(\{f < -1\}) = 0$. Thus $|f| \le 1$ a.e., which with $\int f^2 = 1$ and $\int f = 0$ forces $f \in \{\pm 1\}$ a.e.\ with $\mu(f = 1) = \mu(f = -1) = \frac{1}{2}$. Therefore $W$ is weakly isomorphic to $W_{\mathrm{bip}}$. By graphon compactness~\cite{lovasz2012}, $\delta_\square(J_x, W_{\mathrm{bip}}) \to 0$ in probability.
 
 \smallskip\noindent\textbf{Step 4: Canonical spectral bipartition.}
-After relabeling $L_x$ so that $\|W_{J_x} - W_{\mathrm{bip}}\|_\square \to 0$, let $K := W_{J_x} - W_{\mathrm{bip}}$ (so $|K| \le 1$). For any unit $g \in L^2[0, 1]$ and threshold $R > 0$, split $g = g_1 + g_2$ with $g_1 = g\mathbf{1}_{|g| \le R}$; then $\|g_2\|_1 \le 1/R$ and $\|g_1\|_1 \le 1$, so
+After relabeling $L_x$ so that $\|W_{J_x} - W_{\mathrm{bip}}\|_\square \to 0$, let $K := W_{J_x} - W_{\mathrm{bip}}$ (so $|K| \le 1$). If $\|K\|_\square = 0$ then $T_K = 0$; otherwise, for any unit $g \in L^2[0, 1]$ and threshold $R > 0$, split $g = g_1 + g_2$ with $g_1 = g\mathbf{1}_{|g| \le R}$; then $\|g_2\|_1 \le 1/R$ and $\|g_1\|_1 \le 1$, so
 \[
   |\langle g, T_K g \rangle| \le 4 R^2 \|K\|_\square + \frac{2}{R} + \frac{1}{R^2}.
 \]
-Setting $R = \|K\|_\square^{-1/3}$ gives $\|T_{W_{J_x}} - T_{W_{\mathrm{bip}}}\|_{\op} \le O(\|K\|_\square^{1/3}) \to 0$. Because $T_{W_{\mathrm{bip}}}$ has simple least eigenvalue $-1/3$ separated by $1/3$ from the rest of its spectrum, Davis--Kahan implies that for typical $x$ the least normalized eigenvalue of $J_x$ is simple and near $-1/3$, and its unit eigenvector $v_x$ (as a step function) satisfies $\min_{\varepsilon \in \{\pm 1\}} \|v_x - \varepsilon f_{\mathrm{bip}}\|_{L^2} \to 0$. Since $|f_{\mathrm{bip}}| = 1$ everywhere, at most $\|v_x - \varepsilon f_{\mathrm{bip}}\|_{L^2}^2 = o(1)$ fraction of vertices have wrong or zero sign, yielding the canonical bipartition of claim~(2).
+Setting $R = \|K\|_\square^{-1/3}$ gives $\|T_{W_{J_x}} - T_{W_{\mathrm{bip}}}\|_{\op} \le O(\|K\|_\square^{1/3}) \to 0$. Because the step-function operator $T_{W_{J_x}}$ shares all nonzero eigenvalues and piecewise-constant eigenfunctions with the normalized adjacency matrix $\frac{1}{|L_x|} J_x$, and $T_{W_{\mathrm{bip}}}$ has simple least eigenvalue $-1/3$ separated by $1/3$ from the rest of its spectrum, Davis--Kahan implies that for typical $x$ the least normalized eigenvalue of $J_x$ is simple and near $-1/3$, and its unit eigenvector $v_x$ (as a step function) satisfies $\min_{\varepsilon \in \{\pm 1\}} \|v_x - \varepsilon f_{\mathrm{bip}}\|_{L^2} \to 0$. Since $|f_{\mathrm{bip}}| = 1$ everywhere, at most $\|v_x - \varepsilon f_{\mathrm{bip}}\|_{L^2}^2 = o(1)$ fraction of vertices have wrong or zero sign, yielding the canonical bipartition of claim~(2).
 \end{proof}
 
 \subsection{Spectral $C_3$/$C_4$ Cycle Supersaturation}
 
 Because Steps 1--3 of Theorem~\ref{thm:unique-graphon} up to~\eqref{eq:trace-bound} never used triangle-freeness, they yield sharp quantitative supersaturation of singleton-core sunflowers whenever the average four-cycle density of $J_x$ falls below the balanced bipartite maximum $2/81$.
 
-\begin{theorem}[Spectral $C_3$/$C_4$ Cycle Supersaturation; Lean~4: \texttt{spectral\_cycle\_supersaturation}]
+\begin{theorem}[Spectral $C_3$/$C_4$ Cycle Supersaturation; Lean~4: \texttt{spectral\_\allowbreak cycle\_\allowbreak supersaturation}]
 \label{thm:spectral-cycles}
 \leavevmode
 \begin{enumerate}[nosep,leftmargin=*]
@@ -303,7 +308,7 @@ since $t_3(x) \in [0, 1]$. Substituting $\mu \to 2$ and $\bar{t}_3 \ge \frac{9}{
 
 Let $A_1, B_1, \dots, A_h, B_h \subseteq [n]$ define $h$ complete bipartite graphs with $A_r \cap B_r = \emptyset$ for every $r$, and let $L(i, j) := |\{r \in [h] : (i \in A_r \land j \in B_r) \lor (i \in B_r \land j \in A_r)\}|$ count how many bicliques separate $i$ and $j$.
 
-\begin{theorem}[Finite Graham--Pollak Defect Inequality; Lean~4: \texttt{graham\_pollak\_defect\_ineq}]
+\begin{theorem}[Finite Graham--Pollak Defect Inequality; Lean~4: \texttt{graham\_\allowbreak pollak\_\allowbreak defect\_\allowbreak ineq}]
 \label{thm:gp-defect}
 For all integers $n, h \ge 0$ and all disjoint pairs $(A_r, B_r)_{r=1}^h$ on $[n]$,
 \begin{equation}\label{eq:gp-defect}
@@ -333,25 +338,25 @@ There exists an absolute constant $C > 0$ such that if $\F$ is a $3$-sunflower-f
 \end{theorem}
 
 \begin{proof}
-Suppose for contradiction that a sequence of such families $\F_m$ satisfies $n_m / k_m^2 \to \infty$ (where $n_m = |\F_m|$). Note first that every orbit of $G$ on unordered row pairs has a constant intersection size. Removing $\emptyset$ if present (at most one set; wait: $\emptyset$ cannot even occur once $n_m \ge 3$ unless all pairs are disjoint, impossible since $n_m > 2$), apply Corollary~\ref{cor:critical-slice}: on a positive-fraction critical subfamily $\F'_m \subseteq \F_m$, the defect identity forces both intersection sizes $1$ and $4$ to occur with positive limiting probabilities $(2/3, 1/3)$. Because $G$ has at most two orbits on unordered pairs of the \emph{entire} original family $\F_m$, every pair of distinct sets in $\F_m$ must have intersection size in $\{1, 4\}$, with exactly one $G$-orbit for size $1$ and one $G$-orbit for size $4$.
+Suppose for contradiction that a sequence of such families $\F_m$ satisfies $n_m / k_m^2 \to \infty$ (where $n_m = |\F_m|$). Note first that every orbit of $G$ on unordered row pairs has a constant intersection size. Removing $\emptyset$ if present deletes at most one set (and preserves $G$-invariance, since every ground permutation fixes $\emptyset$), leaving at least $n_m - 1$ nonempty sets while still having at most two $G$-orbits on unordered pairs. Applying Corollary~\ref{cor:critical-slice} yields a positive-fraction critical subfamily $\F'_m \subseteq \F_m$ on which the defect identity forces both intersection sizes $1$ and $4$ to occur with positive limiting probabilities $(2/3, 1/3)$. Because $G$ has at most two orbits on unordered pairs of the nonempty family $\F_m \setminus \{\emptyset\}$, every pair of distinct sets in $\F_m \setminus \{\emptyset\}$ must have intersection size in $\{1, 4\}$, with exactly one $G$-orbit for size $1$ and one $G$-orbit for size $4$.
 
-We now work directly on the entire original family $\F_m$: it satisfies $\max_x p_x \le 220 k_m^2 / n_m \to 0$, $\Prob(Y = 0) = 0$, and $T \le k_m^2 / n_m \to 0$, so Theorem~\ref{thm:unique-graphon} applies to $\F_m$ itself.
+We now replace $\F_m$ by $\F_m \setminus \{\emptyset\}$ (still of size $n_m - O(1)$): it satisfies $\max_x p_x \le 220 k_m^2 / |\F_m| \to 0$, $\Prob(Y = 0) = 0$, and $T \le k_m^2 / |\F_m| \to 0$, so Theorem~\ref{thm:unique-graphon} applies directly to $\F_m$ itself.
 
 Fix $\eta := 1/8$. At every ground point $x$ with $p_x \ge \eta / k_m$, define an intrinsic biclique $(A_x, B_x)$ on $L_x$ as follows: if the least adjacency eigenvalue of $J_x$ is negative and simple, let $A_x, B_x \subseteq L_x$ be the sets of vertices where a real unit eigenvector is strictly positive and strictly negative, respectively (an unordered pair $\{A_x, B_x\}$ preserved by every ground automorphism mapping $x$ to $x'$); otherwise take no biclique at $x$. Since $\sum_x p_x \le k_m$, the number $h_m$ of selected bicliques satisfies
 \[
   h_m \le \frac{k_m}{\eta / k_m} = \frac{k_m^2}{\eta} = 8 k_m^2.
 \]
-Let $L(i, j)$ count the selected bicliques separating rows $i$ and $j$. Because the rule is invariant under ground automorphisms and the threshold $p_x \ge \eta / k_m$ is $G$-invariant, $L(i, j)$ is constant on each of the two $G$-orbits: say $L(i, j) = a$ on every $1$-pair and $L(i, j) = b$ on every $4$-pair (with $a, b \in \NN$).
+Let $L(i, j)$ count the selected bicliques separating rows $i$ and $j$. Because the rule is invariant under ground automorphisms and the threshold $p_x \ge \eta / k_m$ is $G$-invariant, $L(i, j)$ is constant on each of the two $G$-orbits: say $L(i, j) = a$ on every $1$-pair and $L(i, j) = b$ on every $4$-pair, where $a \in \{0, 1\}$ and $b \in \{0, 1, 2, 3, 4\}$ (since $L(i, j) \le |V_i \cap V_j|$).
 
-By Theorem~\ref{thm:unique-graphon}(2), before the cutoff $p_x \ge \eta/k_m$, typical links split into two classes of relative size $\frac{1}{2} + o(1)$ and place all but $o(|L_x|^2)$ singleton edges across the split. Hence before the cutoff, the expected number of separating links for a random pair $(I, J)$ is $\sum_x 2(\frac{1}{2} + o(1))^2 p_x^2 = \frac{1}{2}\mu + o(1) = 1 + o(1)$. Dropping light points ($p_x < \eta/k_m$) reduces this expectation by at most $\frac{1}{2}\sum_{p_x < \eta/k_m} p_x^2 \le \frac{\eta}{2k_m}\sum_x p_x \le \frac{\eta}{2}$ and leaves at most $\sum_{p_x < \eta/k_m} p_x^2 + o(1) \le \eta + o(1)$ total mass of singleton pairs uncovered. Since $1$-pairs have total mass $\frac{2}{3} + o(1) > \eta = \frac{1}{8}$, at least one $1$-pair is covered ($a \ge 1$); on the other hand, a $1$-pair shares only one ground point, so $L(i, j) \le 1$, forcing $a = 1$.
+By Theorem~\ref{thm:unique-graphon}(2), before the cutoff $p_x \ge \eta/k_m$, typical links split into two classes of relative size $\frac{1}{2} + o(1)$ and place all but $o(|L_x|^2)$ singleton edges across the split; every atypical link $x$ separates at most $2|A_x||B_x| \le \frac{1}{2}|L_x|^2$ ordered pairs and thus contributes at most $\frac{1}{2} p_x^2$ (total $o(1)$). Hence before the cutoff, the expected number of separating links for a random pair $(I, J)$ is $\sum_x 2(\frac{1}{2} + o(1))^2 p_x^2 + o(1) = \frac{1}{2}\mu + o(1) = 1 + o(1)$. Dropping light points ($p_x < \eta/k_m$) reduces this expectation by at most $\frac{1}{2}\sum_{p_x < \eta/k_m} p_x^2 \le \frac{\eta}{2k_m}\sum_x p_x \le \frac{\eta}{2}$ and leaves at most $\sum_{p_x < \eta/k_m} p_x^2 + o(1) \le \eta + o(1)$ total mass of singleton pairs uncovered. Since $1$-pairs have total mass $\frac{2}{3} + o(1) > \eta = \frac{1}{8}$, at least one $1$-pair is covered ($a \ge 1$), forcing $a = 1$.
 
 Now evaluate $\E[L(I, J)]$: on one hand,
 \[
   1 - \frac{\eta}{2} - o(1) \le \E[L(I, J)] \le 1 + o(1);
 \]
-on the other hand, $\E[L(I, J)] = \frac{2}{3} a + \frac{1}{3} b + o(1) = \frac{2 + b}{3} + o(1)$. Since $\eta = 1/8$, we have $\frac{15}{16} - o(1) \le \frac{2 + b}{3} \le 1 + o(1)$, which for an integer $b \in \NN$ forces $b = 1$!
+on the other hand, since $a = 1$ and $b \le 4$ is bounded, $\E[L(I, J)] = \frac{2}{3} a + \frac{1}{3} b + o(1) = \frac{2 + b}{3} + o(1)$. Since $\eta = 1/8$, we have $\frac{15}{16} - o(1) \le \frac{2 + b}{3} \le 1 + o(1)$, which for an integer $b \in \{0, 1, 2, 3, 4\}$ forces $b = 1$!
 
-Therefore $L(i, j) = 1$ for \emph{every} distinct pair $i \neq j \in \F_m$: the $h_m$ selected bicliques partition the edges of $K_{n_m}$. By Theorem~\ref{thm:gp-defect} (Graham--Pollak), $n_m - 1 \le h_m \le 8 k_m^2$, contradicting $n_m / k_m^2 \to \infty$.
+Therefore $L(i, j) = 1$ for \emph{every} distinct pair $i \neq j \in \F_m$: the $h_m$ selected bicliques partition the edges of $K_{|\F_m|}$. By Theorem~\ref{thm:gp-defect} (Graham--Pollak), $|\F_m| - 1 \le h_m \le 8 k_m^2$, contradicting $n_m / k_m^2 \to \infty$.
 \end{proof}
 
 \begin{proposition}[Incidence- and Four-Pair-Transitive Variant]
@@ -360,26 +365,26 @@ Let $\F$ be a $k$-uniform $3$-sunflower-free family with pairwise intersections 
 \end{proposition}
 
 \begin{proof}
-Suppose $n / k^2 \to \infty$. Incidence transitivity makes all active point links $J_x$ isomorphic and regular on $m$ vertices, of degree $(\frac{1}{3} + o(1))m$. Since $J_x$ is triangle-free, every vertex neighborhood is an independent set. By cut convergence to $W_{\mathrm{bip}}$ (Theorem~\ref{thm:unique-graphon}), every independent set in $J_x$ has $o(m)$ vertices on at least one of the two approximate sides (uniformly over all independent sets). Hence every vertex of $J_x$ has more than $(\frac{1}{4} + \varepsilon)m$ neighbors on one approximate side (for a fixed $\varepsilon > 0$). Two vertices sending $> (\frac{1}{4} + \varepsilon)m$ edges into the same half of size $(\frac{1}{2} + o(1))m$ must share a common neighbor, so by triangle-freeness they cannot be adjacent. This produces an \emph{exact} bipartition of $L_x$, which is connected (minimum degree $> m/4$), hence canonical and balanced by regularity, covering every singleton edge ($a = 1$). Transitivity on $4$-pairs forces $L(i, j) = b$ constant on $4$-pairs; since $\E[L] = 1 + o(1)$ with no cutoff needed, $b = 1$. All active points share a single frequency $p_x = p$, so the number of active points is $k^2 / \mu = O(k^2)$, and Graham--Pollak yields $n - 1 = O(k^2)$.
+Suppose $n / k^2 \to \infty$. Incidence transitivity makes all active point links $J_x$ isomorphic and regular on $m$ vertices, of degree $(\frac{1}{3} + o(1))m$. Since $J_x$ is triangle-free, every vertex neighborhood is an independent set. By cut convergence to $W_{\mathrm{bip}}$ (Theorem~\ref{thm:unique-graphon}), every independent set in $J_x$ has $o(m)$ vertices on at least one of the two approximate sides (uniformly over all independent sets). Hence every vertex of $J_x$ has more than $(\frac{1}{4} + \varepsilon)m$ neighbors on one approximate side (for a fixed $\varepsilon > 0$). Two vertices sending $> (\frac{1}{4} + \varepsilon)m$ edges into the same half of size $(\frac{1}{2} + o(1))m$ must share a common neighbor, so by triangle-freeness they cannot be adjacent. This produces an \emph{exact} bipartition of $L_x$. Moreover, $J_x$ is connected: in any bipartite graph of minimum degree $\delta > m/4$, every connected component $C = A_C \sqcup B_C$ contains an edge and thus satisfies $|A_C| \ge \delta > m/4$ and $|B_C| \ge \delta > m/4$, so $|C| > m/2$, permitting at most one component. Hence the bipartition is unique (canonical) and balanced by regularity, covering every singleton edge ($a = 1$). Transitivity on $4$-pairs forces $L(i, j) = b \in \{0, 1, 2, 3, 4\}$ constant on $4$-pairs; since $\E[L] = 1 + o(1)$ with no cutoff needed, $b = 1$. All active points share a single frequency $p_x = p$, so the number of active points is $k^2 / \mu = O(k^2)$, and Graham--Pollak yields $n - 1 = O(k^2)$.
 \end{proof}
 
 \begin{proposition}[Symmetric Singleton-Core Supersaturation]
 \label{prop:sym-supersat}
-Let $(\F_m)$ be a sequence of exact $\{1, 4\}$ families (allowing sunflowers) with $n_m / k_m^2 \to \infty$, $\max_x p_x \to 0$, and a ground automorphism group having one orbit on $1$-pairs and one orbit on $4$-pairs (or alternatively, any diffuse sequence satisfying~\eqref{eq:diffuse-hyp} whose typical point links are vertex-transitive on an odd number of owners). Then the singleton-core sunflower probability $S_1$ satisfies
+Let $(\F_m)$ be a sequence of exact $\{1, 4\}$ families of sets of size at most $k_m$ (allowing sunflowers) with $n_m / k_m^2 \to \infty$, $\max_x p_x \to 0$, and a ground automorphism group having one orbit on $1$-pairs and one orbit on $4$-pairs; or alternatively, let $(\F_m)$ be any diffuse sequence satisfying~\eqref{eq:diffuse-hyp} whose typical point links are vertex-transitive on an odd number of owners. Letting $\bar{k}_m := \sum_x p_x$ denote the mean row size ($\bar{k}_m \le k_m$ in the bounded-rank case), the singleton-core sunflower probability $S_1$ satisfies
 \[
-  \liminf_{m \to \infty} k_m S_1 \ge \frac{1}{324}.
+  \liminf_{m \to \infty} \bar{k}_m S_1 \ge \frac{1}{324}.
 \]
 \end{proposition}
 
 \begin{proof}
-In the two-orbit case, the proof of Theorem~\ref{thm:two-orbit} rules out any subsequence free of singleton-core sunflowers (that proof only used triangle-freeness of $J_x$). Since every $1$-pair has a unique core $x$, the active singleton-supporting points form one orbit, so their links $J_x$ are isomorphic, edge-transitive, and nonbipartite (each contains a triangle). In a nonbipartite edge-transitive graph, no negative eigenvalue can be simple: a real unit eigenvector for a simple eigenvalue transforms by $\pm 1$ under automorphisms, and negativity forces some edge to connect opposite-sign vertices, whence edge-transitivity forces every edge to cross those two sign classes, making the graph bipartite, contradiction. (In the alternative vertex-transitive odd-order case, a simple negative eigenvector orthogonal to $\mathbf{1}$ would have constant nonzero magnitude and sum zero, impossible at odd order.)
+In the two-orbit case, the proof of Theorem~\ref{thm:two-orbit} rules out any subsequence free of singleton-core sunflowers (that proof only used triangle-freeness of $J_x$). Since every $1$-pair has a unique core $x$, the singleton-supporting points form one orbit, so their links $J_x$ are isomorphic, edge-transitive, and nonbipartite (each contains a triangle); points supporting no $1$-pair have empty link $J_x$, hence carry $o(1)$ total $p_x^2$-weight by Step~2 of Theorem~\ref{thm:unique-graphon} (which does not use triangle-freeness and forces edge density $1/3 + o(1)$ on typical links). In a nonbipartite edge-transitive graph, no negative eigenvalue can be simple: a real unit eigenvector $v$ for a simple eigenvalue transforms by $v \circ g = \pm v$ under every automorphism $g$, so the product $v(u)v(w)$ is invariant along the single edge orbit; negativity of the eigenvalue ($\sum_{u \sim w} v(u)v(w) < 0$) forces $v(u)v(w) < 0$ on at least one edge and hence on \emph{every} edge, making the graph bipartite, contradiction. (In the alternative vertex-transitive odd-order case, a simple negative eigenvector orthogonal to $\mathbf{1}$ would have constant nonzero magnitude and sum zero, impossible at odd order.)
 
-By convergence of the ordered spectra of cut-convergent graphons, every nonzero negative limiting eigenvalue $-d a_j$ has multiplicity at least $2$, so $2 a_j \le \sum_i a_i \le 1$, i.e.\ $a_j \le \frac{1}{2}$. By Theorem~\ref{thm:spectral-cycles}(1) (\texttt{spectral\_cycle\_multiplicity\_two}), $t_3 \ge \frac{1}{36}$ and $t_4 \le \frac{1}{72}$ on every typical limit. Applying Cauchy--Schwarz as in Theorem~\ref{thm:spectral-cycles}(2) gives $\liminf k_m S_1 \ge \liminf \mu^2 \bar{t}_3^2 \ge 4 \cdot (1/36)^2 = 1/324$. (The $3$-part symmetric kernel with off-diagonal weight $1/2$ has eigenvalues $1/3, -1/6, -1/6$ and attains both $1/36$ and $1/72$.)
+For any subsequential cut limit $W$ of typical links, if $T_W$ had a simple negative eigenvalue $-d a_j < 0$, then by compactness of $T_W$ it would be isolated from the rest of the spectrum of $T_W$, so the operator-norm convergence $\|T_{W_{J_x}} - T_W\|_{\op} \to 0$ (Step~4 of Theorem~\ref{thm:unique-graphon}) would force a simple negative eigenvalue in $J_x$ for large $m$, contradicting the finite obstruction above. Thus every nonzero negative limiting eigenvalue $-d a_j$ has multiplicity at least $2$, so $2 a_j \le \sum_i a_i \le 1$, i.e.\ $a_j \le \frac{1}{2}$. By Theorem~\ref{thm:spectral-cycles}(1) (\texttt{spectral\_cycle\_multiplicity\_two}), $t_3 \ge \frac{1}{36}$ and $t_4 \le \frac{1}{72}$ on every typical limit. Applying Cauchy--Schwarz as in Theorem~\ref{thm:spectral-cycles}(2) gives $\liminf \bar{k}_m S_1 \ge \liminf \mu^2 \bar{t}_3^2 \ge 4 \cdot (1/36)^2 = 1/324$. (The $3$-part symmetric kernel with off-diagonal weight $1/2$ has eigenvalues $1/3, -1/6, -1/6$ and attains both $1/36$ and $1/72$.)
 \end{proof}
 
 \subsection{Matching Symmetric Two-Orbit $\{1, 4\}$ Quadratic Construction}
 
-\begin{theorem}[Symmetric Two-Orbit $\{1, 4\}$ Family; Lean~4: \texttt{exists\_two\_orbit\_one\_four\_field}, \texttt{exists\_two\_orbit\_one\_four\_all\_ranks}]
+\begin{theorem}[Symmetric Two-Orbit $\{1, 4\}$ Family; Lean~4: \texttt{exists\_\allowbreak two\_\allowbreak orbit\_\allowbreak one\_\allowbreak four\_\allowbreak field}, \texttt{exists\_\allowbreak two\_\allowbreak orbit\_\allowbreak one\_\allowbreak four\_\allowbreak all\_\allowbreak ranks}]
 \label{thm:two-orbit-construction}
 For every finite field $\FF_q$ of order $q \equiv 3 \bmod 4$ and every integer $p \ge 0$, there exists a $(5q - 1 + p)$-uniform $3$-sunflower-free family $\F$ of cardinality $q^2$ whose distinct pairwise intersections all have size $1$ or $4$, together with a group of ground-set permutations preserving $\F$ and acting transitively on unordered $1$-pairs and transitively on unordered $4$-pairs. In particular, for every rank $k \ge 14$, taking $q = 3^{2j+1}$ with $5q - 1 \le k < 45q - 1$ yields a $k$-uniform two-orbit $\{1, 4\}$ $3$-sunflower-free family of cardinality $|\F| > \bigl((k + 1)/45\bigr)^2$.
 \end{theorem}
@@ -421,7 +426,7 @@ Direct substitution verifies $\pi_{\alpha, \beta, \gamma, \delta}(V(b, c)) = V(\
 
 \subsection{Bounding Size via Four-Set Pair Multiplicities}
 
-\begin{theorem}[Four-Set Multiplicity Bound; Lean~4: \texttt{card\_fourInter\_le\_of\_pair\_multiplicity}]
+\begin{theorem}[Four-Set Multiplicity Bound; Lean~4: \texttt{card\_\allowbreak fourInter\_\allowbreak le\_\allowbreak of\_\allowbreak pair\_\allowbreak multiplicity}]
 \label{thm:four-set-mult}
 Let $\F$ be a $3$-sunflower-free family of sets of size at most $k$ with pair cap $4$, and let $\CC$ be any collection of $4$-element sets each realized as $A \cap B$ for some distinct $A, B \in \F$. If every unordered pair $\{u, v\}$ of ground points lies in at most $d$ members of $\CC$, then
 \begin{equation}\label{eq:four-set-mult}
@@ -448,7 +453,7 @@ Theorem~\ref{thm:four-set-mult} immediately implies that any $3$-sunflower-free 
 
 \subsection{Variable-Intersection Finite Bounds Without an Upper Cap}
 
-\begin{theorem}[Variable-Intersection Bound; Lean~4: \texttt{card\_le\_of\_min\_inter\_and\_pair\_codegree}]
+\begin{theorem}[Variable-Intersection Bound; Lean~4: \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak min\_\allowbreak inter\_\allowbreak and\_\allowbreak pair\_\allowbreak codegree}]
 \label{thm:var-inter}
 Let $\F$ be a $3$-sunflower-free family of nonempty sets of size at most $k$. Suppose that every distinct pair $A, B \in \F$ with $|A \cap B| \ge 2$ satisfies $|A \cap B| \ge r$ (for an integer $r \ge 2$), and that every unordered pair of distinct ground points lies in at most $t$ members of $\F$ (for $t \ge 1$). No upper bound on pairwise intersection sizes is assumed. Then
 \begin{equation}\label{eq:var-inter}
@@ -465,7 +470,7 @@ Fix any ground point $x$ and consider the point link $\F_x = \{A \setminus \{x\}
 
 For projective subspaces over any finite field $\FF_q$ meeting in at most a line, taking $r = q + 1$ and $t = 2$ gives the explicit cap-free bound $|\F| \le 4k(1 + (k - 1)/q)$, even when $q$ grows with $k$. For arbitrary intersection sizes, the next lemma converts a bound $d$ on distinct realized intersections containing a ground pair directly into a codegree bound $t \le d + 1$.
 
-\begin{theorem}[Distinct Realized Pair Intersections; Lean~4: \texttt{card\_realized\_intersections\_ge}]
+\begin{theorem}[Distinct Realized Pair Intersections; Lean~4: \texttt{card\_\allowbreak realized\_\allowbreak intersections\_\allowbreak ge}]
 \label{thm:realized-inters}
 Every nonempty $3$-sunflower-free family $\F$ realizes at least $|\F| - 1$ distinct sets as pairwise intersections of distinct members: $\bigl|\{A \cap B : A, B \in \F,\, A \neq B\}\bigr| \ge |\F| - 1$.
 \end{theorem}
@@ -489,13 +494,13 @@ uniformly over all choices of $(P_i)$.
 Put $h := \E[Z]$, $e := \E[(Z - 1)_+]$, $b := \Prob(Z = 0)$, and $\alpha := \Prob(Y = 4,\, Z = 0)$. Since $Z \in \NN$, we have $Z - 1 = (Z - 1)_+ - \mathbf{1}_{Z = 0}$ and $|Z - 1| = (Z - 1)_+ + \mathbf{1}_{Z = 0}$, so $b = 1 - h + e$ and $\E|Z - 1| = 1 - h + 2e$.
 
 \smallskip\noindent\textbf{Linear lower bound on $e$.}
-By Theorem~\ref{thm:unique-graphon}, at each typical point $x$ the link $J_x$ converges in cut distance to $W_{\mathrm{bip}}$. Let $a_x^+, a_x^-$ be the fractions of all rows retaining $x$ in $P_i$ on the two canonical sides of $L_x$, and put $\delta_x := a_x^+ - a_x^-$. Because cut convergence uniformly controls edge densities between arbitrary subsets of $L_x$, the probability that $(I, J)$ is a singleton pair ($Y = 1$) whose unique shared point is retained by both $P_I$ and $P_J$ equals
+By Theorem~\ref{thm:unique-graphon}, at each typical point $x$ the link $J_x$ converges in cut distance to $W_{\mathrm{bip}}$: assigning the $o(|L_x|)$ zero-eigenvector coordinates arbitrarily into $L_x^+ \sqcup L_x^-$ yields a true partition $L_x = L_x^+ \sqcup L_x^-$ (and an arbitrary partition on atypical links). Let $a_x^+, a_x^-$ be the fractions of all rows retaining $x$ in $P_i$ on the two sides of $L_x$, so that $a_x^+ + a_x^- = r_x := \Prob(x \in P_I)$ identically, and put $\delta_x := a_x^+ - a_x^-$. Letting $\varepsilon_x := \delta_\square(J_x, W_{\mathrm{bip}})$ (which depends only on $\F_m$ and satisfies $\sum_x \varepsilon_x p_x^2 = o(1)$), cut approximation controls edge counts between arbitrary subsets of $L_x$ up to $O(\varepsilon_x) |L_x|^2$ uniformly over $(P_i)$. Hence the probability that $(I, J)$ is a singleton pair ($Y = 1$) whose unique shared point is retained by both $P_I$ and $P_J$ equals
 \[
   \Prob(Y = 1,\, Z = 1) = \sum_x 2 \cdot \frac{2}{3} a_x^+ a_x^- + o(1)
   = \frac{1}{3}\sum_x \bigl((a_x^+ + a_x^-)^2 - \delta_x^2\bigr) + o(1)
   = \frac{h - \sum_x \delta_x^2}{3} + o(1),
 \]
-using $\sum_x (a_x^+ + a_x^-)^2 = \E[Z] = h$ (with negligible error from atypical links, whose total $p_x^2$ weight is $o(1)$). Since $\Prob(Y = 1) = \frac{2}{3} + o(1)$, the remaining singleton pairs have $Z = 0$:
+uniformly over all choices of $(P_i)$, using $\sum_x (a_x^+ + a_x^-)^2 = \sum_x r_x^2 = \E[Z] = h$. Since $\Prob(Y = 1) = \frac{2}{3} + o(1)$, the remaining singleton pairs have $Z = 0$:
 \[
   \Prob(Y = 1,\, Z = 0) = \frac{2}{3} - \frac{h - \sum_x \delta_x^2}{3} + o(1).
 \]
@@ -508,7 +513,7 @@ Adding $\alpha = \Prob(Y = 4,\, Z = 0)$ and noting that all other sizes have $o(
 (since $2b + e = 2(1 - h + e) + e = 2 - 2h + 3e \ge 1 - o(1)$).
 
 \smallskip\noindent\textbf{Quadratic lower bound on $e$.}
-Write $r_x := \Prob(x \in P_I) \le p_x$. Applying the exact factorial-moment identity~\eqref{eq:fact-mom} to the retained family $(P_i)$ gives
+Write $r_x := \Prob(x \in P_I) \le p_x$. Since the algebraic expansion proving~\eqref{eq:fact-mom} holds verbatim for any indexed finite sequence of sets $(P_1, \dots, P_n)$ (repetitions allowed), applying~\eqref{eq:fact-mom} to $(P_i)_{i=1}^n$ gives
 \[
   \E[Z(Z - 1)] \ge h^2 - 2\sum_x r_x^3 \ge h^2 - 2(\max_x p_x) h = h^2 - o(1),
 \]
@@ -531,7 +536,7 @@ Equality in Theorem~\ref{thm:retention} occurs at $h = 2/3$, $b = 4/9$, $e = 1/9
 
 Suppose each incidence $(A, x)$ ($x \in A \in \F$) is assigned a sign $\sigma_x(A) \in \{\pm 1\}$, and for distinct rows $A, B \in \F$ let $L(A, B) := |\{x \in A \cap B : \sigma_x(A) \neq \sigma_x(B)\}|$ count conflicting shared points. (The special case $L(A, B) = 1$ for all distinct pairs is the one-neighborly code condition studied in connection with bipartite coverings by Grytczuk, Kisielewicz, and Przes{\l}awski~\cite{gkp2024}.)
 
-\begin{theorem}[Odd-Conflict Parity and Zero-Conflict Cliques; Lean~4: \texttt{sunflowerFree\_of\_odd\_sign\_conflicts}, \texttt{card\_le\_two\_pow\_mul\_zeroConflict\_clique}]
+\begin{theorem}[Odd-Conflict Parity and Zero-Conflict Cliques; Lean~4: \texttt{sunflowerFree\_\allowbreak of\_\allowbreak odd\_\allowbreak sign\_\allowbreak conflicts}, \texttt{card\_\allowbreak le\_\allowbreak two\_\allowbreak pow\_\allowbreak mul\_\allowbreak zeroConflict\_\allowbreak clique}]
 \label{thm:odd-conflict}
 \leavevmode
 \begin{enumerate}[nosep,leftmargin=*]
@@ -570,7 +575,21 @@ On any diffuse $3$-sunflower-free sequence satisfying~\eqref{eq:diffuse-hyp}:
 \begin{proof}
 For (1), weighted balance of typical links gives $\E[Z_{\mathrm{sgn}}] = \sum_x (\E s_x)^2 = o(1)$, so $\E[L] = \frac{1}{2}(\mu - \E Z_{\mathrm{sgn}}) = 1 + o(1)$. Since almost every singleton pair has $L = 1$ (and $Y = 1$ has probability $\frac{2}{3} + o(1)$ while $Y = 4$ has probability $\frac{1}{3} + o(1)$), $\E[L \mid Y = 4] = 1 + o(1)$ and $\E[Y Z_{\mathrm{sgn}}] = \E[Y(Y - 2L)] = 6 - 2(1 \cdot \frac{2}{3} + 4 \cdot 1 \cdot \frac{1}{3}) + o(1) = 2 + o(1)$. Exactly $\E[Z_{\mathrm{sgn}}^2] = \sum_x p_x^2 + \sum_{x \neq y}(\E[s_x s_y])^2 = \mu + B$. Expanding $4\E[L(L - 1)] = \E[(Y - Z_{\mathrm{sgn}})(Y - Z_{\mathrm{sgn}} - 2)] = \E[Y^2] - 2\E[Y Z_{\mathrm{sgn}}] + \E[Z_{\mathrm{sgn}}^2] - 2\E[Y] + 2\E[Z_{\mathrm{sgn}}] = 6 - 4 + (2 + B) - 4 + o(1) = B + o(1)$. Since $\E[L - 1] = o(1)$, we have $\E[(L - 1)_+] = \Prob(L = 0) + o(1)$ and $\E[(L - 1)^2] = \E[L(L - 1)] + o(1) = B/4 + o(1)$. On $L \in \{2, 3, 4\}$, $2(L - 1) \le L(L - 1) \le 4(L - 1)$ (while $L \ge 5$ implies $Y \ge 5$, contributing $o(1)$ via $T \to 0$), yielding $B/16 - o(1) \le \Prob(L = 0) \le B/8 + o(1)$.
 
-For (2), take any positive-fraction subfamily $A \subseteq \F$. Diffuseness, $\Prob(Y = 0) \to 0$, and $T \to 0$ pass to $A$ (with $p_x(A) = O(p_x)$), so Theorem~\ref{thm:unique-graphon} applies to $A$. On a typical link of $A$, the inherited signs from $\F$ still put $o(m^2)$ singleton edges within each class; by the balanced cut limit $W_{\mathrm{bip}}$, any set with $o(m^2)$ internal edges has density at most $\frac{1}{2} + o(1)$, forcing both inherited classes inside $A$ to have size $(\frac{1}{2} + o(1))m$. Hence $\sum_x (\E[\mathbf{1}_A s_x])^2 = o(1)$ uniformly over all $A \subseteq \F$ (for $|A| = o(n)$, $|Z_{\mathrm{sgn}}(i, j)| \le 4$ off diagonal plus the $O(\E|V_I|/n)$ diagonal bound gives $o(1)$ directly). By Cauchy--Schwarz, the normalized signed row Gram matrix $G_{\mathrm{sgn}}(i, j) = \frac{1}{n} Z_{\mathrm{sgn}}(i, j)$ has cut norm $o(1)$, hence operator norm $o(1)$ (by the same truncation estimate as Step~4 of Theorem~\ref{thm:unique-graphon} for its bounded off-diagonal part plus the negligible tail and diagonal). Because $M_{\mathrm{sgn}}$ and $G_{\mathrm{sgn}}$ share all nonzero eigenvalues, $\|M_{\mathrm{sgn}}\|_{\op} \to 0$.
+For (2), take any subfamily $A \subseteq \F$ of density $\alpha := |A|/n$. If $\alpha$ is bounded away from $0$, then diffuseness, $\Prob(Y = 0) \to 0$, and $T \to 0$ pass to $A$ (with $p_x(A) \le \alpha^{-1} p_x$), so Theorem~\ref{thm:unique-graphon} applies to $A$. Moreover, the total normalized number of same-sign singleton pairs inside $A$ satisfies $|E_{\mathrm{bad}}(A)| / |A|^2 \le \alpha^{-2} |E_{\mathrm{bad}}(\F)| / n^2 = o_\alpha(1)$, so on a typical link of $A$ the signs inherited from $\F$ still place $o_\alpha(m^2)$ singleton edges within each sign class. By the balanced cut limit $W_{\mathrm{bip}}$, any vertex subset with $o(m^2)$ internal edges has density at most $\frac{1}{2} + o(1)$, forcing both inherited classes inside $A$ to have relative size $\frac{1}{2} + o_\alpha(1)$; hence $\sum_x (\E[\mathbf{1}_A s_x])^2 = o_\alpha(1)$. For small $\alpha$, the pointwise bound $|Z_{\mathrm{sgn}}(I, J)| \le Y$ directly gives
+\[
+  \sum_x \bigl(\E[\mathbf{1}_A s_x]\bigr)^2 = \E\bigl[\mathbf{1}_A(I)\mathbf{1}_A(J) Z_{\mathrm{sgn}}(I, J)\bigr]
+  \le 4\alpha^2 + \E[Y \mathbf{1}_{Y \ge 5}] \le 4\alpha^2 + \tfrac{5}{4} T.
+\]
+Combining the two regimes shows $\sup_{A \subseteq \F} \sum_x (\E[\mathbf{1}_A s_x])^2 \to 0$, so by Cauchy--Schwarz the normalized signed row Gram matrix $G_{\mathrm{sgn}}(i, j) := \frac{1}{n} Z_{\mathrm{sgn}}(i, j)$ has vanishing cut norm: $\|G_{\mathrm{sgn}}\|_\square \to 0$. To upgrade this to operator norm without assuming pair cap $4$, decompose $Z_{\mathrm{sgn}} = Z^{\le 4} + Z^{\ge 5}$ where $Z^{\le 4} := Z_{\mathrm{sgn}}\mathbf{1}_{Y \le 4}$ (bounded everywhere by $4$, including the diagonal) and $Z^{\ge 5} := Z_{\mathrm{sgn}}\mathbf{1}_{Y \ge 5}$. Then
+\[
+  \left\|\frac{1}{n} Z^{\ge 5}\right\|_{\op}
+  \le \left\|\frac{1}{n} Z^{\ge 5}\right\|_F
+  \le \sqrt{\E[Y^2 \mathbf{1}_{Y \ge 5}]}
+  \le \frac{5}{2}\sqrt{T} \to 0
+  \quad\text{and}\quad
+  \left\|\frac{1}{n} Z^{\ge 5}\right\|_\square \le \E[Y \mathbf{1}_{Y \ge 5}] \le \frac{5}{4} T \to 0.
+\]
+Hence $\|\frac{1}{n} Z^{\le 4}\|_\square \to 0$, and applying the truncation bound of Theorem~\ref{thm:unique-graphon} (Step~4) to the bounded kernel $\frac{1}{4} Z^{\le 4}$ yields $\|\frac{1}{n} Z^{\le 4}\|_{\op} \to 0$, thus $\|G_{\mathrm{sgn}}\|_{\op} \to 0$. Because $M_{\mathrm{sgn}}$ and $G_{\mathrm{sgn}}$ share all nonzero eigenvalues, $\|M_{\mathrm{sgn}}\|_{\op} \to 0$.
 \end{proof}
 
 We now analyze the complementary branch $B \to 0$ (where almost every $4$-pair has $L = 1$). Orient every unordered pair $\{x, y\}$ of distinct ground points using $a_{xy} := \E[\sigma_x \mid x, y \in V_I]$: direct $x \to y$ if $|a_{xy}| > |a_{yx}|$, breaking ties arbitrarily. A \emph{sink} in a vertex subset $Q$ is a vertex $y \in Q$ with $x \to y$ for all $x \in Q \setminus \{y\}$.
@@ -586,9 +605,15 @@ On a diffuse $3$-sunflower-free critical sequence~\eqref{eq:diffuse-hyp} with $B
 \end{theorem}
 
 \begin{proof}
-Weight ordered distinct ground pairs $(x, y)$ by $p_{xy}^2 / 4$ (whose total mass tends to $1$ since $\sum_{x \neq y} p_{xy}^2 = \E[Y(Y-1)] \to 4$). On common owners of $x, y$, put $a = a_{xy}$, $b = a_{yx}$, and $c = \E[\sigma_x \sigma_y \mid x, y \in V_I]$. Since $\sum_{x, y} (\E[s_x \mathbf{1}_y])^2 = \E[Y Z_{\mathrm{sgn}}] \to 2$ and the diagonal $\sum_x (\E s_x)^2 = o(1)$, we have $\E_{\mathrm{pair}}[a^2 + b^2] \to 1$, while $B \to 0$ gives $\E_{\mathrm{pair}}[c^2] \to 0$. Putting $s := \max(|a|, |b|)$ and $t := \min(|a|, |b|)$, every joint distribution of two $\pm 1$ variables satisfies $s + t \le 1 + |c|$ (check on all four sign patterns: $|a| + |b| = |\E[\sigma_x \pm \sigma_y]| \le \E|\sigma_x \pm \sigma_y| = 1 \pm \E[\sigma_x \sigma_y]$ for an appropriate sign choice!). Hence $a^2 + b^2 \le s + |c|$ and $t \le 1 - s + |c|$, forcing $\E_{\mathrm{pair}}[1 - s] \to 0$ and $\E_{\mathrm{pair}}[t] \to 0$. Thus for almost every weighted pair $x \to y$, the outgoing endpoint $x$ has essentially a deterministic sign on common owners of $\{x, y\}$, while the incoming endpoint $y$ is asymptotically balanced. A typical $4$-pair contains six such pairs, so with probability $1 - o(1)$ no sign disagreement can occur at any outgoing endpoint; its unique disagreement point therefore receives all three arrows, proving (1).
+Weight ordered distinct ground pairs $(x, y)$ by $p_{xy}^2 / 4$ (whose total mass tends to $1$ since $\sum_{x \neq y} p_{xy}^2 = \E[Y(Y-1)] \to 4$). On common owners of $x, y$, put $a = a_{xy}$, $b = a_{yx}$, and $c = \E[\sigma_x \sigma_y \mid x, y \in V_I]$. Since $\sum_{x, y} (\E[s_x \mathbf{1}_y])^2 = \E[Y Z_{\mathrm{sgn}}] \to 2$ and the diagonal $\sum_x (\E s_x)^2 = o(1)$, summing over ordered distinct pairs gives $\sum_{x \neq y} p_{xy}^2 (a_{xy}^2 + a_{yx}^2) = 2\sum_{x \neq y} (\E[s_x \mathbf{1}_y])^2 = 4 + o(1)$, whence $\E_{\mathrm{pair}}[a^2 + b^2] \to 1$; meanwhile $B \to 0$ gives $\E_{\mathrm{pair}}[c^2] \to 0$. Putting $s := \max(|a|, |b|)$ and $t := \min(|a|, |b|)$, choose $\varepsilon \in \{\pm 1\}$ so that $|a| + |b| = |\E[\sigma_x + \varepsilon\sigma_y]|$; since $|\sigma_x + \varepsilon\sigma_y| = 1 + \varepsilon\sigma_x\sigma_y$ holds pointwise on $\{\pm 1\}^2$ (both sides equal $2$ when $\sigma_x = \varepsilon\sigma_y$ and $0$ otherwise), taking expectations yields $s + t \le 1 + \varepsilon c \le 1 + |c|$. Hence $a^2 + b^2 \le s + |c|$ and $t \le 1 - s + |c|$, forcing $\E_{\mathrm{pair}}[1 - s] \to 0$ and $\E_{\mathrm{pair}}[t] \to 0$. Thus for almost every weighted pair $x \to y$, the outgoing endpoint $x$ has essentially a deterministic sign on common owners of $\{x, y\}$, while the incoming endpoint $y$ is asymptotically balanced. A typical $4$-pair contains six such pairs, so with probability $1 - o(1)$ no sign disagreement can occur at any outgoing endpoint; its unique disagreement point therefore receives all three arrows, proving (1).
 
-For (2), on a typical link $L_x$, write $r_y := p_{xy}/p_x$ ($y \neq x$) and $U_x := \{y : x \to y\}$. Then $\|r - p\|_2 = o(1)$, and the residual Gram matrix $R_x$ equals $2J + \sigma\sigma^T + o(1)$ in normalized cut norm (since $R_x \approx 3(J - J_x)$ and $J_x \approx \frac{1}{3}(J - \sigma\sigma^T)$). Testing $R_x$ against $\sigma$ gives $\sum_{y \neq x} r_y^2 a_{xy}^2 = 1 + o(1)$. The two-bit convergence $a_{xy}^2 \approx \mathbf{1}_{y \in U_x}$ averaged over $x$ yields $\sum_{y \in U_x} p_y^2 = 1 + o(1)$ and $\sum_{y \notin U_x} r_y^2 a_{xy}^2 = o(1)$. Put $g(i) := \sum_{y \in U_x \cap V_i} p_y$ for $i \in L_x$; then $\E[g \mid x] = 1 + o(1)$ and $\E[\sigma g \mid x] = o(1)$ (replacing $U_x$ by all $y \neq x$ at $o(1)$ Cauchy--Schwarz cost yields $\E[\sigma(D - p_x) \mid x] = o(1)$). Let $f$ be the component of $g$ orthogonal to $\mathbf{1}$ and $\sigma$ in $L_x$; testing $R_x \approx 2J + \sigma\sigma^T$ on $f$ shows $\sum_{y \neq x} (\E[f \mathbf{1}_y \mid x])^2 = o(1)$, whence $\E[f^2 \mid x] = \E[f g \mid x] = \sum_{y \in U_x} p_y \E[f \mathbf{1}_y \mid x] = o(1)$ by Cauchy--Schwarz. Thus $g(i) \to 1$ in mean square on typical links! Because sampling $x \sim p_x^2/\mu$ and uniform $i \in L_x$ is equivalent to sampling uniform $I$ and $x \in V_I$ with weight $p_x / D(I)$ (and $D(I) \to 2$), almost every weighted vertex $x$ of a typical row has normalized in-weight and out-weight both approaching $1/2$. Four independent draws are distinct with probability $1 - o(1)$ ($\max_x p_x \to 0$); a specified draw receives all three arrows with probability $(1/2)^3 + o(1)$, and a tournament has at most one sink, giving total sink probability $4 \cdot (1/2)^3 + o(1) = 1/2 + o(1)$.
+For (2), on a typical link $L_x$, write $r_y := p_{xy}/p_x$ ($y \neq x$) and $U_x := \{y : x \to y\}$. Then $\|r - p\|_2 = o(1)$, and the residual Gram matrix $R_x$ equals $2J + \sigma\sigma^T + o(1)$ in normalized cut norm (since $R_x \approx 3(J - J_x)$ in $L^1(L_x^2)$ and $J_x \approx \frac{1}{3}(J - \sigma\sigma^T)$ in cut norm). Testing $R_x$ against the bounded vector $\sigma$ gives $\sum_{y \neq x} r_y^2 a_{xy}^2 = 1 + o(1)$. The two-bit convergence $a_{xy}^2 \approx \mathbf{1}_{y \in U_x}$ averaged over $x$ yields $\sum_{y \in U_x} p_y^2 = 1 + o(1)$ and $\sum_{y \notin U_x} r_y^2 a_{xy}^2 = o(1)$. Put $g(i) := \sum_{y \in U_x \cap V_i} p_y$ for $i \in L_x$; then $\E[g \mid x] = 1 + o(1)$ and $\E[\sigma g \mid x] = o(1)$ (replacing $U_x$ by all $y \neq x$ at $o(1)$ Cauchy--Schwarz cost yields $\E[\sigma(D - p_x) \mid x] = o(1)$). To ensure uniform boundedness without assuming pair cap $4$, truncate $g$ at height $4$: set $\tilde{g}(i) := \min(g(i), 4)$. Then $0 \le \tilde{g} \le 4$ and $0 \le g(i) - \tilde{g}(i) \le (D(i) - 4)_+ \le |D(i) - 2|$, so $\E[|g - \tilde{g}| \mid x] \le \E[|D - 2| \mid x] = o(1)$, whence $\E[\tilde{g} \mid x] = 1 + o(1)$ and $\E[\sigma \tilde{g} \mid x] = o(1)$. Let $\tilde{f}$ be the component of $\tilde{g}$ orthogonal to $\mathbf{1}$ and $\sigma$ in $L_x$; then $\|\tilde{f}\|_\infty = O(1)$ uniformly. Testing the cut approximation $R_x \approx 2J + \sigma\sigma^T$ on bounded $\tilde{f}$ shows $\sum_{y \neq x} (\E[\tilde{f} \mathbf{1}_y \mid x])^2 = o(1)$, whence
+\[
+  \E[\tilde{f}^2 \mid x]
+  = \E[\tilde{f} g \mid x] - \E[\tilde{f}(g - \tilde{g}) \mid x]
+  = \sum_{y \in U_x} p_y \E[\tilde{f} \mathbf{1}_y \mid x] + O\bigl(\E[|g - \tilde{g}| \mid x]\bigr) = o(1)
+\]
+by Cauchy--Schwarz (since $\sum_{y \in U_x} p_y^2 = 1 + o(1)$). Thus $\tilde{g} \to 1$ in $L^2(L_x)$ and hence $g \to 1$ in $L^1(L_x)$ (in probability over $x \sim p_x^2/\mu$). Because sampling $x \sim p_x^2/\mu$ and uniform $i \in L_x$ is equivalent to sampling uniform $I$ and $x \in V_I$ with weight $p_x / D(I)$ (and $D(I) \to 2$), almost every weighted vertex $x$ of a typical row has normalized in-weight and out-weight both approaching $1/2$. Four independent draws are distinct with probability $1 - o(1)$ ($\max_x p_x \to 0$); a specified draw receives all three arrows with probability $(1/2)^3 + o(1)$, and a tournament has at most one sink, giving total sink probability $4 \cdot (1/2)^3 + o(1) = 1/2 + o(1)$.
 
 For (3), the ordered-pair marginal of repeated $4$-sets is $p_{xy}^2/4 + o(1)$ in $\ell^1$, while that of within-row draws is $p_x p_y p_{xy}/4 + o(1)$ since $D(I) \to 2$. Both lie within $o(1)$ in $\ell^1$ of $p_x^2 p_y^2/4$ by Cauchy--Schwarz and $\sum_{x \neq y} (p_{xy} - p_x p_y)^2 = o(1)$.
 \end{proof}
@@ -601,7 +626,7 @@ In $\FF_q$ for prime $q \equiv 3 \bmod 4$, orient $x \to y$ when $y - x$ is a no
 
 Call a ground $t$-subset $T$ \emph{private} to a row pair $\{A, B\}$ if exactly those two rows of $\F$ contain $T$. For any signed family $(\F, \sigma)$ and any $t$-subset $T \subseteq U$, let $m^+(T)$ and $m^-(T)$ count owners $A \in \F$ of $T$ with $\prod_{x \in T} \sigma_x(A) = +1$ and $-1$ respectively, and put $m(T) = m^+(T) + m^-(T)$.
 
-\begin{theorem}[Subset-Parity Identity and Private-Subset Bound; Lean~4: \texttt{subset\_parity\_identity}, \texttt{private\_odd\_subset\_bound}]
+\begin{theorem}[Subset-Parity Identity and Private-Subset Bound; Lean~4: \texttt{subset\_\allowbreak parity\_\allowbreak identity}, \texttt{private\_\allowbreak odd\_\allowbreak subset\_\allowbreak bound}]
 \label{thm:subset-parity}
 For every finite signed family $(\F, \sigma)$ and every integer $t \ge 0$, writing $y(A, B) = |A \cap B|$ and $l(A, B) = L(A, B)$,
 \begin{equation}\label{eq:subset-parity}
@@ -622,15 +647,15 @@ For~\eqref{eq:private-scalar}, verify pointwise for all $a, b \in \NN$ that $3ab
 
 \begin{corollary}[Private Triples, Sink Capacity, and Energy Floor]
 \label{cor:private-triples}
-On a diffuse cap-four critical sequence~\eqref{eq:diffuse-hyp} with $N_4 = (\frac{1}{6} + o(1))n^2$ unordered $4$-pairs:
+Let $(\F_m)$ be a sequence of pair-cap-$4$ $3$-sunflower-free families of sets of size at most $k_m$ satisfying the diffuse hypotheses~\eqref{eq:diffuse-hyp} (hence having $N_4 = (\frac{1}{6} + o(1))n^2$ unordered $4$-pairs, where $n = |\F_m|$):
 \begin{enumerate}[nosep,leftmargin=*]
   \item For general signed correlation energy $B$, odd private triples account for at least $\frac{1}{4} - \frac{9}{8} B - o(1)$ of all triple collision slots; in particular, vanishing private-triple mass forces $B \ge \frac{2}{9} - o(1)$ (with diverging effective rank by Proposition~\ref{prop:energy-B}).
-  \item In the $B \to 0$ branch, let $\gamma \in [0, 1]$ be the fraction of $4$-pairs whose three non-sink points form a directed $3$-cycle under the orientation of Theorem~\ref{thm:four-pt-sink}. Then at least $(1 + 2\gamma - o(1))N_4$ odd private triples occur, so at least $\frac{1 + 2\gamma}{3} - o(1) \ge \frac{1}{3} - o(1)$ of $4$-pairs have a private triple containing their unique sign-conflict point (and at least $\frac{1 + 2\gamma}{4} - o(1)$ of endpoint incidences in the two-point graphs $G_{uv}$ are leaves). Furthermore, $n \le \bigl(\frac{1}{4 + 2\gamma} + o(1)\bigr)k^3$.
+  \item In the $B \to 0$ branch, let $\gamma \in [0, 1]$ be the fraction of $4$-pairs whose three non-sink points form a directed $3$-cycle under the orientation of Theorem~\ref{thm:four-pt-sink}. Then at least $(1 + 2\gamma - o(1))N_4$ odd private triples occur, so at least $\frac{1 + 2\gamma}{3} - o(1) \ge \frac{1}{3} - o(1)$ of $4$-pairs have a private triple containing their unique sign-conflict point (and at least $\frac{1 + 2\gamma}{4} - o(1)$ of endpoint incidences in the two-point graphs $G_{uv}$ are leaves). Furthermore, $n \le \bigl(\frac{1}{4 + 2\gamma} + o(1)\bigr)k_m^3$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-At $t = 3$, the total number of triple collision slots is $S_{\mathrm{all}} = 4 N_4 + o(n^2)$ (since $N_3 = o(n^2)$ and $T \to 0$). Letting $\pi_j := \Prob(L = j \mid Y = 4)$, a $4$-pair with $L = j$ contributes $\frac{1}{4}\sum_{a \text{ odd}} \binom{j}{a}\binom{4 - j}{3 - a}$ odd triples per slot, namely $0, \frac{3}{4}, \frac{1}{2}, \frac{1}{4}, 1$ for $j = 0, 1, 2, 3, 4$ respectively. Checking all five values $j \in \{0, 1, 2, 3, 4\}$ verifies the pointwise bound
+At $t = 3$, since pair cap $4$ excludes distinct pairs with $|A \cap B| \ge 5$, the total number of triple collision slots is $S_{\mathrm{all}} = 4 N_4 + N_3 = 4 N_4 + o(n^2)$ (as $N_3 = o(n^2)$). Letting $\pi_j := \Prob(L = j \mid Y = 4)$, a $4$-pair with $L = j$ contributes $\frac{1}{4}\sum_{a \text{ odd}} \binom{j}{a}\binom{4 - j}{3 - a}$ odd triples per slot, namely $0, \frac{3}{4}, \frac{1}{2}, \frac{1}{4}, 1$ for $j = 0, 1, 2, 3, 4$ respectively. Checking all five values $j \in \{0, 1, 2, 3, 4\}$ verifies the pointwise bound
 \[
   \frac{3}{4}\pi_1 + \frac{1}{2}\pi_2 + \frac{1}{4}\pi_3 + \pi_4
   \ge \frac{3}{4}\E[L \mid Y = 4] - \frac{1}{2}\E[L(L - 1) \mid Y = 4].
@@ -641,16 +666,16 @@ For (2), restrict~\eqref{eq:private-scalar} to ground triples $T$ that possess a
 \[
   S_{\mathrm{priv, odd}}^{\mathrm{sink}} \ge 3(3 N_4) - 2(4 - \gamma)N_4 - o(n^2) = (1 + 2\gamma)N_4 - o(n^2).
 \]
-Since each $4$-pair has at most $3$ triples containing its unique conflict point $x$, at least $\frac{1 + 2\gamma}{3} - o(1)$ of $4$-pairs have a private triple through $x$. Each private triple $\{u, v, a\}$ yields $3$ degree-one leaf endpoint incidences across $G_{uv}, G_{ua}, G_{va}$ out of $12$ endpoint incidences per $4$-pair, giving leaf fraction $\ge \frac{3(1 + 2\gamma)}{12} - o(1) = \frac{1 + 2\gamma}{4} - o(1)$. Finally, summing $m(T)^2 \ge 4 m^+(T) m^-(T)$ over sink-bearing triples and using $\sum_T m(T)^2 = \sum_T m(T) + 2 S_{\mathrm{all}}^{\mathrm{sink}}$ gives $\sum_T m(T) \ge 4 S_{\mathrm{odd}}^{\mathrm{sink}} - 2 S_{\mathrm{all}}^{\mathrm{sink}} = (4 + 2\gamma)N_4 - o(n^2)$; comparing with $\sum_T m(T) \le n\binom{k}{3}$ and $N_4 = (\frac{1}{6} + o(1))n^2$ yields $n \le (\frac{1}{4 + 2\gamma} + o(1))k^3$.
+Since each $4$-pair has at most $3$ triples containing its unique conflict point $x$, at least $\frac{1 + 2\gamma}{3} - o(1)$ of $4$-pairs have a private triple through $x$. Each private triple $\{u, v, a\}$ yields $3$ degree-one leaf endpoint incidences across $G_{uv}, G_{ua}, G_{va}$ out of $12$ endpoint incidences per $4$-pair, giving leaf fraction $\ge \frac{3(1 + 2\gamma)}{12} - o(1) = \frac{1 + 2\gamma}{4} - o(1)$. Finally, summing $m(T)^2 \ge 4 m^+(T) m^-(T)$ over sink-bearing triples and using $\sum_T m(T)^2 = \sum_T m(T) + 2 S_{\mathrm{all}}^{\mathrm{sink}}$ gives $\sum_T m(T) \ge 4 S_{\mathrm{odd}}^{\mathrm{sink}} - 2 S_{\mathrm{all}}^{\mathrm{sink}} = (4 + 2\gamma)N_4 - o(n^2)$; comparing with $\sum_T m(T) \le n\binom{k_m}{3}$ and $N_4 = (\frac{1}{6} + o(1))n^2$ yields $n \le (\frac{1}{4 + 2\gamma} + o(1))k_m^3$.
 \end{proof}
 
 \subsection{A Signed Two-Sided Cap-Four Point-Link Model with $\Theta(k^2)$ Private Triples per Row}
 
 One might hope to prove $M_3(k, 4) = O(k^2)$ by bounding the number of private triples through a fixed conflicting point $x$ inside a single row $V_i$ by $O(k)$. The following explicit finite-field construction rules out any purely single-link obstruction.
 
-\begin{theorem}[Signed Two-Sided Cap-Four Point-Link Construction]
+\begin{theorem}[Signed Two-Sided Cap-Four Point-Link Construction; Lean~4: \texttt{SignedPointLink}]
 \label{thm:signed-link-model}
-Let $q = 3^e \ge 3$, let $Q = 2^b$ be the least power of $2$ with $Q \ge q$, and choose any $s$ distinct nonzero square slopes in $\FF_q$ ($1 \le s \le (q - 1)/2$). Put $m := q s$ and $k := 2q + 2Q + 2$. There exists a $k$-uniform $3$-sunflower-free family $\F$ of $2m$ rows all containing a distinguished point $x$, equipped with incidence signs $\sigma$, such that:
+Let $q = 3^e \ge 3$, let $Q = 2^b$ be any power of $2$ with $Q \ge q$ (in particular the least such power), and choose any $s$ distinct nonzero square slopes in $\FF_q$ ($1 \le s \le (q - 1)/2$). Put $m := q s$ and $k := 2q + 2Q + 2$. There exists a $k$-uniform $3$-sunflower-free family $\F$ of $2m$ rows all containing a distinguished point $x$, equipped with incidence signs $\sigma$, such that:
 \begin{enumerate}[nosep,leftmargin=*]
   \item Every pair of distinct rows intersects in $1$ or $4$ points and has \emph{exactly one} conflicting shared point.
   \item The link $J_x$ is balanced bipartite ($m$ rows per side) with density $0$ within each side and cross-side $4$-pair biadjacency matrix $H$ satisfying $H \mathbf{1} = \frac{m}{3}\mathbf{1}$ and exact spectral mixing
@@ -660,9 +685,9 @@ Let $q = 3^e \ge 3$, let $Q = 2^b$ be the least power of $2$ with $Q \ge q$, and
     \left|e_H(U, V) - \frac{|U||V|}{3}\right| \le \frac{q}{3}\sqrt{|U||V|}.
   \]
   In particular, as $s \to \infty$, $J_x$ converges in cut distance to $W_{\mathrm{bip}}$.
-  \item Every row possesses exactly $m = qs$ private triples containing $x$ (which equals $\binom{q}{2} = \Theta(k^2)$ when $s = (q - 1)/2$, saturating every unordered pair of its $q$ grid points).
+  \item Every row possesses at least $m = qs$ private triples containing $x$---specifically, \emph{exactly} $m = qs$ private triples of the form $\{x, g_1, g_2\}$ consisting of $x$ and two public grid points (arising from cross-side $4$-pairs where $x$ is the conflict point), which equals $\binom{q}{2} = \Theta(k^2)$ when $s = (q - 1)/2$ and saturates every unordered pair of its $q$ grid points.
 \end{enumerate}
-Adjoining a second copy on the same grid with a second root $x'$ and the $(q - 1)/2$ nonsquare slopes (with reversed grid signs) yields $n = 2q(q - 1)$ rows with global intersection densities approaching $(2/3, 1/3)$ while remaining $3$-sunflower-free with one sign conflict per pair.
+Adjoining a second copy on the same grid with a second root $x'$ and the $(q - 1)/2$ nonsquare slopes (with reversed grid signs) yields $n = 2q(q - 1)$ rows that are $3$-sunflower-free with exact $\{1, 4\}$ intersections, one sign conflict per pair, regular $1$-degree $2n/3$ and $4$-degree $n/3 - 1$ (global ordered-pair densities literally $2/3$ and $1/3 - 1/n$), and at least $\binom{q}{2}$ private triples per row through its root.
 \end{theorem}
 
 \begin{proof}
@@ -678,7 +703,7 @@ giving two auxiliary intersections with exactly one sign conflict (plus $x$ and 
 
 For exact mixing, Fourier transform $H$ in the intercept variable $c \in \FF_q$. At zero frequency, every $(b, d)$ entry is $q/3$. At any nonzero frequency $w \in \FF_q^\times$, character orthogonality on the trace-zero hyperplane gives entry $q/3$ when $w = \pm v/u^3$ and $0$ otherwise; since $u \mapsto u^3$ permutes $\FF_q$, each nonzero-frequency block is $q/3$ times a partial permutation matrix, proving $\|H - J/3\|_{\op} = q/3$.
 
-Any two grid points in a cross $4$-intersection uniquely identify at most one row on each side (two rows on the same side share at most one grid point), so together with $x$ they form a private triple; each row has $m/3$ cross $4$-partners and hence $3(m/3) = m$ private triples through $x$. Finally, adding a second copy with root $x'$, nonsquare slopes, disjoint auxiliary points, and negated grid signs makes cross-copy pairs meet once (since $d t^3 - b t$ has trivial kernel when $b/d$ is a nonsquare, hence is a bijection!) with opposite signs on the grid.
+Any two grid points in a cross $4$-intersection uniquely identify at most one row on each side (two rows on the same side share at most one grid point), so together with $x$ they form a private triple on the public grid; conversely, every grid private triple $\{x, g_1, g_2\}$ of a row arises from a unique cross-side $4$-partner. Each row has $m/3$ cross $4$-partners and hence exactly $3(m/3) = m$ grid private triples through $x$ (and thus at least $m$ private triples through $x$ overall). Finally, adding a second copy with root $x'$, nonsquare slopes, disjoint auxiliary points, and negated grid signs makes cross-copy pairs meet once (since $d t^3 - b t$ has trivial kernel when $b/d$ is a nonsquare, hence is a bijection!) with opposite signs on the grid; every row then has $(m - 1) + m/3 = n/3 - 1$ four-partners and $2m/3 + 2m = 2n/3$ singleton partners.
 \end{proof}
 
 %=============================================================================
@@ -688,32 +713,40 @@ Any two grid points in a cross $4$-intersection uniquely identify at most one ro
 
 \subsection{Lean~4 Formalization and Finite Verification Suite}
 
-All fifteen finite structural theorems in this paper have been formally machine-checked in Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc1}) + Mathlib inside the module \texttt{SunflowerCrownJewels.CapFourRigidity} (\texttt{lean/SunflowerCrownJewels/CapFourRigidity.lean}), compiled cleanly with zero \texttt{sorry} and audited in GitHub Actions CI via \texttt{\#print axioms} to depend exclusively on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (Table~\ref{tab:lean}).
+All eighteen finite structural theorems and explicit constructions in this paper have been formally machine-checked in Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc1}) + Mathlib inside the modules \texttt{SunflowerCrownJewels.CapFourRigidity} and \texttt{SunflowerCrownJewels.SignedPointLink} (\texttt{lean/SunflowerCrownJewels/}), compiled cleanly with zero \texttt{sorry} and audited in GitHub Actions CI via \texttt{\#print axioms} to depend exclusively on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (Table~\ref{tab:lean}).
 
 \begin{table}[ht]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
-Manuscript Result & Lean~4 Declaration (\texttt{CapFourRigidity.*}) & Companion Verifier \\
+Manuscript Result & Lean~4 Declaration & Companion Verifier \\
 \midrule
-Theorem~\ref{thm:defect-id} & \texttt{cap\_four\_moment\_defect\_identity} & \texttt{verify\_cap4\_rigidity.py} \\
-Lemma~\ref{lem:disj-dichotomy} & \texttt{exists\_subfamily\_small\_disj\_or\_intersecting} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:spectral-cycles}(1) & \texttt{spectral\_cycle\_supersaturation} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:spectral-cycles}(1) / Prop.~\ref{prop:sym-supersat} & \texttt{spectral\_cycle\_multiplicity\_two} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:gp-defect} & \texttt{graham\_pollak\_defect\_ineq} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:gp-defect} (cor.) & \texttt{graham\_pollak\_biclique\_partition} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:two-orbit-construction} & \texttt{exists\_two\_orbit\_one\_four\_field} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:two-orbit-construction} ($k \ge 14$) & \texttt{exists\_two\_orbit\_one\_four\_all\_ranks} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:four-set-mult} & \texttt{card\_fourInter\_le\_of\_pair\_multiplicity} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:var-inter} & \texttt{card\_le\_of\_min\_inter\_and\_pair\_codegree} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:realized-inters} & \texttt{card\_realized\_intersections\_ge} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:odd-conflict}(1)--(2) & \texttt{sunflowerFree\_of\_odd\_sign\_conflicts}, \texttt{card\_le\_two\_pow\_mul\_zeroConflict\_clique} & \texttt{verify\_cap4\_rigidity.py} \\
-Theorem~\ref{thm:subset-parity} & \texttt{subset\_parity\_identity}, \texttt{private\_odd\_subset\_bound} & \texttt{verify\_two\_orbit\_symmetry.py} \\
-Theorem~\ref{thm:signed-link-model} & \emph{(explicit construction)} & \texttt{verify\_point\_link\_triples.py} \\
+Theorem~\ref{thm:defect-id} & \texttt{CapFourRigidity.cap\_four\_moment\_defect\_identity} & \texttt{verify\_cap4\_rigidity.py} \\
+Lemma~\ref{lem:disj-dichotomy} & \texttt{CapFourRigidity.exists\_subfamily\_small\_disj\_or\_intersecting} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:spectral-cycles}(1) & \texttt{CapFourRigidity.spectral\_cycle\_supersaturation} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:spectral-cycles}(1) / Prop.~\ref{prop:sym-supersat} & \texttt{CapFourRigidity.spectral\_cycle\_multiplicity\_two} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:gp-defect} & \texttt{CapFourRigidity.graham\_pollak\_defect\_ineq} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:gp-defect} (cor.) & \texttt{CapFourRigidity.graham\_pollak\_biclique\_partition} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:two-orbit-construction} ($\FF_q$) & \texttt{CapFourRigidity.exists\_two\_orbit\_one\_four\_field} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:two-orbit-construction} ($k \ge 14$) & \texttt{CapFourRigidity.exists\_two\_orbit\_one\_four\_all\_ranks} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:four-set-mult} & \texttt{CapFourRigidity.card\_fourInter\_le\_of\_pair\_multiplicity} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:var-inter} & \texttt{CapFourRigidity.card\_le\_of\_min\_inter\_and\_pair\_codegree} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:realized-inters} & \texttt{CapFourRigidity.card\_realized\_intersections\_ge} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:odd-conflict}(1) & \texttt{CapFourRigidity.sunflowerFree\_of\_odd\_sign\_conflicts} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:odd-conflict}(2) & \texttt{CapFourRigidity.card\_le\_two\_pow\_mul\_zeroConflict\_clique} & \texttt{verify\_cap4\_rigidity.py} \\
+Theorem~\ref{thm:subset-parity} (id.) & \texttt{CapFourRigidity.subset\_parity\_identity} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:subset-parity} (bound) & \texttt{CapFourRigidity.private\_odd\_subset\_bound} & \texttt{verify\_two\_orbit\_symmetry.py} \\
+Theorem~\ref{thm:signed-link-model} (field) & \texttt{SignedPointLink.exists\_signed\_point\_link\_field} & \texttt{verify\_point\_link\_triples.py} \\
+Theorem~\ref{thm:signed-link-model} ($q = 3^e$) & \texttt{SignedPointLink.exists\_signed\_point\_link\_pow\_three} & \texttt{verify\_point\_link\_triples.py} \\
+Theorem~\ref{thm:signed-link-model} (two-root) & \texttt{SignedPointLink.exists\_two\_root\_signed\_point\_link\_pow\_three} & \texttt{verify\_point\_link\_triples.py} \\
 \bottomrule
-\end{tabular}
-\caption{Formal Lean~4 declarations and finite Python verification scripts (all executed in CI).}
+\end{tabular}%
+}
+\caption{Formal Lean~4 declarations (18 headline theorems across \texttt{CapFourRigidity} and \texttt{SignedPointLink}) and finite Python verification scripts (all executed in CI).}
 \label{tab:lean}
 \end{table}
 
@@ -754,9 +787,9 @@ T.~Bell, S.~Chueluecha, and L.~Warnke,
 Discrete Math.\ \textbf{344} (2021), no.~7, 112367.
 
 \bibitem{chizewer2024}
-B.~Chizewer,
-\emph{Bounding the size of sunflower-free families with restricted intersections},
-preprint, arXiv:2307.01374 (2023/2024).
+J.~Chizewer,
+\emph{On restricted intersections and the sunflower problem},
+Graphs Combin.\ (2024), arXiv:2307.01374.
 
 \bibitem{erdosrado1960}
 P.~Erd\H{o}s and R.~Rado,
@@ -769,12 +802,12 @@ R.~L.~Graham and H.~O.~Pollak,
 Bell System Tech.\ J.\ \textbf{50} (1971), 2495--2519.
 
 \bibitem{gkp2024}
-J.~Grytczuk, A.~Kisielewicz, and K.~Przes{\l}awski,
-\emph{Neighborly boxes and bipartite coverings},
+J.~Grytczuk, A.~P.~Kisielewicz, and K.~Przes{\l}awski,
+\emph{Neighborly boxes and bipartite coverings; constructions and conjectures},
 preprint, arXiv:2402.02199 (2024).
 
 \bibitem{jjsw2025}
-O.~Janzer, Z.~Jin, B.~Sudakov, and Y.~Wu,
+B.~Janzer, Z.~Jin, B.~Sudakov, and K.~Wu,
 \emph{Sunflowers and Ramsey problems for restricted intersections},
 preprint, arXiv:2504.15264 (2025).
 

@@ -7,3 +7,4 @@ import SunflowerCrownJewels.RecurringTuples
 import SunflowerCrownJewels.CubicCapEight
 import SunflowerCrownJewels.BinaryPolyDegree
 import SunflowerCrownJewels.CapFourRigidity
+import SunflowerCrownJewels.SignedPointLink

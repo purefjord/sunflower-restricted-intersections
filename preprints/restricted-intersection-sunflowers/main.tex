@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage[margin=25mm]{geometry}
 \usepackage{microtype}
@@ -196,14 +197,17 @@ Notably, as $t \to \infty$ the leading coefficient $(t!/(t!-1))^t \to 1$ and the
 \centering
 \caption{Summary of bounds on $M_r(k, L)$ (especially $M_3(k, d)$) and machine verification status.}
 \label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 Allowed intersections $L$ / cap $d$ & Lower bound & Upper bound & Verification \\
 \midrule
 $d = 0$ & $r - 1$ & $r - 1$ & Elementary / Lean~4 \\
 $d = 1$ & $\Theta_r(k)$ & $(r-1)^2 k$ & Lean~4 (\texttt{CapThree.lean}) \\
-$d = 2$ & $> k^2/36$ (Prop.~\ref{prop:cap2-lb}) & $(r-1)^3 k^2$ & Lean~4 (\texttt{CapThree.lean}, \texttt{IntervalCap.lean}) \\
+$d = 2$ & $> k^2/36$ (Prop.~\ref{prop:cap2-lb}) & $(r-1)^3 k^2$ & Lean~4 (\texttt{CapThree}, \texttt{IntervalCap}) \\
 $d = 3$ & $> k^2/36$ (Prop.~\ref{prop:cap2-lb}) & $O_r(k^2)$ (Thm.~\ref{thm:cap3}) & Lean~4 (\texttt{CapThree.lean}) \\
 $\{0, t, t+1, t+2\}$ ($t \ge 1$) & $> ((k-t+1)/6)^2$ & $O_{r,t}(k^2)$ (Thm.~\ref{thm:interval}) & Lean~4 (\texttt{IntervalCap.lean}) \\
 $\{0, 2, 3, 4\}$ (cap $4$, no $1$) & $> ((k-1)/6)^2$ & $O_r(k^2)$ (Thm.~\ref{thm:interval}) & Lean~4 (\texttt{IntervalCap.lean}) \\
@@ -212,9 +216,10 @@ $d \in \{4,5,6,7\}$ & $\Omega(k^2)$ & $O_{r,d}(k^{d-1})$ (Cor.~\ref{cor:general-
 $d = 8$ & $> ((k+4)/12)^3$ (Thm.~\ref{thm:cap8}) & $O_r(k^7)$ (Cor.~\ref{cor:general-ub}) & Lean~4 (\texttt{CubicCapEight.lean}) \\
 $d = D_m \le 2^{2m-1} - 6$ & $> (k/2^{m+2})^m$ (Thm.~\ref{thm:poly-degree}) & $O_{r,D_m}(k^{D_m-1})$ & Lean~4 (\texttt{BinaryPolyDegree.lean}) \\
 Growing $8 \le d \le k/2$ & $> (k/(4\sqrt{2d}))^{\lfloor\frac{1}{2}\log_2(2d)\rfloor}$ & $O_r((r-1)^d k^{d-1})$ & Lean~4 (\texttt{BinaryPolyDegree.lean}) \\
-Cap-free ($t \ge 2$) & --- & Eq.~\eqref{eq:recurring-sharp}--\eqref{eq:recurring-tuples} (Thms.~\ref{thm:recurring}, \ref{thm:recurring-tuples}) & Lean~4 (\texttt{RecurringPairs/Tuples.lean}) \\
+Cap-free ($t \ge 2$) & --- & Eq.~\eqref{eq:recurring-sharp}--\eqref{eq:recurring-tuples} (Thms.~\ref{thm:recurring}, \ref{thm:recurring-tuples}) & Lean~4 (\texttt{RecurringPairs/Tuples}) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{remark}[Relation to companion notes]
@@ -895,14 +900,14 @@ and raising both sides to the $t$-th power (using $(p N)^t = N / (L k^t)$) yield
 
 All main unconditional theorems of Sections~\ref{sec:cap3}--\ref{sec:recurring} are formally machine-checked in Lean~4 (\texttt{v4.37.0-rc1}) with Mathlib in the accompanying repository (\texttt{lean/SunflowerCrownJewels/}), with zero \texttt{sorry}, zero custom axioms, and audited via \texttt{\#print axioms} to depend exclusively on Lean's three standard foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
 \begin{itemize}[nosep,leftmargin=*]
-  \item \texttt{CapThree.lean}: \texttt{card\_le\_of\_pairCap\_two} (Eq.~\eqref{eq:trivial-hitting}) and \texttt{card\_le\_of\_pairCap\_three} (Theorem~\ref{thm:cap3});
-  \item \texttt{IntervalCap.lean}: \texttt{card\_le\_of\_pairCap} (Corollary~\ref{cor:general-ub}), \texttt{card\_le\_of\_pairInterInInterval\_step}, \texttt{card\_le\_of\_pairInterInInterval\_width\_two}, \texttt{card\_le\_cap\_four\_no\_singletons}, \texttt{card\_le\_cap\_six\_min\_three} (Theorem~\ref{thm:interval}), and \texttt{exists\_quadratic\_interval\_all\_ranks} (Proposition~\ref{prop:cap2-lb});
-  \item \texttt{CubicCapEight.lean}: \texttt{exists\_cubic\_cap\_eight\_field}, \texttt{exists\_cubic\_cap\_eight\_pow\_two}, and \texttt{exists\_cubic\_cap\_eight\_all\_ranks} (Theorem~\ref{thm:cap8});
-  \item \texttt{BinaryPolyDegree.lean}: \texttt{exists\_binary\_poly\_degree\_field}, \texttt{exists\_binary\_poly\_degree\_pow\_two}, \texttt{exists\_binary\_poly\_degree\_all\_ranks}, \texttt{exists\_binary\_growing\_cap}, and \texttt{exists\_binary\_diagonal\_superpoly} (Theorem~\ref{thm:poly-degree});
-  \item \texttt{RecurringPairs.lean}: \texttt{card\_le\_recurring\_pairs\_sharp}, \texttt{card\_le\_recurring\_pairs}, and \texttt{card\_le\_recurring\_pairs\_one} (Theorem~\ref{thm:recurring});
-  \item \texttt{RecurringTuples.lean}: \texttt{card\_le\_recurring\_tuples\_sharp}, \texttt{card\_le\_recurring\_tuples}, and \texttt{card\_le\_recurring\_tuples\_nat} (Theorem~\ref{thm:recurring-tuples}).
+  \item \texttt{CapThree.lean}: \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak pairCap\_\allowbreak two} (Eq.~\eqref{eq:trivial-hitting}) and \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak pairCap\_\allowbreak three} (Theorem~\ref{thm:cap3});
+  \item \texttt{IntervalCap.lean}: \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak pairCap} (Corollary~\ref{cor:general-ub}), \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak pairInterInInterval\_\allowbreak step}, \texttt{card\_\allowbreak le\_\allowbreak of\_\allowbreak pairInterInInterval\_\allowbreak width\_\allowbreak two}, \texttt{card\_\allowbreak le\_\allowbreak cap\_\allowbreak four\_\allowbreak no\_\allowbreak singletons}, \texttt{card\_\allowbreak le\_\allowbreak cap\_\allowbreak six\_\allowbreak min\_\allowbreak three} (Theorem~\ref{thm:interval}), and \texttt{exists\_\allowbreak quadratic\_\allowbreak interval\_\allowbreak all\_\allowbreak ranks} (Proposition~\ref{prop:cap2-lb});
+  \item \texttt{CubicCapEight.lean}: \texttt{exists\_\allowbreak cubic\_\allowbreak cap\_\allowbreak eight\_\allowbreak field}, \texttt{exists\_\allowbreak cubic\_\allowbreak cap\_\allowbreak eight\_\allowbreak pow\_\allowbreak two}, and \texttt{exists\_\allowbreak cubic\_\allowbreak cap\_\allowbreak eight\_\allowbreak all\_\allowbreak ranks} (Theorem~\ref{thm:cap8});
+  \item \texttt{BinaryPolyDegree.lean}: \texttt{exists\_\allowbreak binary\_\allowbreak poly\_\allowbreak degree\_\allowbreak field}, \texttt{exists\_\allowbreak binary\_\allowbreak poly\_\allowbreak degree\_\allowbreak pow\_\allowbreak two}, \texttt{exists\_\allowbreak binary\_\allowbreak poly\_\allowbreak degree\_\allowbreak all\_\allowbreak ranks}, \texttt{exists\_\allowbreak binary\_\allowbreak growing\_\allowbreak cap}, and \texttt{exists\_\allowbreak binary\_\allowbreak diagonal\_\allowbreak superpoly} (Theorem~\ref{thm:poly-degree});
+  \item \texttt{RecurringPairs.lean}: \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak pairs\_\allowbreak sharp}, \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak pairs}, and \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak pairs\_\allowbreak one} (Theorem~\ref{thm:recurring});
+  \item \texttt{RecurringTuples.lean}: \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak tuples\_\allowbreak sharp}, \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak tuples}, and \texttt{card\_\allowbreak le\_\allowbreak recurring\_\allowbreak tuples\_\allowbreak nat} (Theorem~\ref{thm:recurring-tuples}).
 \end{itemize}
-In addition, finite instances of Theorems~\ref{thm:interval}, \ref{thm:poly-degree}, and~\ref{thm:recurring-tuples}, the single-exponential greedy constants, the odd-characteristic $m = 4$ variant over $\FF_7$ and $\FF_{49}$, and the characteristic-$5$ mixing cap-$8$ construction are independently verified by standalone Python scripts (\texttt{scripts/verify\_interval\_cap.py}, \texttt{scripts/verify\_binary\_poly\_degree.py}, \texttt{scripts/verify\_recurring\_tuples.py}, \texttt{scripts/verify\_cubic\_cap8.py}, \texttt{scripts/verify\_four\_parameter\_stage.py}).
+In addition, finite instances of Theorems~\ref{thm:interval}, \ref{thm:poly-degree}, and~\ref{thm:recurring-tuples}, the single-exponential greedy constants, the odd-characteristic $m = 4$ variant over $\FF_7$ and $\FF_{49}$, and the characteristic-$5$ mixing cap-$8$ construction are independently verified by standalone Python scripts (\texttt{scripts/\allowbreak verify\_\allowbreak interval\_\allowbreak cap.py}, \texttt{scripts/\allowbreak verify\_\allowbreak binary\_\allowbreak poly\_\allowbreak degree.py}, \texttt{scripts/\allowbreak verify\_\allowbreak recurring\_\allowbreak tuples.py}, \texttt{scripts/\allowbreak verify\_\allowbreak cubic\_\allowbreak cap8.py}, \texttt{scripts/\allowbreak verify\_\allowbreak four\_\allowbreak parameter\_\allowbreak stage.py}).
 
 \medskip
 \noindent\textbf{Provenance and scope.} The mathematical ideas, constructions, proof drafts, and Lean~4 formalizations in this repository were developed with substantial AI assistance (ChatGPT/Codex and Gemini). While the Lean~4 proofs guarantee the logical correctness of all formalized theorems relative to their formalized definitions, independent expert mathematical review and definitive historical-priority verification across the classical $\Delta$-system and $L$-intersecting literature remain open.
