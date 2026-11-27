@@ -10,11 +10,13 @@ import SunflowerCrownJewels.Basic
 /-!
 # Quadratic Cap-Three Bound for All Petal Counts
 
-Formalizes Equations (1)–(6) of `papers/erdos20_research_record.pdf` (pp. 2–3):
-
-For every fixed petal count `r ≥ 3`, rank `k ≥ 1`, and `r`-sunflower-free family `F`
-of distinct sets of size at most `k` with pairwise intersections of size at most `3`,
-$$3 \cdot |F| \le 4^{\binom{r}{2}} \binom{r}{2} \bigl(4(r-1)^3 + 1\bigr) k^2.$$
+Formalizes the quadratic ceiling at pair cap three for all petal counts `r ≥ 3` and ranks `k ≥ 1`:
+every `r`-sunflower-free family `F` of distinct sets of size at most `k` with pairwise
+intersections of size at most `3` satisfies
+$$9 \cdot |F| \le 4 (4^{r - 1} - 1) \bigl(4(r-1)^3 + 1\bigr) k^2.$$
+Using greedy neighborhood restriction inside the hereditary disjointness graph improves the
+`r`-dependence from `4^{C(r,2)}` to `4^{r-1}` (and tightens the `r = 3` constant nearly `10x`,
+from `2112 k^2` to `220 k^2`).
 -/
 
 namespace SunflowerCrownJewels.CapThree
@@ -853,14 +855,129 @@ lemma cliqueMass_induction {N p0 L : ℝ} {F : Finset (Finset α)}
       rw [hsub_eq, hchooseR]
       linarith
 
+/-- **Greedy Disjoint-Clique Lemma:**
+If every subset `V ⊆ F` satisfies `p0 * (|V|/N)^2 - L * (|V|/N) ≤ cliqueMass N 2 V`,
+then whenever `0 < p0^(s-1) * (|V|/N) - L * ∑_{i < s-1} p0^i`, `V` contains `s` pairwise
+disjoint sets. -/
+lemma exists_disjoint_of_hereditary_bound {N p0 L : ℝ} {F : Finset (Finset α)}
+    (hN : 0 < N) (hp0 : 0 < p0) (hL : 0 ≤ L)
+    (hbase : ∀ V ⊆ F, p0 * ((V.card : ℝ) / N) ^ 2 - L * ((V.card : ℝ) / N) ≤ cliqueMass N 2 V) :
+    ∀ s : ℕ, 1 ≤ s → ∀ V ⊆ F,
+      0 < p0 ^ (s - 1) * ((V.card : ℝ) / N) - L * ∑ i ∈ Finset.range (s - 1), p0 ^ i →
+      ∃ S ⊆ V, S.card = s ∧ ∀ A ∈ S, ∀ B ∈ S, A ≠ B → Disjoint A B
+  | 0, hs, _, _, _ => by omega
+  | 1, _, V, _, hpos => by
+      simp only [Nat.sub_self, pow_zero, one_mul, Finset.range_zero, Finset.sum_empty,
+        mul_zero, sub_zero] at hpos
+      have hVpos : 0 < V.card := by
+        by_contra h0
+        have hVc : V.card = 0 := by omega
+        rw [hVc] at hpos; simp at hpos
+      obtain ⟨A, hAV⟩ := Finset.card_pos.mp hVpos
+      exact ⟨{A}, Finset.singleton_subset_iff.mpr hAV, Finset.card_singleton A, by simp⟩
+  | s + 2, _, V, hVF, hpos => by
+      have hsub_eq : s + 2 - 1 = s + 1 := rfl
+      rw [hsub_eq] at hpos
+      have hVne : V.Nonempty := by
+        by_contra hVe
+        have hVempty : V = ∅ := Finset.not_nonempty_iff_eq_empty.mp hVe
+        subst hVempty
+        have hsum_nn : 0 ≤ ∑ i ∈ Finset.range (s + 1), p0 ^ i :=
+          Finset.sum_nonneg (fun i _ => pow_nonneg (le_of_lt hp0) i)
+        have hle0 : p0 ^ (s + 1) * (((∅ : Finset (Finset α)).card : ℝ) / N) -
+            L * ∑ i ∈ Finset.range (s + 1), p0 ^ i ≤ 0 := by
+          simp only [Finset.card_empty, Nat.cast_zero, zero_div, mul_zero, zero_sub]
+          linarith [mul_nonneg hL hsum_nn]
+        linarith
+      let nbr (A : Finset α) := V.filter (fun B => B ≠ A ∧ Disjoint A B)
+      have hsum_nbr : ∑ A ∈ V, ((nbr A).card : ℝ) / N = N * cliqueMass N 2 V := by
+        rw [cliqueMass_two, ← Finset.sum_div]
+        have h2 : ∑ A ∈ V, ((nbr A).card : ℝ) = ((disjPairs V).card : ℝ) := by
+          unfold disjPairs
+          have : ∀ A ∈ V, ((nbr A).card : ℝ) =
+              ∑ B ∈ V, if A ≠ B ∧ Disjoint A B then (1 : ℝ) else 0 := by
+            intro A _; rw [Finset.sum_boole]; congr 2; ext B; simp [nbr, ne_comm]
+          rw [Finset.sum_congr rfl this, ← Finset.sum_product', Finset.sum_boole]
+        rw [h2]; field_simp [ne_of_gt hN]
+      have hsum_lb : ∑ _A ∈ V, (p0 * ((V.card : ℝ) / N) - L) ≤
+          ∑ A ∈ V, ((nbr A).card : ℝ) / N := by
+        rw [hsum_nbr, Finset.sum_const, nsmul_eq_mul]
+        have h1 := mul_le_mul_of_nonneg_left (hbase V hVF) (le_of_lt hN)
+        have h2 : (V.card : ℝ) * (p0 * ((V.card : ℝ) / N) - L) =
+            N * (p0 * ((V.card : ℝ) / N) ^ 2 - L * ((V.card : ℝ) / N)) := by
+          field_simp [ne_of_gt hN]
+        linarith
+      have hexA : ∃ A ∈ V, p0 * ((V.card : ℝ) / N) - L ≤ ((nbr A).card : ℝ) / N := by
+        by_contra hall
+        push Not at hall
+        have hlt : ∑ A ∈ V, ((nbr A).card : ℝ) / N <
+            ∑ _A ∈ V, (p0 * ((V.card : ℝ) / N) - L) :=
+          Finset.sum_lt_sum_of_nonempty hVne hall
+        linarith
+      obtain ⟨A, hAV, hAdeg⟩ := hexA
+      have hnext : 0 < p0 ^ s * (((nbr A).card : ℝ) / N) -
+          L * ∑ i ∈ Finset.range s, p0 ^ i := by
+        have hmul := mul_le_mul_of_nonneg_left hAdeg (le_of_lt (pow_pos hp0 s))
+        have hrsum : ∑ i ∈ Finset.range (s + 1), p0 ^ i =
+            (∑ i ∈ Finset.range s, p0 ^ i) + p0 ^ s := Finset.sum_range_succ _ s
+        rw [hrsum] at hpos
+        have hpow : p0 ^ s * (p0 * ((V.card : ℝ) / N) - L) =
+            p0 ^ (s + 1) * ((V.card : ℝ) / N) - L * p0 ^ s := by
+          rw [pow_succ]; ring
+        linarith
+      have hsub_s : s + 1 - 1 = s := Nat.add_sub_cancel s 1
+      obtain ⟨S, hSsub, hScard, hSdisj⟩ :=
+        exists_disjoint_of_hereditary_bound hN hp0 hL hbase (s + 1) (by omega)
+          (nbr A) ((Finset.filter_subset _ _).trans hVF) (by rwa [hsub_s])
+      have hAnotS : A ∉ S := fun h => ((Finset.mem_filter.mp (hSsub h)).2.1) rfl
+      refine ⟨insert A S, Finset.insert_subset hAV (hSsub.trans (Finset.filter_subset _ _)), ?_, ?_⟩
+      · rw [Finset.card_insert_of_notMem hAnotS, hScard]
+      · intro X hX Y hY hXY
+        rcases Finset.mem_insert.mp hX with rfl | hXS
+        · rcases Finset.mem_insert.mp hY with rfl | hYS
+          · exact absurd rfl hXY
+          · exact (Finset.mem_filter.mp (hSsub hYS)).2.2
+        · rcases Finset.mem_insert.mp hY with rfl | hYS
+          · exact (Finset.mem_filter.mp (hSsub hXS)).2.2.symm
+          · exact hSdisj X hXS Y hYS hXY
+
+/-- Closed-form geometric-series bound for the greedy disjoint-clique lemma:
+if `F` has no `s` pairwise disjoint sets (`s ≥ 2`), then `(1 - p0) * p0^(s-1) ≤ L * (1 - p0^(s-1))`. -/
+lemma hereditary_disjoint_bound {N p0 L : ℝ} {F : Finset (Finset α)}
+    (hFne : F.Nonempty) (hN : N = (F.card : ℝ)) (hp0 : 0 < p0) (hp01 : p0 < 1) (hL : 0 ≤ L)
+    (s : ℕ) (hs : 2 ≤ s)
+    (hdisj_free : ∀ S ⊆ F, S.card = s → ¬ ∀ A ∈ S, ∀ B ∈ S, A ≠ B → Disjoint A B)
+    (hbase : ∀ V ⊆ F, p0 * ((V.card : ℝ) / N) ^ 2 - L * ((V.card : ℝ) / N) ≤ cliqueMass N 2 V) :
+    (1 - p0) * p0 ^ (s - 1) ≤ L * (1 - p0 ^ (s - 1)) := by
+  have hNpos : 0 < N := hN ▸ Nat.cast_pos.mpr hFne.card_pos
+  have hle : p0 ^ (s - 1) * ((F.card : ℝ) / N) - L * ∑ i ∈ Finset.range (s - 1), p0 ^ i ≤ 0 := by
+    by_contra hlt
+    push Not at hlt
+    obtain ⟨S, hSF, hScard, hSdisj⟩ :=
+      exists_disjoint_of_hereditary_bound hNpos hp0 hL hbase s (by omega) F (Finset.Subset.refl F) hlt
+    exact hdisj_free S hSF hScard hSdisj
+  have hdiv1 : (F.card : ℝ) / N = 1 := by rw [← hN, div_self (ne_of_gt hNpos)]
+  rw [hdiv1, mul_one] at hle
+  have hgeom : ∀ n : ℕ, (1 - p0) * ∑ i ∈ Finset.range n, p0 ^ i = 1 - p0 ^ n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, mul_add, ih, pow_succ]; ring
+  have h1p0 : 0 < 1 - p0 := sub_pos.mpr hp01
+  have hmul := mul_le_mul_of_nonneg_left (show p0 ^ (s - 1) ≤ L * ∑ i ∈ Finset.range (s - 1), p0 ^ i by linarith)
+    (le_of_lt h1p0)
+  have hrhs : (1 - p0) * (L * ∑ i ∈ Finset.range (s - 1), p0 ^ i) = L * (1 - p0 ^ (s - 1)) := by
+    rw [← hgeom (s - 1)]; ring
+  linarith
+
 /-- Helper: cap-three bound for nonempty sets with no `s` pairwise disjoint sets (`s ≥ 2`). -/
 private lemma card_le_cap_three_aux {r s k : ℕ} {F : Finset (Finset α)}
-    (_hr : 2 ≤ r) (hs : 2 ≤ s) (hk : 1 ≤ k)
+    (_hr : 2 ≤ r) (hs : 2 ≤ s) (_hk : 1 ≤ k)
     (hnonempty : ∀ A ∈ F, A.Nonempty)
     (hdisj_free : ∀ S ⊆ F, S.card = s → ¬ ∀ A ∈ S, ∀ B ∈ S, A ≠ B → Disjoint A B)
     (hdeg : ∀ x, (F.filter (fun A => x ∈ A)).card ≤ (r - 1) ^ 3 * k ^ 2)
     (hcap : PairCap 3 F) (hrank : RankLe k F) :
-    3 * F.card ≤ 4 ^ (s.choose 2) * s.choose 2 * (4 * (r - 1) ^ 3 + 1) * k ^ 2 := by
+    9 * F.card ≤ 4 * (4 ^ (s - 1) - 1) * (4 * (r - 1) ^ 3 + 1) * k ^ 2 := by
   by_cases hFe : F = ∅
   · subst hFe; simp
   have hFne : F.Nonempty := Finset.ne_empty_iff_nonempty.mp hFe
@@ -869,7 +986,6 @@ private lemma card_le_cap_three_aux {r s k : ℕ} {F : Finset (Finset α)}
   have hNne : N ≠ 0 := ne_of_gt hNpos
   set u0 : ℝ := (((r - 1 : ℕ) : ℝ) ^ 3 * (k : ℝ) ^ 2) / N
   set L : ℝ := (4 / 3 : ℝ) * u0 + (k : ℝ) ^ 2 / (3 * N)
-  have hu0_nonneg : 0 ≤ u0 := by positivity
   have hL_nonneg : 0 ≤ L := by positivity
   -- Verify hereditary base hypothesis for cliqueMass N 2 V
   have hbase : ∀ V ⊆ F, (1 / 4 : ℝ) * ((V.card : ℝ) / N) ^ 2 - L * ((V.card : ℝ) / N) ≤
@@ -915,49 +1031,42 @@ private lemma card_le_cap_three_aux {r s k : ℕ} {F : Finset (Finset α)}
           linarith
         nlinarith
       exact hneg.trans (cliqueMass_nonneg (le_of_lt hNpos) 2 V)
-  -- Apply clique induction at j = s, V = F
-  have hind := cliqueMass_induction hNpos (by norm_num) (by norm_num) hL_nonneg hbase s (by omega)
-    F (Finset.Subset.refl F)
-  have hzero : cliqueMass N s F = 0 := by
-    have hnonneg := cliqueMass_nonneg (le_of_lt hNpos) s F
-    by_contra hne
-    have hpos : 0 < cliqueMass N s F := lt_of_le_of_ne hnonneg (Ne.symm hne)
-    obtain ⟨S, hSF, hScard, hSdisj⟩ := exists_disjoint_of_cliqueMass_pos hNpos s F hpos
-    exact hdisj_free S hSF hScard hSdisj
-  rw [hzero, div_self hNne, one_pow, one_pow, mul_one, mul_one] at hind
-  -- Rearrange (1/4)^C(s,2) ≤ C(s,2) * L
+  -- Apply greedy disjoint-clique bound
+  have hind := hereditary_disjoint_bound hFne rfl (by norm_num) (by norm_num) hL_nonneg s hs
+    hdisj_free hbase
   have hLval : L = ((4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2) / (3 * N) := by
     simp only [L, u0]; field_simp [hNne]
   rw [hLval] at hind
-  have h4pow : (1 / 4 : ℝ) ^ (s.choose 2) = 1 / (4 : ℝ) ^ (s.choose 2) := by
+  have h4pow : (1 / 4 : ℝ) ^ (s - 1) = 1 / (4 : ℝ) ^ (s - 1) := by
     rw [one_div, inv_pow, one_div]
   rw [h4pow] at hind
-  have h4pos : (0 : ℝ) < (4 : ℝ) ^ (s.choose 2) := by positivity
-  have hreal : 3 * N ≤ (4 : ℝ) ^ (s.choose 2) * (s.choose 2 : ℝ) *
-      (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 := by
-    have h1 : 1 / (4 : ℝ) ^ (s.choose 2) ≤
-        (s.choose 2 : ℝ) * (((4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2) / (3 * N)) := by
-      linarith
-    have h2 := mul_le_mul_of_nonneg_left h1 (show (0 : ℝ) ≤ (4 : ℝ) ^ (s.choose 2) * (3 * N) by positivity)
-    have h3 : (4 : ℝ) ^ (s.choose 2) * (3 * N) * (1 / (4 : ℝ) ^ (s.choose 2)) = 3 * N := by
-      field_simp [ne_of_gt h4pos]
-    have h4 : (4 : ℝ) ^ (s.choose 2) * (3 * N) *
-        ((s.choose 2 : ℝ) * (((4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2) / (3 * N))) =
-        (4 : ℝ) ^ (s.choose 2) * (s.choose 2 : ℝ) * (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 := by
-      field_simp [hNne]
+  have h4pos : (0 : ℝ) < (4 : ℝ) ^ (s - 1) := by positivity
+  have hmul := mul_le_mul_of_nonneg_left hind
+    (show (0 : ℝ) ≤ 4 * (4 : ℝ) ^ (s - 1) * (3 * N) by positivity)
+  have hlhs : 4 * (4 : ℝ) ^ (s - 1) * (3 * N) * ((1 - 1 / 4) * (1 / (4 : ℝ) ^ (s - 1))) = 9 * N := by
+    field_simp [ne_of_gt h4pos]; norm_num
+  have hrhs : 4 * (4 : ℝ) ^ (s - 1) * (3 * N) *
+      ((((4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2) / (3 * N)) * (1 - 1 / (4 : ℝ) ^ (s - 1))) =
+      4 * ((4 : ℝ) ^ (s - 1) - 1) * (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 := by
+    field_simp [hNne, ne_of_gt h4pos]
+  have hreal : 9 * N ≤ 4 * ((4 : ℝ) ^ (s - 1) - 1) * (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 := by
     linarith
-  change (3 : ℝ) * (F.card : ℝ) ≤ (4 : ℝ) ^ (s.choose 2) * (s.choose 2 : ℝ) *
-      (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 at hreal
+  have hsub_cast : ((4 ^ (s - 1) - 1 : ℕ) : ℝ) = (4 : ℝ) ^ (s - 1) - 1 := by
+    rw [Nat.cast_sub (Nat.one_le_pow _ _ (by norm_num))]; push_cast; rfl
+  rw [← hsub_cast] at hreal
+  change (9 : ℝ) * (F.card : ℝ) ≤
+    4 * ((4 ^ (s - 1) - 1 : ℕ) : ℝ) * (4 * (((r - 1 : ℕ) : ℝ) ^ 3) + 1) * (k : ℝ) ^ 2 at hreal
   exact_mod_cast hreal
 
-/-- **Main Theorem (Equation 6, p. 3):**
+/-- **Main Theorem (Quadratic Ceiling at Cap Three, Single-Exponential in `r`):**
 For every fixed petal count `r ≥ 3` and rank `k ≥ 1`, every `r`-sunflower-free family `F`
 of distinct sets of size at most `k` with pairwise intersections of size at most `3` satisfies
-$$3 \cdot |F| \le 4^{\binom{r}{2}} \binom{r}{2} \bigl(4(r-1)^3 + 1\bigr) k^2.$$ -/
+$$9 \cdot |F| \le 4 (4^{r - 1} - 1) \bigl(4(r-1)^3 + 1\bigr) k^2.$$
+At `r = 3`, this gives `|F| ≤ 220 k^2`. -/
 theorem card_le_of_pairCap_three {r k : ℕ} {F : Finset (Finset α)}
     (hr : 3 ≤ r) (hk : 1 ≤ k) (hsf : SunflowerFree r F)
     (hcap : PairCap 3 F) (hrank : RankLe k F) :
-    3 * F.card ≤ 4 ^ (r.choose 2) * r.choose 2 * (4 * (r - 1) ^ 3 + 1) * k ^ 2 := by
+    9 * F.card ≤ 4 * (4 ^ (r - 1) - 1) * (4 * (r - 1) ^ 3 + 1) * k ^ 2 := by
   have hdeg : ∀ x, (F.filter (fun A => x ∈ A)).card ≤ (r - 1) ^ 3 * k ^ 2 := fun x => by
     rw [← card_pointLink]
     exact card_le_of_pairCap_two (by omega) hk (sunflowerFree_pointLink x hsf)
@@ -985,39 +1094,24 @@ theorem card_le_of_pairCap_three {r k : ℕ} {F : Finset (Finset α)}
     have haux := card_le_cap_three_aux (r := r) (s := r - 1) (k := k) (by omega) (by omega) hk
       hnonempty hdisj hdeg' (pairCap_mono hF'sub hcap) (rankLe_mono hF'sub hrank)
     have hcard : F.card = F'.card + 1 := (Finset.card_erase_add_one hempty).symm
-    have hch : r.choose 2 = (r - 1).choose 2 + (r - 1) := by
-      cases r with
-      | zero => omega
-      | succ m =>
-          simp only [Nat.add_sub_cancel]
-          rw [Nat.choose_succ_succ, Nat.choose_one_right, Nat.add_comm]
-    have hch_lt : (r - 1).choose 2 + 2 ≤ r.choose 2 := by omega
-    have hpow_le : 4 ^ ((r - 1).choose 2) * 16 ≤ 4 ^ (r.choose 2) := by
-      calc 4 ^ ((r - 1).choose 2) * 16 = 4 ^ ((r - 1).choose 2 + 2) := by rw [pow_add]; norm_num
-        _ ≤ 4 ^ (r.choose 2) := Nat.pow_le_pow_right (by norm_num) hch_lt
-    have hch_le : (r - 1).choose 2 ≤ r.choose 2 := by omega
-    have hpos_factor : 1 ≤ (4 * (r - 1) ^ 3 + 1) * k ^ 2 :=
+    have hpow_step : 4 ^ (r - 1) = 4 * 4 ^ (r - 1 - 1) := by
+      have hsub : r - 1 = (r - 1 - 1) + 1 := by omega
+      calc 4 ^ (r - 1) = 4 ^ ((r - 1 - 1) + 1) := congrArg (4 ^ ·) hsub
+        _ = 4 * 4 ^ (r - 1 - 1) := by rw [pow_succ]; ring
+    have hpow_ge : 4 ≤ 4 ^ (r - 1 - 1) := by
+      have h1 : 1 ≤ r - 1 - 1 := by omega
+      calc 4 = 4 ^ 1 := by norm_num
+        _ ≤ 4 ^ (r - 1 - 1) := Nat.pow_le_pow_right (by norm_num) h1
+    have hW_ge : 1 ≤ (4 * (r - 1) ^ 3 + 1) * k ^ 2 :=
       Nat.mul_le_mul (Nat.succ_le_succ (Nat.zero_le _)) (Nat.one_le_pow 2 k hk)
-    have hpos_ch : 1 ≤ r.choose 2 := by
-      have : 3 ≤ r.choose 2 := by
-        have h3 : 3 = (3 : ℕ).choose 2 := by decide
-        rw [h3]; exact Nat.choose_le_choose 2 hr
-      omega
-    have hpos_p : 1 ≤ 4 ^ ((r - 1).choose 2) := Nat.one_le_pow _ _ (by norm_num)
-    have hstep1 : 4 ^ ((r - 1).choose 2) * (r - 1).choose 2 * (4 * (r - 1) ^ 3 + 1) * k ^ 2 + 3 ≤
-        4 ^ (r.choose 2) * r.choose 2 * (4 * (r - 1) ^ 3 + 1) * k ^ 2 := by
-      have h1 : 4 ^ ((r - 1).choose 2) * (r - 1).choose 2 ≤ 4 ^ ((r - 1).choose 2) * r.choose 2 :=
-        Nat.mul_le_mul_left _ hch_le
-      have h2 : 4 ^ ((r - 1).choose 2) * r.choose 2 * 16 ≤ 4 ^ (r.choose 2) * r.choose 2 := by
-        have := Nat.mul_le_mul_right (r.choose 2) hpow_le
-        linarith
-      have h3 : 1 ≤ 4 ^ ((r - 1).choose 2) * r.choose 2 := Nat.mul_pos hpos_p hpos_ch
-      have h4 : 4 ^ ((r - 1).choose 2) * (r - 1).choose 2 + 3 ≤ 4 ^ (r.choose 2) * r.choose 2 := by
-        omega
-      have h5 : (4 ^ ((r - 1).choose 2) * (r - 1).choose 2 + 3) * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) ≤
-          4 ^ (r.choose 2) * r.choose 2 * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) :=
-        Nat.mul_le_mul_right _ h4
+    have hdiff : 4 * (4 ^ (r - 1 - 1) - 1) + 9 ≤ 4 * (4 ^ (r - 1) - 1) := by omega
+    have hstep : 4 * (4 ^ (r - 1 - 1) - 1) * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) + 9 ≤
+        4 * (4 ^ (r - 1) - 1) * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) := by
       nlinarith
+    have haux' : 9 * F'.card ≤ 4 * (4 ^ (r - 1 - 1) - 1) * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) := by
+      linarith
+    have hgoal' : 4 * (4 ^ (r - 1) - 1) * (4 * (r - 1) ^ 3 + 1) * k ^ 2 =
+        4 * (4 ^ (r - 1) - 1) * ((4 * (r - 1) ^ 3 + 1) * k ^ 2) := by ring
     omega
   · have hnonempty : ∀ A ∈ F, A.Nonempty := fun A hA =>
       Finset.ne_empty_iff_nonempty.mp (fun h => hempty (h ▸ hA))

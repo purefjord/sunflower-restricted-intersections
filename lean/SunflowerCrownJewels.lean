@@ -1,5 +1,8 @@
 import SunflowerCrownJewels.Basic
 import SunflowerCrownJewels.CapThree
+import SunflowerCrownJewels.IntervalCap
 import SunflowerCrownJewels.OverlapMoment
 import SunflowerCrownJewels.RecurringPairs
+import SunflowerCrownJewels.RecurringTuples
 import SunflowerCrownJewels.CubicCapEight
+import SunflowerCrownJewels.BinaryPolyDegree

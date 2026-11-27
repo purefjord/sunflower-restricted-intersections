@@ -4,7 +4,10 @@ Standalone scripts verifying finite-field constructions, deletion identities, sp
 
 | Script | Runtime / Deps | What it checks |
 | :--- | :--- | :--- |
-| [`verify_four_parameter_stage.py`](verify_four_parameter_stage.py) | Python 3 stdlib | Linearized kernel-sum bound over $`\mathbb{F}_7, \mathbb{F}_{49}`$ and the $`m=4`$ stage of Theorem 1.6 |
+| [`verify_interval_cap.py`](verify_interval_cap.py) | Python 3 stdlib | Shifted cap-interval discriminant identity ($`1 \le t \le d \le 50`$), shifted quadratic construction over $`\mathbb{F}_3, \mathbb{F}_4, \mathbb{F}_5`$, and interval step inequality |
+| [`verify_binary_poly_degree.py`](verify_binary_poly_degree.py) | Python 3 stdlib | Characteristic-2 subspace preimage lemma ($`\mathbb{F}_4, \mathbb{F}_8, \mathbb{F}_{16}`$) and exhaustive/sampled $`m=2,3,4`$ exponential-cap constructions |
+| [`verify_recurring_tuples.py`](verify_recurring_tuples.py) | Python 3 stdlib | Bell/Stirling partition counts ($`t = 1..7`$), $`t`$-tuple obstruction counts ($`t = 2, 3`$), single-exponential-$`r`$ greedy constants, and growing-cap diagonal inequalities |
+| [`verify_four_parameter_stage.py`](verify_four_parameter_stage.py) | Python 3 stdlib | Odd-char linearized kernel-sum bound over $`\mathbb{F}_7, \mathbb{F}_{49}`$ and $`m=4`$ comparison stage |
 | [`verify_cubic_cap8.py`](verify_cubic_cap8.py) | Python 3 stdlib | Characteristic-5 mixing cap-8 construction ($`\{3,8\}`$ intersections), Fourier supports, forced mates, and chart deletions |
 | [`verify_mate_checks.py`](verify_mate_checks.py) | Python 3 stdlib | Characteristic-3/5 forced-mate rational parametrizations and translation variance identities |
 | [`verify_exceptional_density.py`](verify_exceptional_density.py) | Python 3 stdlib | Degree-$`(2p-1)`$ resonance masks, two-line mean-square counts, and finite greedy masks |
@@ -18,6 +21,9 @@ Standalone scripts verifying finite-field constructions, deletion identities, sp
 ## Running All Scripts
 
 ```bash
+python3 scripts/verify_interval_cap.py
+python3 scripts/verify_binary_poly_degree.py
+python3 scripts/verify_recurring_tuples.py
 python3 scripts/verify_mate_checks.py
 python3 scripts/verify_exceptional_density.py
 python3 scripts/verify_cubic_cap8.py

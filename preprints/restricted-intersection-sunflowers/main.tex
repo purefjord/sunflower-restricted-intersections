@@ -45,22 +45,26 @@ and a Recurring-Pair Reduction}}
 \maketitle
 
 \begin{abstract}
-Let $M_r(k,d)$ denote the maximum cardinality of an $r$-sunflower-free family of distinct sets of size at most $k$ in which every pair of distinct sets intersects in at most $d$ elements. Naive hitting-set induction gives $M_r(k,d) \le (r-1)^{d+1} k^d$, leaving the polynomial growth rate in $k$ for fixed $d \ge 3$ nontrivial. We establish four unconditional results on restricted-intersection and cap-free sunflower-free families:
+Let $M_r(k,d)$ denote the maximum cardinality of an $r$-sunflower-free family of distinct sets of size at most $k$ in which every pair of distinct sets intersects in at most $d$ elements, and more generally let $M_r(k, L)$ restrict pairwise intersections to a set $L \subseteq \NN$. Naive hitting-set induction gives $M_r(k,d) \le (r-1)^{d+1} k^d$, leaving the polynomial growth rate in $k$ for fixed $d \ge 3$ nontrivial. We establish four unconditional results on restricted-intersection and cap-free sunflower-free families:
 \begin{enumerate}[nosep,leftmargin=*]
-  \item \textbf{Quadratic ceiling at cap three:} For every fixed $r \ge 3$ and every $k \ge 1$,
+  \item \textbf{Quadratic ceiling at cap three and shifted cap intervals:} For every fixed $r \ge 3$ and every $k \ge 1$,
   \[
-    M_r(k,3) \le \frac{1}{3}\,4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^2 = O_r(k^2),
+    M_r(k,3) \le \frac{4(4^{r-1} - 1)}{9}\bigl(4(r-1)^3 + 1\bigr) k^2 = O\bigl(r^3 4^r k^2\bigr),
   \]
-  improving the hitting-set bound by a factor of $k$ and yielding $M_r(k,2) = \Theta_r(k^2)$, $M_r(k,3) = \Theta_r(k^2)$, and $M_r(k,d) = O_{r,d}(k^{d-1})$ for all $d \ge 3$.
-  \item \textbf{Cubic lower bound at cap eight:} Over every binary finite field $\FF_q$ ($q = 2^m \ge 4$), an explicit $(6q-4)$-uniform $3$-sunflower-free family of size $q^3$ has pairwise intersections at most $8$, giving $M_3(k,8) > \bigl((k+4)/12\bigr)^3$ for all $k \ge 20$. Combined with the cap-three ceiling, this locates the smallest cap permitting superquadratic $3$-sunflower-free growth in $\{4,5,6,7,8\}$.
-  \item \textbf{Arbitrary polynomial degree:} For every integer $m \ge 2$, an inductive linearized-polynomial construction over finite fields yields $M_3(k, D_m) = \Omega_m(k^m)$ with $D_m \le (4m)^{m-1}$ and vanishing maximum point frequency.
-  \item \textbf{Cap-free recurring-pair reduction:} For every $r \ge 3$ and $L \ge 1$, if $w_L$ bounds the clique number of pairs of codegree $> L$ inside each member of an $r$-sunflower-free family $\F$ of sets of size at most $k$, then
+  giving $M_3(k, 3) \le 220 k^2$, improving the hitting-set bound by a factor of $k$, and yielding $M_r(k,2) = \Theta_r(k^2)$, $M_r(k,3) = \Theta_r(k^2)$, and $M_r(k,d) = O_{r,d}(k^{d-1})$ for all $d \ge 3$. More generally, whenever $1 \le t \le d$ satisfy $d < (\sqrt{t} + 1)^2$, restricting nonzero pairwise intersections to $[t, d]$ yields a zero-exponent-loss point-link reduction with single-exponential $r$-dependence. Inducting on $t$ gives the sharp quadratic ceiling $M_r(k, \{0, t, t+1, t+2\}) = \Theta_{r,t}(k^2)$ for every $t \ge 1$ (in particular $M_r(k, \{0,2,3,4\}) = \Theta_r(k^2)$, showing that singleton intersections are necessary for any superquadratic cap-$4$ family, and $M_r(k, \{0,3,4,5,6\}) = O_r(k^3)$).
+  \item \textbf{Cubic lower bound at cap eight:} Over every binary finite field $\FF_q$ ($q = 2^m \ge 4$), an explicit $(6q-4)$-uniform $3$-sunflower-free family of size $q^3$ has pairwise intersections at most $8$, giving $M_r(k,8) \ge M_3(k,8) > \bigl((k+4)/12\bigr)^3$ for all $r \ge 3$ and $k \ge 20$. Combined with the cap-three ceiling, this locates the smallest cap $d_0(r)$ permitting superquadratic $r$-sunflower-free growth in $4 \le \dots \le d_0(4) \le d_0(3) \le 8$.
+  \item \textbf{Arbitrary polynomial degree at exponential cap and growing-cap bridge:} For every integer $m \ge 2$, an inductive characteristic-$2$ subspace-scaled linearized construction over $\FF_{2^e}$ ($e \ge m - 1$) yields $q^m$ uniform sets of width $K_m(q) < 2^{m+1} q$, pairwise intersections in $[1, D_m]$ with $D_m \le 2^{2m-1} - 6$, and maximum point frequency at most $1/q$. Consequently $M_r(k, 2^{2m-1}) > (k / 2^{m+2})^m = \Omega_m(k^m)$ for all $r \ge 3$ and $k \ge 2^{2m}$, yielding polynomial exponent $\alpha(d) \ge (\frac{1}{2} - o(1))\log_2 d = \Omega(\log d)$ and, for every growing cap $8 \le d \le k/2$, the superpolynomial bound $M_r(k, d) > \bigl(k / (4\sqrt{2d})\bigr)^{\lfloor \frac{1}{2}\log_2(2d)\rfloor}$.
+  \item \textbf{Cap-free recurring-pair and recurring-$t$-tuple reductions:} For every $r \ge 3$ and $L \ge 1$, if $w_L$ bounds the clique number of pairs of codegree $> L$ inside each member of an $r$-sunflower-free family $\F$ of sets of size at most $k$, then
   \[
     |\F| \le 4 L k^2 \left((r-1) S_r(w_L) + \frac{L-1}{4L}\right)^2,
   \]
-  where $S_r(w)$ is the unrestricted $w$-uniform $r$-sunflower-free maximum. For $L=1$, $|\F| \le 4k^2((r-1)S_r(w_1))^2$, which upgrades any exponential bound $S_r(w) \le C_r^w$ to a bound exponential in $w_1$ rather than $k$ (and is conversely equivalent to constant-base bounds in $k$).
+  where $S_r(w)$ is the unrestricted $w$-uniform $r$-sunflower-free maximum. For $L=1$, $|\F| \le 4k^2((r-1)S_r(w_1))^2$, which upgrades any exponential bound $S_r(w) \le C_r^w$ to a bound exponential in $w_1$ rather than $k$ (and is conversely equivalent to constant-base bounds in $k$). More generally, for every $t \ge 2$, if $w_L^{(t)}$ bounds the clique number of $t$-tuples of codegree $> L$ inside each member of $\F$, then
+  \[
+    |\F| \le L k^t \left(\frac{t!}{t!-1}(r-1) S_r\bigl(w_L^{(t)}\bigr) + \frac{B(t)-1}{t!-1}\right)^t \le L k^t \bigl(2(r-1) S_r(w_L^{(t)}) + 1\bigr)^t,
+  \]
+  where $B(t) \le t!$ is the $t$-th Bell number (with leading factor $(t!/(t!-1))^t \to 1$ as $t \to \infty$).
 \end{enumerate}
-The cap-three upper bound, the binary cubic cap-eight construction, and the recurring-pair bound are formally machine-checked in Lean~4 / Mathlib with zero \texttt{sorry} and standard axioms only.
+All main theorems above---including the single-exponential-$r$ cap-three and shifted-interval bounds, Corollary~\ref{cor:general-ub}, the binary cubic cap-eight construction, the characteristic-$2$ arbitrary-degree and growing-cap constructions, and both the recurring-pair and recurring-$t$-tuple bounds---are formally machine-checked in Lean~4 / Mathlib with zero \texttt{sorry} and standard axioms only.
 \end{abstract}
 
 %=============================================================================
@@ -75,10 +79,10 @@ Let $S_r(k)$ denote the maximum cardinality of an $r$-sunflower-free $k$-uniform
 This paper investigates the closely related \emph{bounded-intersection} extremal function.
 
 \begin{definition}
-For integers $r \ge 2$, $k \ge 1$, and $d \ge 0$, let $M_r(k,d)$ be the maximum cardinality of an $r$-sunflower-free family $\F$ of distinct sets of size at most $k$ such that $|A \cap B| \le d$ for all distinct $A, B \in \F$.
+For integers $r \ge 2$, $k \ge 1$, and a set $L \subseteq \NN$, let $M_r(k, L)$ be the maximum cardinality of an $r$-sunflower-free family $\F$ of distinct sets of size at most $k$ such that $|A \cap B| \in L$ for all distinct $A, B \in \F$. When $L = \{0, 1, \dots, d\}$, we write $M_r(k, d) := M_r(k, \{0, 1, \dots, d\})$.
 \end{definition}
 
-Note that requiring exact $k$-uniformity changes nothing up to the trivial inclusion of at most one empty set: any family $\F$ of distinct sets of size at most $k$ can be made $k$-uniform by adjoining $k - |A|$ fresh private elements to each $A \in \F$, which preserves distinctness, every pairwise intersection $A \cap B$, and $r$-sunflower-freeness.
+Note that requiring exact $k$-uniformity changes nothing up to the trivial inclusion of at most one empty set: any family $\F$ of distinct sets of size at most $k$ can be made $k$-uniform by adjoining $k - |A|$ fresh private elements to each $A \in \F$, which preserves distinctness, every pairwise intersection $A \cap B$, and $r$-sunflower-freeness. Note also that $M_r(k, L)$ is monotone nondecreasing in $r$ (every $r$-sunflower-free family is automatically $r'$-sunflower-free for all $r' \ge r$).
 
 Chizewer~\cite{chizewer2024} studied $r$-sunflower-free families with restricted pairwise intersections in the exponential regime where $d$ may grow with $k$, proving via the spread method that any $k$-uniform $r$-sunflower-free family with pairwise intersections at most $d$ has size at most $(4r)^k [C r \log(rd)]^d$, and showing that the Erd\H{o}s--Rado conjecture is equivalent to the question (Chizewer~\cite[Question~1.7]{chizewer2024}) of whether every $r$-sunflower-free $k$-uniform family of size at least $C_r^k$ must contain two sets intersecting in at least $c_r k$ elements. (See also Janzer, Jin, Sudakov, and Wu~\cite{jjsw2025} for Ramsey problems with restricted intersections and refined $\Delta$-system lemmas.)
 
@@ -91,47 +95,75 @@ For $d=0,1,2$, these exponents are sharp: $M_r(k,0) = r-1$, $M_r(k,1) = \Theta_r
 \begin{theorem}[Quadratic ceiling at cap three]\label{thm:cap3}
 For every integer $r \ge 3$ and every $k \ge 1$,
 \[
-  3\,M_r(k,3) \le 4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^2.
+  9\,M_r(k,3) \le 4\bigl(4^{r-1} - 1\bigr)\bigl(4(r-1)^3 + 1\bigr) k^2 = O\bigl(r^3 4^r k^2\bigr).
 \]
+In particular, at $r = 3$, $M_3(k, 3) \le 220 k^2$.
 \end{theorem}
 
-The proof combines a covariance lower bound on the second factorial moment of random overlaps with a hereditary clique-counting induction in the disjointness graph. Crucially, the disjoint-pair lower bound features the leading constant $1 - b/4$ at pair cap $b$, which is strictly positive ($1/4$) at $b=3$ and vanishes at $b=4$.
+The proof combines a covariance lower bound on the second factorial moment of random overlaps with greedy neighborhood restriction in the hereditary disjointness graph (improving an earlier clique-counting bound of order $4^{\binom{r}{2}} \mathrm{poly}(r) k^2$ to single-exponential $O(r^3 4^r k^2)$ and tightening the $r = 3$ constant nearly tenfold). Crucially, the disjoint-pair lower bound features the leading constant $1 - b/4$ at pair cap $b$, which is strictly positive ($1/4$) at $b=3$ and vanishes at $b=4$.
 
-\begin{proposition}[Quadratic lower bound at cap two]\label{prop:cap2-lb}
-For every odd prime power $q$, there exists a $3q$-uniform, $3$-sunflower-free family of $q^2$ sets in which every pair of distinct sets intersects in exactly $2$ elements. Consequently, for all $r \ge 3$ and $k \ge 9$, $M_r(k,2) > k^2/81$, and hence
+\begin{proposition}[Quadratic lower bound at cap two and shifted intervals]\label{prop:cap2-lb}
+For every prime power $q \ge 2$ and every integer $t \ge 1$, there exists a $(3q + t - 1)$-uniform, $3$-sunflower-free family of $q^2$ sets in which every pair of distinct sets intersects in exactly $t + 1$ elements. Consequently, for all $r \ge 3$, $t \ge 1$, and $k \ge t + 5$,
+\[
+  M_r\bigl(k, \{0, t, t+1, t+2\}\bigr) \ge M_r\bigl(k, \{t + 1\}\bigr) > \left(\frac{k - (t - 1)}{6}\right)^2.
+\]
+In particular, for $t = 1$ and all $k \ge 6$, $M_r(k, 2) > k^2/36$, and hence
 \[
   M_r(k,2) = \Theta_r(k^2) \qquad\text{and}\qquad M_r(k,3) = \Theta_r(k^2).
 \]
 \end{proposition}
 
-Applying the hitting-set reduction inductively above Theorem~\ref{thm:cap3} saves a full factor of $k$ at every higher fixed cap.
+Applying the hitting-set reduction inductively above Theorem~\ref{thm:cap3} saves a full factor of $k$ at every higher fixed cap (and stays subexponential in $k$ throughout the growing-cap regime $d = o(k / \log k)$, beating Chizewer's $(4r)^k[Cr\log(rd)]^d$ there).
 
 \begin{corollary}[General fixed-cap upper bound]\label{cor:general-ub}
 For every integer $r \ge 3$, $d \ge 3$, and $k \ge 1$,
 \[
-  M_r(k,d) \le \frac{1}{3}(r-1)^{d-3}\,4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^{d-1} = O_{r,d}(k^{d-1}).
+  9\,M_r(k,d) \le 4(r-1)^{d-3}\bigl(4^{r-1} - 1\bigr)\bigl(4(r-1)^3 + 1\bigr) k^{d-1} = O_{r,d}(k^{d-1}).
 \]
 \end{corollary}
 
-In the opposite direction, we show that superquadratic growth does occur at fixed cap $8$, and in fact every fixed polynomial degree is attained at a sufficiently large constant cap.
+The same covariance and greedy-neighborhood mechanism extends to shifted intersection intervals $L = \{0\} \cup [t, d]$ whenever $d < (\sqrt{t}+1)^2$, yielding a zero-exponent-loss point-link reduction with single-exponential $r$-dependence and an infinite family of sharp quadratic ceilings.
+
+\begin{theorem}[Shifted cap-interval reduction and quadratic ceilings]\label{thm:interval}
+Let $r \ge 3$, $k \ge 1$, and $1 \le t \le d$ satisfy $\Delta := 4td - (t + d - 1)^2 > 0$ (equivalently $d < (\sqrt{t} + 1)^2$). If $\F$ is an $r$-sunflower-free family of sets of size at most $k$ with $|A \cap B| \in \{0\} \cup [t, d]$ for all distinct $A, B \in \F$ and maximum point degree $\max_x |\F_x| \le M$, then
+\begin{equation}\label{eq:interval-step}
+  (t + d - 1)^2 \Delta^{r - 1}\, |\F| \le 4\bigl((4td)^{r - 1} - \Delta^{r - 1}\bigr)\bigl((t + d) M + t d + k^2\bigr).
+\end{equation}
+Consequently, for every fixed $r \ge 3$ and every shift $t \ge 1$,
+\[
+  M_r\bigl(k, \{0, t, t+1, t+2\}\bigr) = \Theta_{r,t}(k^2).
+\]
+In particular, $M_r(k, \{0, 2, 3, 4\}) = \Theta_r(k^2)$ (with $M_3(k, \{0, 2, 3, 4\}) \le 4231 k^2$, showing that singleton intersections are strictly necessary for any superquadratic cap-$4$ family) and $M_r(k, \{0, 3, 4, 5, 6\}) = O_r(k^3)$ (saving three powers of $k$ over naive hitting sets).
+\end{theorem}
+
+In the opposite direction, we show that superquadratic growth does occur at fixed cap $8$, and in fact every fixed polynomial degree is attained at an exponential cap $D_m < 2^{2m-1}$.
 
 \begin{theorem}[Cubic lower bound at cap eight]\label{thm:cap8}
-For every finite field $\FF_q$ of characteristic $2$ with $q \ge 4$, there exists an explicit $(6q-4)$-uniform, $3$-sunflower-free family of cardinality $q^3$ with pairwise intersections of size at most $8$. Consequently, for every integer $k \ge 20$,
+For every finite field $\FF_q$ of characteristic $2$ with $q \ge 4$, there exists an explicit $(6q-4)$-uniform, $3$-sunflower-free family of cardinality $q^3$ with pairwise intersections of size at most $8$. Consequently, for every $r \ge 3$ and every integer $k \ge 20$,
 \[
-  M_3(k,8) > \left(\frac{k+4}{12}\right)^3.
+  M_r(k,8) \ge M_3(k,8) > \left(\frac{k+4}{12}\right)^3.
 \]
 \end{theorem}
 
-Combining Theorems~\ref{thm:cap3} and~\ref{thm:cap8} narrows the smallest pair cap permitting superquadratic $3$-sunflower-free growth to $d \in \{4,5,6,7,8\}$.
+Combined with Theorem~\ref{thm:cap3} and monotonicity in $r$, this locates the smallest cap $d_0(r)$ permitting superquadratic $r$-sunflower-free growth in $4 \le \dots \le d_0(4) \le d_0(3) \le 8$.
 
-\begin{theorem}[Arbitrary polynomial-degree lower bounds]\label{thm:poly-degree}
-For every integer $m \ge 2$, let $p$ be any odd prime satisfying $p - 1 \ge 2m - 3$. Then there exist positive integers $A_m, D_m$ (depending only on $m$ and $p$) such that for every prime power $q = p^e$ ($e \ge 1$) there is a uniform $3$-sunflower-free family of $q^m$ sets of width at most $A_m q$, with all pairwise intersections in $[1, D_m]$ and maximum point frequency at most $1/q$. Choosing a prime $2m < p < 4m$ yields $D_m \le (4m)^{m-1}$ and a constant $c_m > 0$ such that
+\begin{theorem}[Arbitrary polynomial-degree lower bounds at exponential cap and growing-cap bridge]\label{thm:poly-degree}
+For every integer $m \ge 2$ and every binary finite field $\FF_q$ with $q = 2^e \ge 2^{m-1}$, there exists an explicit $K_m(q)$-uniform, $3$-sunflower-free family of cardinality $q^m$ with
 \[
-  M_3(k, D_m) \ge c_m k^m \qquad\text{for all sufficiently large } k.
+  K_m(q) = (2^{m+1} - m - 3) q - (2^m - 4) < 2^{m+1} q,
 \]
+all pairwise intersections in $[1, D_m]$ where $D_m \le 2^{2m-1} - 6$, and maximum point frequency at most $1/q$. Consequently, for every fixed $r \ge 3$, $m \ge 2$, and every $k \ge 2^{2m}$,
+\[
+  M_r\bigl(k, 2^{2m-1}\bigr) \ge M_3(k, D_m) > \left(\frac{k}{2^{m+2}}\right)^m = \Omega_m(k^m).
+\]
+In particular, the polynomial growth exponent $\alpha(d) := \limsup_{k \to \infty} \frac{\log M_3(k, d)}{\log k}$ satisfies $\alpha(d) \ge \lfloor \frac{1}{2}\log_2(2d)\rfloor = (\frac{1}{2} - o(1))\log_2 d = \Omega(\log d)$. Moreover, for every growing cap $8 \le d \le k/2$ with $m = \lfloor \frac{1}{2}\log_2(2d)\rfloor \ge 2$,
+\[
+  M_r(k, d) > \left(\frac{k}{4\sqrt{2d}}\right)^m,
+\]
+and at half-rank cap $d = \lfloor k/2 \rfloor$ ($k \ge 16$), $M_r(k, \lfloor k/2 \rfloor) > (\sqrt{k}/4)^{\lfloor \frac{1}{2}\log_2 k\rfloor} = 2^{(\frac{1}{4}-o(1))(\log_2 k)^2}$.
 \end{theorem}
 
-Finally, we prove a cap-free bound showing that large $r$-sunflower-free families must contain large cliques of recurring pairs inside individual sets. For a family $\F$ and distinct ground points $x,y$, write $\pairdeg(x,y) = |\{A \in \F : x, y \in A\}|$ for the pair codegree. Given $L \ge 1$, define the \emph{recurring-pair clique number} $w_L(\F)$ to be the maximum cardinality of a subset $C \subseteq A$ ($A \in \F$) such that $\pairdeg(x,y) > L$ for all distinct $x,y \in C$.
+Finally, we prove cap-free bounds showing that large $r$-sunflower-free families must contain large cliques of recurring pairs---and more generally recurring $t$-tuples---inside individual sets. For a family $\F$ and a $t$-subset $T$ of the ground set, write $\operatorname{deg}_t(T) = |\{A \in \F : T \subseteq A\}|$ for its $t$-tuple codegree (writing $\pairdeg(x,y) = \operatorname{deg}_2(\{x,y\})$ when $t = 2$). Given $t \ge 2$ and $L \ge 1$, define the \emph{recurring-$t$-tuple clique number} $w_L^{(t)}(\F)$ (writing $w_L(\F) = w_L^{(2)}(\F)$) to be the maximum cardinality of a subset $C \subseteq A$ ($A \in \F$) such that $\operatorname{deg}_t(T) > L$ for every $t$-subset $T \subseteq C$.
 
 \begin{theorem}[Cap-free recurring-pair clique bound]\label{thm:recurring}
 Let $r \ge 3$, $k \ge 1$, and $L \ge 1$. Let $\F$ be an $r$-sunflower-free family of distinct sets of size at most $k$, and let $w_L = w_L(\F)$. Then
@@ -148,23 +180,39 @@ In particular, for $L = 1$ (pairs occurring in at least two sets of $\F$),
 For fixed $r \ge 3$, combining~\eqref{eq:recurring-L1} with Bell--Chueluecha--Warnke~\cite{bcw2021} gives $|\F| \le 4(r-1)^2 k^2 \bigl(C r \log(w_1 + 2)\bigr)^{2 w_1}$, and combining~\eqref{eq:recurring-L1} with any constant-base bound $S_r(w) \le C_r^w$ (such as~\cite{openai2026}) yields $|\F| \le 4(r-1)^2 k^2 C_r^{2 w_1(\F)}$ (exponential in $w_1(\F)$ rather than $k$). Conversely, a bound of the form $|\F| \le k^2 B_r^{w_1(\F)}$ implies $S_r(k) \le (3 B_r)^k$.
 \end{corollary}
 
+\begin{theorem}[Cap-free recurring-$t$-tuple clique bound]\label{thm:recurring-tuples}
+Let $r \ge 3$, $t \ge 2$, $k \ge 1$, and $L \ge 1$. Let $\F$ be an $r$-sunflower-free family of distinct sets of size at most $k$, and let $w = w_L^{(t)}(\F)$. Then
+\begin{equation}\label{eq:recurring-tuples}
+  |\F| \le L k^t \left(\frac{t!}{t! - 1}(r - 1) S_r(w) + \frac{B(t) - 1}{t! - 1}\right)^t
+  \le L k^t \left(\frac{t!}{t! - 1}(r - 1) S_r(w) + 1\right)^t
+  \le L k^t \bigl(2(r - 1) S_r(w) + 1\bigr)^t,
+\end{equation}
+where $B(t) \le t!$ is the $t$-th Bell number (number of set partitions of a $t$-element set).
+\end{theorem}
+
+Notably, as $t \to \infty$ the leading coefficient $(t!/(t!-1))^t \to 1$ and the additive offset $(B(t)-1)/(t!-1) \to 0$, so~\eqref{eq:recurring-tuples} incurs no factorial or exponential blowup in $t$. For fixed $t \ge 3$ and $w_L^{(t)}(\F) = O(1)$, it yields polynomial size $O_{r,t,w}(L k^t)$ even when pairwise recurring cliques have size $w_L^{(2)}(\F) = \Omega(k)$.
+
 \begin{table}[ht]
 \centering
-\caption{Summary of bounds on $M_3(k,d)$ and machine verification status.}
+\caption{Summary of bounds on $M_r(k, L)$ (especially $M_3(k, d)$) and machine verification status.}
 \label{tab:summary}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Cap $d$ & Lower bound & Upper bound & Verification \\
+Allowed intersections $L$ / cap $d$ & Lower bound & Upper bound & Verification \\
 \midrule
-$d = 0$ & $2$ & $2$ & Elementary / Lean~4 \\
-$d = 1$ & $\Theta(k)$ & $4k$ & Lean~4 (\texttt{CapThree.lean}) \\
-$d = 2$ & $> k^2/81$ (Prop.~\ref{prop:cap2-lb}) & $8k^2$ & Lean~4 (\texttt{CapThree.lean}) \\
-$d = 3$ & $> k^2/81$ (Prop.~\ref{prop:cap2-lb}) & $O(k^2)$ (Thm.~\ref{thm:cap3}) & Lean~4 (\texttt{CapThree.lean}) \\
-$d \in \{4,5,6,7\}$ & $\Omega(k^2)$ & $O_d(k^{d-1})$ (Cor.~\ref{cor:general-ub}) & Open threshold \\
-$d = 8$ & $> ((k+4)/12)^3$ (Thm.~\ref{thm:cap8}) & $O(k^7)$ (Cor.~\ref{cor:general-ub}) & Lean~4 (\texttt{CubicCapEight.lean}) \\
-$d = D_m \le (4m)^{m-1}$ & $\Omega_m(k^m)$ (Thm.~\ref{thm:poly-degree}) & $O_{D_m}(k^{D_m-1})$ & Python checks (\texttt{scripts/}) \\
-Cap-free & --- & Eq.~\eqref{eq:recurring-sharp}--\eqref{eq:recurring-L1} (Thm.~\ref{thm:recurring}) & Lean~4 (\texttt{RecurringPairs.lean}) \\
+$d = 0$ & $r - 1$ & $r - 1$ & Elementary / Lean~4 \\
+$d = 1$ & $\Theta_r(k)$ & $(r-1)^2 k$ & Lean~4 (\texttt{CapThree.lean}) \\
+$d = 2$ & $> k^2/36$ (Prop.~\ref{prop:cap2-lb}) & $(r-1)^3 k^2$ & Lean~4 (\texttt{CapThree.lean}, \texttt{IntervalCap.lean}) \\
+$d = 3$ & $> k^2/36$ (Prop.~\ref{prop:cap2-lb}) & $O_r(k^2)$ (Thm.~\ref{thm:cap3}) & Lean~4 (\texttt{CapThree.lean}) \\
+$\{0, t, t+1, t+2\}$ ($t \ge 1$) & $> ((k-t+1)/6)^2$ & $O_{r,t}(k^2)$ (Thm.~\ref{thm:interval}) & Lean~4 (\texttt{IntervalCap.lean}) \\
+$\{0, 2, 3, 4\}$ (cap $4$, no $1$) & $> ((k-1)/6)^2$ & $O_r(k^2)$ (Thm.~\ref{thm:interval}) & Lean~4 (\texttt{IntervalCap.lean}) \\
+$\{0, 3, 4, 5, 6\}$ & $> ((k-2)/6)^2$ & $O_r(k^3)$ (Thm.~\ref{thm:interval}) & Lean~4 (\texttt{IntervalCap.lean}) \\
+$d \in \{4,5,6,7\}$ & $\Omega(k^2)$ & $O_{r,d}(k^{d-1})$ (Cor.~\ref{cor:general-ub}) & Lean~4 UB / Open threshold \\
+$d = 8$ & $> ((k+4)/12)^3$ (Thm.~\ref{thm:cap8}) & $O_r(k^7)$ (Cor.~\ref{cor:general-ub}) & Lean~4 (\texttt{CubicCapEight.lean}) \\
+$d = D_m \le 2^{2m-1} - 6$ & $> (k/2^{m+2})^m$ (Thm.~\ref{thm:poly-degree}) & $O_{r,D_m}(k^{D_m-1})$ & Lean~4 (\texttt{BinaryPolyDegree.lean}) \\
+Growing $8 \le d \le k/2$ & $> (k/(4\sqrt{2d}))^{\lfloor\frac{1}{2}\log_2(2d)\rfloor}$ & $O_r((r-1)^d k^{d-1})$ & Lean~4 (\texttt{BinaryPolyDegree.lean}) \\
+Cap-free ($t \ge 2$) & --- & Eq.~\eqref{eq:recurring-sharp}--\eqref{eq:recurring-tuples} (Thms.~\ref{thm:recurring}, \ref{thm:recurring-tuples}) & Lean~4 (\texttt{RecurringPairs/Tuples.lean}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -268,46 +316,42 @@ using $0 \le u \le 1$ (so $u^2 \le u$). This proves~\eqref{eq:disj-lb}.
 
 Observe that at $b = 3$, the constant term in~\eqref{eq:disj-lb} is $1 - 3/4 = 1/4 > 0$, whereas at $b = 4$ it drops to $0$.
 
-\subsection{Hereditary clique induction and proof of Theorem~\ref{thm:cap3}}
+\subsection{Greedy disjoint-clique induction and proof of Theorem~\ref{thm:cap3}}
 
-Fix a finite family $\F$ of size $N > 0$. For any subfamily $V \subseteq \F$ and integer $j \ge 0$, define recursively the normalized count $T_j(V)$ of ordered $j$-tuples of pairwise disjoint sets in $V$:
+Fix a finite family $\F$ of size $N > 0$. For any subfamily $V \subseteq \F$, write
 \[
-  T_0(V) = 1, \qquad
-  T_{j+1}(V) = \frac{1}{N} \sum_{A \in V} T_j\bigl(V_A\bigr),
+  T_2(V) = \frac{|\{(A,B) \in V^2 : A \neq B,\ A \cap B = \emptyset\}|}{N^2}
+  = \frac{1}{N} \sum_{A \in V} \frac{|V_A|}{N},
   \quad\text{where } V_A = \{B \in V : B \neq A,\ A \cap B = \emptyset\}.
 \]
-Thus $T_1(V) = |V|/N$, $T_2(V) = |\{(A,B) \in V^2 : A \neq B,\ A \cap B = \emptyset\}| / N^2$, and $T_j(V) > 0$ implies the existence of $j$ pairwise disjoint sets in $V$.
 
-\begin{lemma}[Normalized clique induction]\label{lem:clique-ind}
-Let $p_0 \in [0,1]$ and $L \ge 0$. Suppose every subfamily $V \subseteq \F$ satisfies
+\begin{lemma}[Greedy disjoint-clique bound]\label{lem:clique-ind}
+Let $p_0 \in (0,1)$ and $L \ge 0$. Suppose every subfamily $V \subseteq \F$ satisfies
 \begin{equation}\label{eq:hereditary-base}
   T_2(V) \ge p_0 \left(\frac{|V|}{N}\right)^2 - L\,\frac{|V|}{N}.
 \end{equation}
-Then for every integer $j \ge 1$ and every $V \subseteq \F$, with $m = |V|/N$,
+Then for every integer $s \ge 1$ and every $V \subseteq \F$, if
+\begin{equation}\label{eq:greedy-ind}
+  p_0^{s - 1} \frac{|V|}{N} - L \sum_{i = 0}^{s - 2} p_0^i > 0,
+\end{equation}
+then $V$ contains $s$ pairwise disjoint sets. In particular, if $\F$ contains no $s$ pairwise disjoint sets ($s \ge 2$), then
 \begin{equation}\label{eq:clique-ind}
-  T_j(V) \ge p_0^{\binom{j}{2}} m^j - \binom{j}{2} L m^{j-1}.
+  (1 - p_0)\, p_0^{s - 1} \le L\bigl(1 - p_0^{s - 1}\bigr).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-We induct on $j \ge 1$. For $j = 1$, both sides equal $m$. Suppose~\eqref{eq:clique-ind} holds for some $j \ge 1$, and fix $V \subseteq \F$ (if $V = \emptyset$, both sides are $0$). Set $s(A) = |V_A|/N \le m$ for $A \in V$. Note that $\frac{1}{N}\sum_{A \in V} s(A) = T_2(V) \ge p_0 m^2 - L m$ by~\eqref{eq:hereditary-base}. By the induction hypothesis applied to each $V_A \subseteq \F$,
+We induct on $s \ge 1$. For $s = 1$,~\eqref{eq:greedy-ind} reads $|V|/N > 0$, so $V$ is nonempty and any singleton $\{A\} \subseteq V$ gives one set. Suppose the claim holds for $s \ge 1$, and let $V \subseteq \F$ satisfy $p_0^s (|V|/N) - L \sum_{i=0}^{s-1} p_0^i > 0$. Since $L \ge 0$ and $p_0 > 0$, we must have $|V| > 0$. Multiplying~\eqref{eq:hereditary-base} by $N$ gives
 \[
-  T_{j+1}(V)
-  = \frac{1}{N}\sum_{A \in V} T_j(V_A)
-  \ge p_0^{\binom{j}{2}} \cdot \frac{1}{N}\sum_{A \in V} s(A)^j
-    - \binom{j}{2} L \cdot \frac{1}{N}\sum_{A \in V} s(A)^{j-1}.
+  \sum_{A \in V} \frac{|V_A|}{N} = N\, T_2(V) \ge |V|\left(p_0 \frac{|V|}{N} - L\right).
 \]
-By convexity of $t \mapsto t^j$ on $[0,\infty)$, we have the tangent inequality $t^j \ge t_0^j + j t_0^{j-1}(t - t_0)$ for all $t, t_0 \ge 0$. Applying this with $t = s(A)$ and $t_0 = p_0 m$, and averaging with weight $1/N$ over $A \in V$, yields
-\begin{align*}
-  \frac{1}{N}\sum_{A \in V} s(A)^j
-  &\ge m(p_0 m)^j + j (p_0 m)^{j-1}\left(\frac{1}{N}\sum_{A \in V} s(A) - p_0 m^2\right) \\
-  &\ge p_0^j m^{j+1} - j p_0^{j-1} L m^j.
-\end{align*}
-In the second term, $s(A) \le m$ gives $\frac{1}{N}\sum_{A \in V} s(A)^{j-1} \le m \cdot m^{j-1} = m^j$. Combining both estimates and using $p_0^{\binom{j}{2}} p_0^{j-1} \le 1$ and $\binom{j}{2} + j = \binom{j+1}{2}$, we obtain
+By averaging over the nonempty set $V$, there exists $A \in V$ with $|V_A|/N \ge p_0(|V|/N) - L$. Multiplying by $p_0^{s-1} > 0$ and subtracting $L\sum_{i=0}^{s-2} p_0^i$ yields
 \[
-  T_{j+1}(V) \ge p_0^{\binom{j+1}{2}} m^{j+1} - \left(\binom{j}{2} + j\right) L m^j
-  = p_0^{\binom{j+1}{2}} m^{j+1} - \binom{j+1}{2} L m^j. \qedhere
+  p_0^{s-1}\frac{|V_A|}{N} - L \sum_{i=0}^{s-2} p_0^i
+  \ge p_0^s \frac{|V|}{N} - L\left(p_0^{s-1} + \sum_{i=0}^{s-2} p_0^i\right)
+  = p_0^s \frac{|V|}{N} - L \sum_{i=0}^{s-1} p_0^i > 0.
 \]
+By the induction hypothesis applied to $V_A \subseteq \F$, $V_A$ contains $s$ pairwise disjoint sets $S$; since $A \notin V_A$ and every $B \in S$ is disjoint from $A$, $S \cup \{A\} \subseteq V$ is a family of $s + 1$ pairwise disjoint sets. Finally, if $\F$ avoids $s \ge 2$ pairwise disjoint sets, applying the contrapositive at $V = \F$ ($|V|/N = 1$) gives $p_0^{s-1} \le L \sum_{i=0}^{s-2} p_0^i$, and multiplying both sides by $1 - p_0 > 0$ yields~\eqref{eq:clique-ind}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cap3}]
@@ -316,7 +360,7 @@ Let $r \ge 3$, $k \ge 1$, and let $\F$ be an $r$-sunflower-free family of distin
   |\F_x| \le (r-1)^3 k^2.
 \]
 
-First assume $\emptyset \notin \F$, and more generally consider any nonempty family $\F'$ of $N$ nonempty sets of size at most $k$ with pair cap $3$, maximum degree at most $(r-1)^3 k^2$, and no $s$ pairwise disjoint sets ($s \ge 2$). Set
+First consider any nonempty family $\F'$ of $N$ nonempty sets of size at most $k$ with pair cap $3$, maximum degree at most $(r-1)^3 k^2$, and no $s$ pairwise disjoint sets ($s \ge 2$). Set
 \[
   u_0 = \frac{(r-1)^3 k^2}{N}, \qquad L = \frac{4}{3} u_0 + \frac{k^2}{3N} = \frac{\bigl(4(r-1)^3 + 1\bigr) k^2}{3N}.
 \]
@@ -326,48 +370,81 @@ We verify~\eqref{eq:hereditary-base} with $p_0 = 1/4$ for every $V \subseteq \F'
   \ge m^2\left(\frac{1}{4} - \frac{4}{3}\frac{u_0}{m} - \frac{k^2}{3 m N}\right)
   = \frac{1}{4} m^2 - L m.
 \]
-Hence Lemma~\ref{lem:clique-ind} applies to $\F'$ at $j = s$ and $V = \F'$ ($m = 1$). Since $\F'$ has no $s$ pairwise disjoint sets, $T_s(\F') = 0$, and therefore
+Hence~\eqref{eq:clique-ind} of Lemma~\ref{lem:clique-ind} applies with $p_0 = 1/4$, giving
 \[
-  0 \ge 4^{-\binom{s}{2}} - \binom{s}{2} L
-  \implies 3 |\F'| \le 4^{\binom{s}{2}} \binom{s}{2} \bigl(4(r-1)^3 + 1\bigr) k^2.
+  \frac{3}{4} \cdot 4^{-(s-1)} \le L\bigl(1 - 4^{-(s-1)}\bigr)
+  \implies 9 |\F'| \le 4\bigl(4^{s-1} - 1\bigr)\bigl(4(r-1)^3 + 1\bigr) k^2.
 \]
 
 If $\emptyset \notin \F$, setting $\F' = \F$ and $s = r$ immediately gives the claimed bound. If $\emptyset \in \F$, then $\F' = \F \setminus \{\emptyset\}$ has no $r - 1$ pairwise disjoint sets (which together with $\emptyset$ would form an empty-core $r$-sunflower), so setting $s = r - 1$ yields
 \[
-  3|\F| = 3|\F'| + 3 \le 4^{\binom{r-1}{2}}\binom{r-1}{2}\bigl(4(r-1)^3 + 1\bigr) k^2 + 3
-  \le 4^{\binom{r}{2}}\binom{r}{2}\bigl(4(r-1)^3 + 1\bigr) k^2,
+  9|\F| = 9|\F'| + 9 \le 4\bigl(4^{r-2} - 1\bigr)\bigl(4(r-1)^3 + 1\bigr) k^2 + 9
+  \le 4\bigl(4^{r-1} - 1\bigr)\bigl(4(r-1)^3 + 1\bigr) k^2,
 \]
-since $(4(r-1)^3+1)k^2 \ge 1$ and $\binom{r}{2} \ge \binom{r-1}{2} + 2$ for $r \ge 3$ give $4^{\binom{r}{2}}\binom{r}{2} \ge 16 \cdot 4^{\binom{r-1}{2}}\binom{r-1}{2} \ge 4^{\binom{r-1}{2}}\binom{r-1}{2} + 3$.
+since $(4(r-1)^3+1)k^2 \ge 1$ and $4(4^{r-1} - 1) - 4(4^{r-2} - 1) = 12 \cdot 4^{r-2} \ge 48 > 9$ for all $r \ge 3$. At $r = 3$, $9 M_3(k, 3) \le 4 \cdot 15 \cdot 33 k^2 = 1980 k^2$, i.e.\ $M_3(k, 3) \le 220 k^2$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:general-ub}]
 We induct on $d \ge 3$. The base case $d = 3$ is Theorem~\ref{thm:cap3}. For $d \ge 4$, every point link of a cap-$d$ $r$-sunflower-free family of sets of size $\le k$ has cap $d - 1$, hence cardinality at most $M_r(k, d-1) \ge 1$. Lemma~\ref{lem:hitting} gives $M_r(k, d) \le (r-1) k M_r(k, d-1)$, completing the induction.
 \end{proof}
 
-\subsection{Matching quadratic lower bound at cap two}
+\subsection{Shifted cap-interval ceilings and matching quadratic lower bounds}
+
+We first prove Theorem~\ref{thm:interval} by replacing the cap-$b$ test polynomial in Lemma~\ref{lem:disj-lb} with the interval polynomial $(X - t)(X - d)/(td)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Fix $1 \le t \le d$ with $\Delta = 4td - (t+d-1)^2 > 0$, and note the exact algebraic identity
+\[
+  \Delta = 4td - (t + d - 1)^2 = 4t - (d - t - 1)^2 \le 4t \le 4(t + d).
+\]
+Set $s = t + d - 1 \ge 1$ and $p_0 = \Delta / (4td) \in (0, 1)$, so $1 - p_0 = s^2 / (4td) > 0$. For any nonempty family $V$ of $N_V$ nonempty sets of size at most $k$ with pairwise intersections in $\{0\} \cup [t, d]$ and point marginals at most $u \in [0, 1]$, every ordered pair $(A, B) \in V \times V$ satisfies the pointwise inequality
+\[
+  1 - \frac{s}{td}|A \cap B| + \frac{|A \cap B|(|A \cap B| - 1)}{td} - \mathbf{1}_{A=B}\frac{td + k^2}{td}
+  \le \mathbf{1}_{A \neq B,\, A \cap B = \emptyset}.
+\]
+Indeed, when $A = B$ the constant $1$ cancels and $|A|(|A|-1) \le k^2$, making the left-hand side nonpositive; when $A \neq B$ and $A \cap B = \emptyset$ both sides equal $1$; and when $A \neq B$ and $t \le |A \cap B| \le d$ the left-hand side equals $(|A \cap B| - t)(|A \cap B| - d)/(td) \le 0$.
+
+Averaging over $V \times V$, applying Lemma~\ref{lem:covariance} ($\E[X(X-1)] \ge \lambda^2 - 2u\lambda$), and completing the square in $\lambda$ yields
+\begin{align*}
+  \Prob_{V \times V}(A \neq B,\, A \cap B = \emptyset)
+  &\ge 1 - \frac{s + 2u}{td}\lambda + \frac{\lambda^2}{td} - \frac{td + k^2}{td\, N_V} \\
+  &= p_0 - \frac{s u + u^2}{td} + \frac{(\lambda - (s + 2u)/2)^2}{td} - \frac{td + k^2}{td\, N_V} \\
+  &\ge p_0 - \frac{t + d}{td} u - \frac{td + k^2}{td\, N_V},
+\end{align*}
+using $u^2 \le u$ and $s + 1 = t + d$.
+
+Now let $\F'$ be a nonempty family of $N$ nonempty sets of size $\le k$ with pairwise intersections in $\{0\} \cup [t, d]$, maximum point degree $\le M$, and no $s_0$ pairwise disjoint sets ($s_0 \ge 2$). Set $u_0 = M/N$, $W = (t+d)M + td + k^2$, and $L = W / (td\, N)$. For any $V \subseteq \F'$ with $m = |V|/N$, if $u_0 / m \le 1$ then scaling the preceding inequality by $m^2$ gives $T_2(V) \ge p_0 m^2 - L m$; if instead $u_0 / m > 1$, then $m < u_0$ and $p_0 = \Delta/(4td) \le (t+d)/(td)$ imply $p_0 m < \frac{t+d}{td} u_0 \le L$, so $p_0 m^2 - L m < 0 \le T_2(V)$. Applying~\eqref{eq:clique-ind} of Lemma~\ref{lem:clique-ind} at $s_0$ gives $(s^2/(4td))(\Delta/(4td))^{s_0 - 1} \le (W / (td\, N))(1 - (\Delta/(4td))^{s_0 - 1})$; multiplying by $4td \cdot (4td)^{s_0 - 1} N$ cancels $td$ and rearranges to
+\[
+  s^2 \Delta^{s_0 - 1}\, |\F'| \le 4\bigl((4td)^{s_0 - 1} - \Delta^{s_0 - 1}\bigr) W.
+\]
+If $\emptyset \notin \F$, setting $s_0 = r$ gives~\eqref{eq:interval-step}. If $\emptyset \in \F$, apply the bound to $\F' = \F \setminus \{\emptyset\}$ with $s_0 = r - 1$ and multiply by $\Delta$ to get $s^2 \Delta^{r-1} |\F'| \le 4(\Delta (4td)^{r-2} - \Delta^{r-1}) W$. Since $\Delta \le 4td \le 4W$ and $\Delta^{r-2} \le (4td)^{r-2}$, we also have $s^2 \Delta^{r-1} \le 4 s^2 (4td)^{r-2} W = 4(4td - \Delta)(4td)^{r-2} W$. Adding these two inequalities cancels the $\Delta (4td)^{r-2}$ term identically and yields~\eqref{eq:interval-step} for $|\F| = |\F'| + 1$.
+
+For the width-three interval $\{0, t, t+1, t+2\}$, every $t \ge 1$ has $\Delta(t, t+2) = 4t - 1 \ge 3 > 0$. Moreover, if $\F$ has pairwise intersections in $\{0, t+1, t+2, t+3\}$, then every point link $\F_x$ has pairwise intersections in $\{t, t+1, t+2\} \subseteq \{0, t, t+1, t+2\}$. Inducting on $t \ge 1$ from Theorem~\ref{thm:cap3} ($t = 1$) via~\eqref{eq:interval-step} immediately yields $M_r(k, \{0, t, t+1, t+2\}) = O_{r,t}(k^2)$ for all $t \ge 1$, matching Proposition~\ref{prop:cap2-lb}. In particular, at $t = 2$ we have $\Delta = 7$, $4td = 32$, $s^2 = 25$, and $9 M \le 4(4^{r-1}-1)(4(r-1)^3+1)k^2$, yielding $75 \cdot 7^{r-1} M_r(k, \{0, 2, 3, 4\}) \le 4(32^{r-1} - 7^{r-1})(2 C_3(r) + 27) k^2$ (at $r = 3$, $M_3(k, \{0,2,3,4\}) \le 4231 k^2$). Similarly, for $\{0, 3, 4, 5, 6\}$ we have $\Delta(3, 6) = 8 > 0$ and $\Delta(2, 5) = 4 > 0$; applying~\eqref{eq:interval-step} twice cascades $\{0,3,4,5,6\} \to \{2,3,4,5\} \to \text{cap } 4$, where Corollary~\ref{cor:general-ub} gives $O_r(k^3)$, yielding $M_r(k, \{0, 3, 4, 5, 6\}) = O_r(k^3)$.
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:cap2-lb}]
-Let $q$ be an odd prime power and $F = \FF_q$. For each $(u,v) \in F^2$, define a set $R(u,v)$ consisting of the following tagged elements:
+Let $q \ge 2$ be any prime power (even or odd), let $F = \FF_q$, and fix $t \ge 1$. For each $(u,v) \in F^2$, define a set $R_t(u,v)$ consisting of the following tagged elements:
 \begin{itemize}[nosep,leftmargin=*]
-  \item the $2q$ graph points $(\mathrm{g}, j, t, v + j u^2 - t u)$ for $j \in \{0,1\}$ and $t \in F$;
+  \item the $2q$ graph points $(\mathrm{g}, j, x, v + j u^2 - x u)$ for $j \in \{0,1\}$ and $x \in F$;
   \item one slope marker $(\mathrm{s}, u)$;
-  \item $q - 1$ unordered-pair markers $(\mathrm{p}, u, \{v, w\})$ for all $w \in F \setminus \{v\}$.
+  \item $q - 1$ unordered-pair markers $(\mathrm{p}, u, \{v, w\})$ for all $w \in F \setminus \{v\}$;
+  \item $t - 1$ global common elements $(\mathrm{glob}, i)$ for $1 \le i \le t - 1$.
 \end{itemize}
-Each set $R(u,v)$ has size $2q + 1 + (q - 1) = 3q$. The slope marker determines $u$ and the point $(\mathrm{g}, 0, 0, v)$ determines $v$, so the $q^2$ sets are distinct.
+Each set $R_t(u,v)$ has size $2q + 1 + (q - 1) + (t - 1) = 3q + t - 1$. The slope marker determines $u$ and the point $(\mathrm{g}, 0, 0, v)$ determines $v$, so the $q^2$ sets are distinct.
 
 For two distinct pairs $(u,v), (u',v') \in F^2$:
 \begin{itemize}[nosep,leftmargin=*]
-  \item If $u = u'$ and $v \neq v'$, the graphs $t \mapsto v + j u^2 - t u$ and $t \mapsto v' + j u^2 - t u$ are parallel and disjoint for both $j \in \{0,1\}$, so $R(u,v)$ and $R(u',v')$ share precisely the two elements $(\mathrm{s}, u)$ and $(\mathrm{p}, u, \{v, v'\})$.
-  \item If $u \neq u'$, the slope and pair markers are disjoint, while for each $j \in \{0,1\}$ the linear equation $v + j u^2 - t u = v' + j (u')^2 - t u'$ has a unique solution $t \in F$. Thus $|R(u,v) \cap R(u',v')| = 2$.
+  \item If $u = u'$ and $v \neq v'$, the graphs $x \mapsto v + j u^2 - x u$ and $x \mapsto v' + j u^2 - x u$ are parallel and disjoint for both $j \in \{0,1\}$, so $R_t(u,v)$ and $R_t(u',v')$ share precisely $(\mathrm{s}, u)$, $(\mathrm{p}, u, \{v, v'\})$, and the $t - 1$ global elements: exact size $t + 1$.
+  \item If $u \neq u'$, the slope and pair markers are disjoint, while for each $j \in \{0,1\}$ the linear equation $v + j u^2 - x u = v' + j (u')^2 - x u'$ has a unique solution $x \in F$. Together with the $t - 1$ global elements, $|R_t(u,v) \cap R_t(u',v')| = t + 1$.
 \end{itemize}
 
-To see that the family is $3$-sunflower-free, consider three distinct sets $R(u_i, v_i)$ ($i=1,2,3$). If two share the same first coordinate $u_i = u_j$, their pair marker $(\mathrm{p}, u_i, \{v_i, v_j\})$ belongs to no third set, ruling out a sunflower. If $u_1, u_2, u_3$ are pairwise distinct and all three pairwise intersections coincide, then there exist $t_0, y_0, t_1, y_1 \in F$ such that
+To see that the family is $3$-sunflower-free (and hence $r$-sunflower-free for all $r \ge 3$), consider three distinct sets $R_t(u_i, v_i)$ ($i=1,2,3$). If two share the same first coordinate $u_i = u_j$, their pair marker $(\mathrm{p}, u_i, \{v_i, v_j\})$ belongs to no third set, ruling out a sunflower. If $u_1, u_2, u_3$ are pairwise distinct and all three pairwise intersections coincide, then there exist $x_0, y_0, x_1, y_1 \in F$ such that
 \[
-  v_i - t_0 u_i = y_0 \quad\text{and}\quad v_i + u_i^2 - t_1 u_i = y_1 \qquad (i = 1,2,3).
+  v_i - x_0 u_i = y_0 \quad\text{and}\quad v_i + u_i^2 - x_1 u_i = y_1 \qquad (i = 1,2,3).
 \]
-Subtracting shows that the monic quadratic polynomial $X^2 - (t_1 - t_0)X - (y_1 - y_0)$ vanishes at the three distinct field elements $u_1, u_2, u_3$, a contradiction.
+Subtracting shows that the monic quadratic polynomial $X^2 - (x_1 - x_0)X - (y_1 - y_0)$ vanishes at the three distinct field elements $u_1, u_2, u_3$, a contradiction in every characteristic.
 
-Finally, for any $k \ge 9$, pick the largest power of $3$, say $q = 3^e \ge 3$, with $3q \le k$. Then $k < 9q$, so $q > k/9$. Privately padding each of the $q^2$ sets with $k - 3q$ new elements gives a $k$-uniform $3$-sunflower-free (hence $r$-sunflower-free for all $r \ge 3$) family with exact pairwise intersections $2$ and cardinality $q^2 > k^2/81$.
+Finally, for any $k \ge t + 5$, write $k' = k - (t - 1) \ge 6$ and pick the largest power of $2$, say $q = 2^e \ge 2$, with $3q \le k'$. Then $k' < 6q$, so $q > k'/6$. Privately padding each of the $q^2$ sets with $k - (3q + t - 1)$ new elements gives a $k$-uniform $r$-sunflower-free family with exact pairwise intersections $t + 1 \in \{0, t, t+1, t+2\}$ and cardinality $q^2 > (k'/6)^2$. Setting $t = 1$ gives $M_r(k, 2) > k^2/36$ for all $k \ge 6$.
 \end{proof}
 
 %=============================================================================
@@ -494,7 +571,95 @@ A complementary cubic cap-$8$ construction over $\FF_{5^e}$ (of width $12q + 2$ 
 \label{sec:poly}
 %=============================================================================
 
-We now generalize the linearized-chart and quadratic-height mechanism inductively to achieve every fixed polynomial degree $m \ge 2$ (Theorem~\ref{thm:poly-degree}).
+We now establish Theorem~\ref{thm:poly-degree} using a characteristic-$2$ subspace-scaled linearized construction (formalized in \texttt{BinaryPolyDegree.lean}), which achieves every fixed polynomial degree $m \ge 2$ at an \emph{exponential} pair cap $D_m \le 2^{2m-1} - 6$ and width $K_m(q) < 2^{m+1} q$. In Subsection~\ref{subsec:odd-char} we also record an earlier odd-characteristic linearized Reed--Solomon variant ($D_m \le (4m)^{m-1}$), which yields smaller concrete caps at $m = 4$ over small odd primes.
+
+\subsection{Characteristic-$2$ subspace construction at exponential cap}
+
+Throughout this subsection, $F = \FF_q$ with $q = 2^e$ ($e \ge m - 1$). For $s \ge 1$ and $a = (a_0, \dots, a_{s-1}) \in F^s$, define the $\FF_2$-linearized polynomial
+\[
+  L_a(x) = \sum_{i=0}^{s-1} a_i x^{2^i} \qquad (x \in F).
+\]
+Since $L_a$ is additive in characteristic $2$ and has degree at most $2^{s-1}$, whenever $a \neq 0$ its kernel $\ker(L_a) = \{x \in F : L_a(x) = 0\}$ has size at most $2^{s-1}$, and hence every fiber $\{x \in F : L_a(x) = y\}$ has size at most $2^{s-1}$.
+
+\begin{lemma}[Subspace preimage lower bound]\label{lem:subspace-preimage}
+Let $W \subseteq F$ be an $\FF_2$-linear subspace of cardinality $2^s$, let $a \in F^s$, and let $c \in F^\times$. Set
+\[
+  U = \{x \in F : \exists\, t \in W,\ L_a(x) = t c\}.
+\]
+Then $|U| \ge 2^s$. In particular, if $s \ge 1$ and $a \neq 0$, then $|U| \ge 2^s > 2^{s-1} \ge |\ker(L_a)|$, so $U \setminus \ker(L_a)$ is nonempty and yields $t \in W \setminus \{0\}$ and $x \in F^\times$ with $L_a(x) = t c$.
+\end{lemma}
+
+\begin{proof}
+Consider the additive map $\Phi \colon W \times F \to F$ defined by $\Phi(t, x) = t c + L_a(x)$, with kernel $K = \{(t, x) \in W \times F : L_a(x) = t c\}$. Every nonempty fiber of $\Phi$ is a translate of $K$, hence has cardinality $|K|$. Since $|\operatorname{im}(\Phi)| \le |F|$, fiberwise counting gives
+\[
+  2^s |F| = |W \times F| = |\operatorname{im}(\Phi)| \cdot |K| \le |F| \cdot |K|,
+\]
+whence $|K| \ge 2^s$. Because $c \neq 0$, each $x \in F$ determines $t = L_a(x)/c$ uniquely, so the projection $(t, x) \mapsto x$ maps $K$ injectively into $U$, giving $|U| \ge |K| \ge 2^s$. If $a \neq 0$, then $|\ker(L_a)| \le 2^{s-1} < 2^s \le |U|$; any $x \in U \setminus \ker(L_a)$ satisfies $L_a(x) = t c \neq 0$, forcing $t \in W \setminus \{0\}$ and $x \neq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly-degree}]
+Fix $m \ge 2$ and $F = \FF_q$ with $q = 2^e \ge 2^{m-1}$. We construct by induction on $r \in \{2, \dots, m\}$ a family $\F_r = \{R_r(P) : P \in F^r\}$ of $q^r$ distinct $K_r$-element sets such that:
+\begin{enumerate}[nosep,leftmargin=*]
+  \item $\F_r$ is $3$-sunflower-free;
+  \item $1 \le |R_r(P) \cap R_r(P')| \le D_r$ for all distinct $P, P' \in F^r$;
+  \item every ground point belongs to at most $q^{r-1}$ members of $\F_r$.
+\end{enumerate}
+
+For the base case $r = 2$, take the $t = 1$ construction of Proposition~\ref{prop:cap2-lb} over $F = \FF_{2^e}$, which has $K_2 = 3q$, $D_2 = 2$ (all pairwise intersections equal $2$), and maximum point multiplicity $q$ (graph points and slope markers have multiplicity $q$; pair markers have multiplicity $2 \le q$).
+
+Now suppose $\F_s$ has been constructed for some $2 \le s \le m - 1$, and set $r = s + 1$. Since $2^s \le 2^{m-1} \le q$, choose an $\FF_2$-linear subspace $W \subseteq F$ of cardinality $2^s$ (so $|W \setminus \{0\}| = 2^s - 1$). Write each label in $F^{s+1}$ as $P = (a, c) \in F^s \times F$, and give row $R_{s+1}(a, c)$ four disjointly tagged blocks:
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Linear charts:} $(\mathrm{lin}, t, x, t^{-1} L_a(x) + c)$ for $t \in W \setminus \{0\}$ and $x \in F^\times$ ($(2^s - 1)(q - 1)$ elements);
+  \item \textbf{Artin--Schreier quadratic charts:} $(\mathrm{quad}, t, z, v + v^2 + c^2)$ where $v = t^{-1} L_a(z)$, for $t \in W \setminus \{0\}$ and $z \in F$ ($(2^s - 1) q$ elements);
+  \item \textbf{Single auxiliary height fiber:} an isomorphic copy of $R_s(a)$ placed in a fresh namespace tagged by $(\mathrm{fib}, c)$ ($K_s$ elements);
+  \item \textbf{Vertical pair markers:} $(\mathrm{vert}, a, \{c, c'\})$ for all $c' \in F \setminus \{c\}$ ($q - 1$ elements).
+\end{itemize}
+Every row $R_{s+1}(a, c)$ has exact cardinality
+\[
+  K_{s+1} = (2^s - 1)(q - 1) + (2^s - 1) q + K_s + (q - 1) = K_s + (2^{s+1} - 1) q - 2^s,
+\]
+which solves directly from $K_2 = 3q$ to $K_m = (2^{m+1} - m - 3) q - (2^m - 4) \le (2^{m+1} - 5) q < 2^{m+1} q$. From $R_{s+1}(a, c)$ one recovers $a$ from any vertical marker and $c^2$ (hence $c$) from $(\mathrm{quad}, t, 0, c^2)$, so the $q^{s+1}$ rows are distinct.
+
+\emph{Point multiplicities.} Fixing a linear point $(\mathrm{lin}, t, x, y)$ determines $c = y + t^{-1} L_a(x)$ uniquely for each $a \in F^s$ (multiplicity $q^s$). Fixing a quadratic point $(\mathrm{quad}, t, z, y)$ determines $c^2$, hence $c$, uniquely for each $a \in F^s$ (multiplicity $q^s$). Each fiber $(\mathrm{fib}, c)$ contains $q^s$ rows in total, and each vertical marker has multiplicity $2 \le q^s$.
+
+\emph{Pairwise intersections.} Let $P_1 = (a_1, c_1)$ and $P_2 = (a_2, c_2)$ be distinct, and set $(a, c) = (a_1 + a_2, c_1 + c_2) \neq (0, 0)$.
+\begin{itemize}[nosep,leftmargin=*]
+  \item If $a = 0$ and $c \neq 0$, the linear, quadratic, and fiber blocks contribute $0$, leaving precisely the single vertical marker $(\mathrm{vert}, a_1, \{c_1, c_2\})$, so $|R_{s+1}(P_1) \cap R_{s+1}(P_2)| = 1$.
+  \item If $a \neq 0$, the vertical markers are disjoint. For each $t \in W \setminus \{0\}$, the quadratic match condition $(t^{-1} L_a(z)) + (t^{-1} L_a(z))^2 + c^2 = 0$ forces $y = t^{-1} L_a(z)$ to be one of at most $2$ roots of $y^2 + y + c^2 = 0$, each of which has at most $2^{s-1}$ preimages $z \in F$ under $L_a(z) = t y$; hence the quadratic charts contribute at most $(2^s - 1) 2^s$ matches in total.
+  \begin{itemize}[nosep]
+    \item If $c = 0$, the auxiliary fiber contributes between $1$ and $D_s$ matches, and each of the $2^s - 1$ linear charts contributes $|\ker(L_a) \setminus \{0\}| \le 2^{s-1} - 1$ matches, giving total intersection in $\bigl[1,\, D_s + (2^s - 1)(3 \cdot 2^{s-1} - 1)\bigr]$.
+    \item If $c \neq 0$, the auxiliary fiber contributes $0$, while each linear chart $L_a(x) = t c$ contributes at most $2^{s-1}$ matches, and Lemma~\ref{lem:subspace-preimage} guarantees at least one match in the linear block, giving total intersection in $\bigl[1,\, (2^s - 1) \cdot 3 \cdot 2^{s-1}\bigr]$.
+  \end{itemize}
+\end{itemize}
+Thus $1 \le |R_{s+1}(P_1) \cap R_{s+1}(P_2)| \le D_{s+1}$, where
+\[
+  D_2 = 2, \qquad
+  D_{s+1} = \max\Bigl(D_s + (2^s - 1)(3 \cdot 2^{s-1} - 1),\ (2^s - 1) \cdot 3 \cdot 2^{s-1}\Bigr).
+\]
+An immediate induction shows $D_m + 6 \le 2^{2m-1}$ for all $m \ge 2$ (for instance $D_2 = 2$, $D_3 = 18$, $D_4 = 95$, $D_5 = 440$).
+
+\emph{$3$-sunflower-freeness.} Suppose for contradiction that three distinct rows $P_i = (a_i, c_i)$ ($i = 1, 2, 3$) form a $3$-sunflower. No two can share the same $a$-coordinate (their vertical marker is private to them), and no two can share the same $c$-coordinate (their auxiliary fiber intersection has size $\ge 1$, forcing the third row into the same fiber and producing a $3$-sunflower in $\F_s$). Hence $a_1, a_2, a_3$ are pairwise distinct and $c_1, c_2, c_3$ are pairwise distinct.
+
+Put $a = a_2 + a_1 \neq 0$, $b = a_3 + a_1 \neq 0$, $c = c_2 + c_1 \neq 0$, $c' = c_3 + c_1 \neq 0$, and $\lambda = c'/c \in F \setminus \{0, 1\}$. Let $U = \{x \in F : \exists\, t \in W,\ L_a(x) = t c\}$. By Lemma~\ref{lem:subspace-preimage}, $|U| \ge 2^s > 2^{s-1} \ge |\ker(L_a)|$. For every $x \in U \setminus \ker(L_a)$, letting $t \in W \setminus \{0\}$ satisfy $L_a(x) = t c$, we have $x \neq 0$ and $(\mathrm{lin}, t, x, t^{-1} L_{a_1}(x) + c_1) \in R_{s+1}(P_1) \cap R_{s+1}(P_2) = R_{s+1}(P_1) \cap R_{s+1}(P_3)$, which forces $L_b(x) = t c' = \lambda t c = \lambda L_a(x)$ and hence $L_{b + \lambda a}(x) = 0$. Picking any $x_0 \in U \setminus \ker(L_a)$, every $k \in \ker(L_a)$ also satisfies $x_0 + k \in U \setminus \ker(L_a)$, so by additivity $L_{b + \lambda a}(k) = L_{b + \lambda a}(x_0 + k) + L_{b + \lambda a}(x_0) = 0$. Therefore $L_{b + \lambda a}$ vanishes on all $|U| \ge 2^s$ elements of $U$. Because $\deg(L_{b + \lambda a}) \le 2^{s-1} < 2^s$, this forces $b = \lambda a$.
+
+Thus $P_1, P_2, P_3$ lie on the affine line $P(\rho) = P_1 + \rho(a, c)$ at the three distinct parameters $\rho_1 = 0$, $\rho_2 = 1$, $\rho_3 = \lambda$. For any $\rho, \rho' \in F$, $t \in W \setminus \{0\}$, and $z \in F$, writing $y = t^{-1} L_a(z)$ and $Q_t(P; z) = t^{-1} L_{a(P)}(z) + (t^{-1} L_{a(P)}(z))^2 + c(P)^2$, direct expansion in characteristic $2$ yields
+\begin{equation}\label{eq:bin-quad-col}
+  Q_t(P(\rho); z) + Q_t(P(\rho'); z) = (\rho + \rho')\bigl(y + (\rho + \rho')(y + c)^2\bigr).
+\end{equation}
+Since $(\rho_1 + \rho_2) + (\rho_1 + \rho_3) + (\rho_2 + \rho_3) = 0$, Lemma~\ref{lem:as-pigeonhole} applied to $H_c = \{v + c v^2 : v \in F\}$ yields a permutation $(i, j, \ell)$ of $(1, 2, 3)$ and $v \in F^\times$ such that $\rho_i + \rho_j = v + c v^2$. Set $y = v^{-1} + c$. If $y = 0$, pick any $t \in W \setminus \{0\}$ and $z = 0$; if $y \neq 0$, Lemma~\ref{lem:subspace-preimage} applied to $y$ in place of $c$ yields $t \in W \setminus \{0\}$ and $z \in F$ with $t^{-1} L_a(z) = y$. Since $y + c = v^{-1}$ and $y = (\rho_i + \rho_j) v^{-2} = (\rho_i + \rho_j)(y + c)^2$, equation~\eqref{eq:bin-quad-col} gives $Q_t(P(\rho_i); z) = Q_t(P(\rho_j); z)$, whereas for $P(\rho_i)$ and $P(\rho_\ell)$ the right-hand side of~\eqref{eq:bin-quad-col} equals
+\[
+  (\rho_i + \rho_\ell)\bigl((\rho_i + \rho_j) + (\rho_i + \rho_\ell)\bigr) v^{-2}
+  = (\rho_i + \rho_\ell)(\rho_j + \rho_\ell) v^{-2} \neq 0.
+\]
+Thus $(\mathrm{quad}, t, z, Q_t(P(\rho_i); z)) \in R_{s+1}(P(\rho_i)) \cap R_{s+1}(P(\rho_j)) \setminus R_{s+1}(P(\rho_\ell))$, contradicting the $3$-sunflower assumption and closing the induction.
+
+\emph{Universal rank and growing-cap bounds.} For any $k \ge 2^{2m}$, let $e = \lfloor \log_2 \lfloor k / 2^{m+1} \rfloor \rfloor \ge m - 1$ and $q = 2^e \ge 2^{m-1}$. Then $K_m(q) < 2^{m+1} q \le k < 2^{m+2} q$. Privately padding the $q^m$ sets of $\F_m$ to exact uniformity $k$ produces a $k$-uniform, $3$-sunflower-free (hence $r$-sunflower-free for all $r \ge 3$) family with pair cap $D_m < 2^{2m-1}$ and cardinality $q^m > (k / 2^{m+2})^m$. Finally, for any $8 \le d \le k/2$, setting $m = \lfloor \frac{1}{2}\log_2(2d)\rfloor \ge 2$ gives $2^{2m-1} \le d < 2^{2m+1}$, $2^{2m} \le 2d \le k$, and $2^{m+2} \le 4\sqrt{2d}$, yielding $M_r(k, d) \ge M_r(k, 2^{2m-1}) > (k / (4\sqrt{2d}))^m$; similarly, for $k \ge 16$ and $m = \lfloor \frac{1}{2}\log_2 k\rfloor \ge 2$, $2^{2m-1} \le \lfloor k/2 \rfloor$ and $2^{m+2} \le 4\sqrt{k}$ yield $M_r(k, \lfloor k/2\rfloor) > (\sqrt{k}/4)^m$.
+\end{proof}
+
+\subsection{Comparison with an odd-characteristic linearized Reed--Solomon variant}
+\label{subsec:odd-char}
+
+An earlier odd-characteristic inductive construction (verified at $m = 4$ over $\FF_7$ and $\FF_{49}$ in \texttt{scripts/verify\_four\_parameter\_stage.py}) achieves smaller concrete caps at $m = 4$ (e.g.\ $D_4 = 66$ over $\FF_7$ vs.\ $D_4 = 95$ above, or $85$ when seeding Theorem~\ref{thm:poly-degree} at $r = 3$ with Theorem~\ref{thm:cap8}) at the expense of superexponential asymptotic cap growth $D_m \le (4m)^{m-1}$. We briefly record its kernel-sum mechanism for completeness.
 
 \begin{lemma}[Linearized kernel-sum bound]\label{lem:kernel-sum}
 Let $p$ be a prime, $q = p^e$, $F = \FF_q$, and $s \ge 1$ with $2s - 1 \le p - 1$. Choose $H = 2s - 1$ elements $\HH_s \subseteq F^\times$ representing distinct cosets of $(F^\times)^{p-1}$. For $a = (a_0, \dots, a_{s-1}) \in F^s$ and $h \in \HH_s$, define the $\FF_p$-linear map $L_{a,h} \colon F \to F$ by
@@ -527,7 +692,7 @@ Consider the $q$-power Frobenius map $\phi_q(X) = X^q$, which is an $F$-linear (
 Because $F^\times$ is cyclic of order $q - 1$, the homomorphism $x \mapsto x^{(q-1)/(p-1)}$ from $F^\times$ onto $\FF_p^\times$ has kernel exactly $(F^\times)^{p-1}$. Thus the eigenvalues $\zeta_h = h^{(q-1)/(p-1)} \in \FF_p^\times$ are pairwise distinct across $h \in \HH_s$. Eigenspaces of a linear operator for distinct eigenvalues are linearly independent, so the subspaces $\lambda_h \ker(L_{a,h})$ ($h \in \HH_s$) form a direct sum inside the $\FF_p$-vector space $Z(P_a)$. Since $a \neq 0$, $P_a$ is a nonzero polynomial of degree at most $p^{s-1}$, whence $|Z(P_a)| \le p^{s-1}$ and $\dim_{\FF_p} Z(P_a) \le s - 1$. This proves~\eqref{eq:kernel-sum}. Since each non-bijective chart contributes at least $1$ to~\eqref{eq:kernel-sum}, at least $(2s - 1) - (s - 1) = s$ charts are bijective.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:poly-degree}]
+\begin{proof}[Sketch of the odd-characteristic variant]
 Fix $m \ge 2$ and an odd prime $p$ with $p - 1 \ge 2m - 3$, and let $q = p^e$ ($e \ge 1$) and $F = \FF_q$. Fix a nonsquare $\eta \in F^\times$. We construct by induction on $r \in \{2, 3, \dots, m\}$ a family $\F_r = \{R_r(x) : x \in F^r\}$ of $q^r$ distinct $K_r$-element sets such that:
 \begin{enumerate}[nosep,leftmargin=*]
   \item $\F_r$ is $3$-sunflower-free;
@@ -604,11 +769,13 @@ From~\eqref{eq:K-rec}, $K_m \le A_m q$ where $A_2 = 3$ and $A_{s+1} = \ell_s(2s 
 \end{proof}
 
 %=============================================================================
-\section{Cap-Free Recurring-Pair Clique Bound}
+\section{Cap-Free Recurring-Pair and Recurring-$t$-Tuple Clique Bounds}
 \label{sec:recurring}
 %=============================================================================
 
-We now prove Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}, following the exact argument formalized in \texttt{RecurringPairs.lean}. Let $\F$ be an $r$-sunflower-free family ($r \ge 3$) of $N = |\F|$ distinct sets of size at most $k \ge 1$, and fix an integer $L \ge 1$. Call an unordered pair $\{x,y\}$ of distinct ground points \emph{infrequent} if $\pairdeg(x,y) \le L$, and \emph{frequent} if $\pairdeg(x,y) > L$. Recall that $w_L = w_L(\F)$ is the maximum size of a subset $C \subseteq A$ ($A \in \F$) whose every pair of distinct elements is frequent.
+\subsection{Recurring pairs: proof of Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}}
+
+We first prove Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}, following the exact argument formalized in \texttt{RecurringPairs.lean}. Let $\F$ be an $r$-sunflower-free family ($r \ge 3$) of $N = |\F|$ distinct sets of size at most $k \ge 1$, and fix an integer $L \ge 1$. Call an unordered pair $\{x,y\}$ of distinct ground points \emph{infrequent} if $\pairdeg(x,y) \le L$, and \emph{frequent} if $\pairdeg(x,y) > L$. Recall that $w_L = w_L(\F)$ is the maximum size of a subset $C \subseteq A$ ($A \in \F$) whose every pair of distinct elements is frequent.
 
 Define two hypergraphs of obstructions on the vertex set $\F$:
 \begin{itemize}[nosep,leftmargin=*]
@@ -679,6 +846,46 @@ which is~\eqref{eq:recurring-sharp}. Setting $L = 1$ eliminates the term $(L-1)/
 Bell, Chueluecha, and Warnke~\cite{bcw2021} give $S_r(w) \le (C r \log(w+2))^w$ for an absolute constant $C$, and any constant-base bound $S_r(w) \le C_r^w$ (such as~\cite{openai2026}) plugs directly into~\eqref{eq:recurring-L1} to yield $|\F| \le 4(r-1)^2 k^2 C_r^{2 w_1(\F)}$ (which is at most $k^2 B_r^{w_1(\F)}$ with $B_r = 4(r-1)^2 C_r^2$ whenever $\F$ contains a nonempty set, so $w_1 \ge 1$, and holds trivially when $\F \subseteq \{\emptyset\}$). Conversely, since $w_1(\F) \le k$ for every family of sets of size at most $k$ and $k^2 \le 3^k$ for all $k \ge 1$, any bound $|\F| \le k^2 B_r^{w_1(\F)}$ immediately implies $S_r(k) \le k^2 B_r^k \le (3 B_r)^k$.
 \end{proof}
 
+\subsection{Generalization to recurring $t$-tuples: proof of Theorem~\ref{thm:recurring-tuples}}
+
+We now generalize the subsampling-and-signature method to $t$-tuples ($t \ge 2$), following \texttt{RecurringTuples.lean}. Write $S(t, s)$ for the Stirling number of the second kind (number of set partitions of $[t] := \{1, \dots, t\}$ into $s$ nonempty blocks) and $B(t) = \sum_{s=1}^t S(t, s)$ for the $t$-th Bell number. Inducting on $t$ by removing $t + 1$ from a partition of $[t + 1]$ (each partition of $[t]$ has at most $t$ blocks, hence at most $t + 1$ lifts) gives $B(t) \le t!$, while $S(t, t) = 1$ gives $\sum_{s=1}^{t-1} S(t, s) = B(t) - 1 \le t! - 1$.
+
+For each $s \in \{1, \dots, t\}$, let $M_{s+1}$ denote the collection of $(s + 1)$-subsets $Q \subseteq \F$ admitting a member $A \in Q$, a $t$-subset $T \subseteq A$ with $\operatorname{deg}_t(T) \le L$, and a surjection $\psi \colon T \twoheadrightarrow Q \setminus \{A\}$ satisfying $x \in \psi(x)$ for all $x \in T$.
+
+\begin{lemma}[Uniform $t$-tuple obstruction counts]\label{lem:tuple-counts}
+For every $s \in \{1, \dots, t\}$,
+\[
+  t!\, |M_{s+1}| \le S(t, s)\, L N^s k^t.
+\]
+In particular, $t!\, |M_{t+1}| \le L N^t k^t$.
+\end{lemma}
+
+\begin{proof}
+Consider the set $\mathcal{W}$ of tuples $(P, B, x, A)$ where $P$ is a partition of $[t]$ into $s$ nonempty blocks, $B \colon [t] \to \F$ is constant on each block of $P$ and takes $s$ distinct values, $x \colon [t] \to U$ is injective with $x_i \in B_i \cap A$ for all $i \in [t]$, $A \in \F \setminus B([t])$, and $\operatorname{deg}_t(x([t])) \le L$. Each $Q \in M_{s+1}$ with witness $(A, T, \psi)$ contributes at least $t!$ distinct tuples to $\mathcal{W}$ (one for every bijection $x \colon [t] \xrightarrow{\sim} T$, taking $B_i = \psi(x_i)$ and $P$ to be the fiber partition of $B$), and $Q = \{A\} \cup B([t])$ recovers $Q$ uniquely; thus $t!\,|M_{s+1}| \le |\mathcal{W}|$. Conversely, we may choose $P$ in $S(t, s)$ ways, the values of $B$ on the $s$ blocks of $P$ in at most $N^s$ ways, each $x_i \in B_i$ in at most $k^t$ ways total, and $A \in \F$ containing $x([t])$ in at most $L$ ways. Thus $|\mathcal{W}| \le S(t, s) L N^s k^t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recurring-tuples}]
+Set $w = w_L^{(t)}(\F)$ and note $S_r(w) \ge 1$. If $N \le L k^t$, the bound~\eqref{eq:recurring-tuples} holds trivially since $\frac{t!}{t!-1}(r - 1) S_r(w) \ge 2$. Assume now $N > L k^t$, and define
+\[
+  p = \frac{1}{k\bigl(L N^{t-1}\bigr)^{1/t}} \in (0, 1].
+\]
+Then $p^t L N^{t-1} k^t = 1$ and $(p N)^t = N / (L k^t) > 1$, so $p N > 1$. Retaining each set of $\F$ independently with probability $p$ yields a random subsample $\mathcal{S} \subseteq \F$. Let $X_{s+1}$ be the number of obstructions in $M_{s+1}$ contained in $\mathcal{S}$. By linearity of expectation and Lemma~\ref{lem:tuple-counts}:
+\begin{itemize}[nosep,leftmargin=*]
+  \item For $s = t$: $p^{t+1} |M_{t+1}| \le \frac{1}{t!} p^{t+1} L N^t k^t = \frac{1}{t!} (p N)$.
+  \item For $1 \le s \le t - 1$: writing $m = t - 1 - s \ge 0$, we have $(p^{s+1} L N^s k^t)(p N)^m = p^t L N^{t-1} k^t = 1$ and $(p N)^m \ge 1$, so $p^{s+1} L N^s k^t \le 1$ and $p^{s+1} |M_{s+1}| \le S(t, s) / t!$.
+\end{itemize}
+Summing over $s = 1, \dots, t - 1$ using $\sum_{s=1}^{t-1} S(t, s) = B(t) - 1$ yields
+\[
+  \E\Bigl[|\mathcal{S}| - \sum_{s=1}^t X_{s+1}\Bigr]
+  \ge \left(1 - \frac{1}{t!}\right) p N - \frac{B(t) - 1}{t!}.
+\]
+Pick a deterministic subsample $\mathcal{S} \subseteq \F$ achieving at least this expectation, and delete one set from every surviving obstruction in $\bigcup_{s=1}^t M_{s+1}$ inside $\mathcal{S}$ to obtain a clean subfamily $\mathcal{S}' \subseteq \mathcal{S}$ with $|\mathcal{S}'| \ge (1 - \frac{1}{t!}) p N - \frac{B(t) - 1}{t!}$. For any $A \in \mathcal{S}'$ and any $t$-subset $T \subseteq \sig_{\mathcal{S}'}(A)$, picking for each $x \in T$ a witness $\psi(x) \in \mathcal{S}' \setminus \{A\}$ containing $x$ produces $Q = \{A\} \cup \psi(T) \subseteq \mathcal{S}'$ of size $s + 1$ ($1 \le s \le t$); since $\mathcal{S}'$ avoids $M_{s+1}$, this forces $\operatorname{deg}_t(T) > L$, hence $|\sig_{\mathcal{S}'}(A)| \le w$. The exact same fibre and private-padding argument as in Lemma~\ref{lem:clean} therefore gives $|\mathcal{S}'| \le (r - 1) S_r(w)$. Multiplying through by $\frac{t!}{t!-1}$ gives
+\[
+  p N \le \frac{t!}{t! - 1}(r - 1) S_r(w) + \frac{B(t) - 1}{t! - 1},
+\]
+and raising both sides to the $t$-th power (using $(p N)^t = N / (L k^t)$) yields the first inequality of~\eqref{eq:recurring-tuples}. The remaining two inequalities follow immediately from $B(t) \le t!$ and $\frac{t!}{t!-1} \le 2$ ($t \ge 2$).
+\end{proof}
+
 %=============================================================================
 \section{Formal Verification, Provenance, and Open Problems}
 \label{sec:verification}
@@ -686,37 +893,40 @@ Bell, Chueluecha, and Warnke~\cite{bcw2021} give $S_r(w) \le (C r \log(w+2))^w$ 
 
 \subsection{Machine verification and provenance}
 
-The three core theorems of Sections~\ref{sec:cap3}, \ref{sec:cap8}, and~\ref{sec:recurring} are formally machine-checked in Lean~4 (\texttt{v4.37.0-rc1}) with Mathlib in the accompanying repository (\texttt{lean/SunflowerCrownJewels/}), with zero \texttt{sorry}, zero custom axioms, and audited via \texttt{\#print axioms} to depend exclusively on Lean's three standard foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
+All main unconditional theorems of Sections~\ref{sec:cap3}--\ref{sec:recurring} are formally machine-checked in Lean~4 (\texttt{v4.37.0-rc1}) with Mathlib in the accompanying repository (\texttt{lean/SunflowerCrownJewels/}), with zero \texttt{sorry}, zero custom axioms, and audited via \texttt{\#print axioms} to depend exclusively on Lean's three standard foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
 \begin{itemize}[nosep,leftmargin=*]
   \item \texttt{CapThree.lean}: \texttt{card\_le\_of\_pairCap\_two} (Eq.~\eqref{eq:trivial-hitting}) and \texttt{card\_le\_of\_pairCap\_three} (Theorem~\ref{thm:cap3});
+  \item \texttt{IntervalCap.lean}: \texttt{card\_le\_of\_pairCap} (Corollary~\ref{cor:general-ub}), \texttt{card\_le\_of\_pairInterInInterval\_step}, \texttt{card\_le\_of\_pairInterInInterval\_width\_two}, \texttt{card\_le\_cap\_four\_no\_singletons}, \texttt{card\_le\_cap\_six\_min\_three} (Theorem~\ref{thm:interval}), and \texttt{exists\_quadratic\_interval\_all\_ranks} (Proposition~\ref{prop:cap2-lb});
   \item \texttt{CubicCapEight.lean}: \texttt{exists\_cubic\_cap\_eight\_field}, \texttt{exists\_cubic\_cap\_eight\_pow\_two}, and \texttt{exists\_cubic\_cap\_eight\_all\_ranks} (Theorem~\ref{thm:cap8});
-  \item \texttt{RecurringPairs.lean}: \texttt{card\_le\_recurring\_pairs\_sharp}, \texttt{card\_le\_recurring\_pairs}, and \texttt{card\_le\_recurring\_pairs\_one} (Theorem~\ref{thm:recurring}).
+  \item \texttt{BinaryPolyDegree.lean}: \texttt{exists\_binary\_poly\_degree\_field}, \texttt{exists\_binary\_poly\_degree\_pow\_two}, \texttt{exists\_binary\_poly\_degree\_all\_ranks}, \texttt{exists\_binary\_growing\_cap}, and \texttt{exists\_binary\_diagonal\_superpoly} (Theorem~\ref{thm:poly-degree});
+  \item \texttt{RecurringPairs.lean}: \texttt{card\_le\_recurring\_pairs\_sharp}, \texttt{card\_le\_recurring\_pairs}, and \texttt{card\_le\_recurring\_pairs\_one} (Theorem~\ref{thm:recurring});
+  \item \texttt{RecurringTuples.lean}: \texttt{card\_le\_recurring\_tuples\_sharp}, \texttt{card\_le\_recurring\_tuples}, and \texttt{card\_le\_recurring\_tuples\_nat} (Theorem~\ref{thm:recurring-tuples}).
 \end{itemize}
-In addition, the finite-field linearized kernel bound and the four-parameter stage $m = 4$ of Theorem~\ref{thm:poly-degree} (over $\FF_7$ and $\FF_{49}$), together with Proposition~\ref{prop:cap2-lb} and the characteristic-$5$ mixing cap-$8$ construction, are independently verified by standalone Python scripts (\texttt{scripts/verify\_cubic\_cap8.py}, \texttt{scripts/verify\_four\_parameter\_stage.py}).
+In addition, finite instances of Theorems~\ref{thm:interval}, \ref{thm:poly-degree}, and~\ref{thm:recurring-tuples}, the single-exponential greedy constants, the odd-characteristic $m = 4$ variant over $\FF_7$ and $\FF_{49}$, and the characteristic-$5$ mixing cap-$8$ construction are independently verified by standalone Python scripts (\texttt{scripts/verify\_interval\_cap.py}, \texttt{scripts/verify\_binary\_poly\_degree.py}, \texttt{scripts/verify\_recurring\_tuples.py}, \texttt{scripts/verify\_cubic\_cap8.py}, \texttt{scripts/verify\_four\_parameter\_stage.py}).
 
 \medskip
-\noindent\textbf{Provenance and scope.} The mathematical ideas, constructions, proof drafts, and Lean~4 formalizations in this repository were developed with substantial AI assistance (ChatGPT/Codex and Gemini). While the Lean~4 proofs guarantee the logical correctness of Theorems~\ref{thm:cap3}, \ref{thm:cap8}, and~\ref{thm:recurring} relative to their formalized definitions, independent expert mathematical review and definitive historical-priority verification across the classical $\Delta$-system and $L$-intersecting literature remain open.
+\noindent\textbf{Provenance and scope.} The mathematical ideas, constructions, proof drafts, and Lean~4 formalizations in this repository were developed with substantial AI assistance (ChatGPT/Codex and Gemini). While the Lean~4 proofs guarantee the logical correctness of all formalized theorems relative to their formalized definitions, independent expert mathematical review and definitive historical-priority verification across the classical $\Delta$-system and $L$-intersecting literature remain open.
 
 \subsection{Open problems}
 
 \begin{problem}[The superquadratic cap threshold]\label{prob:threshold}
-Determine the smallest integer $d_0 \in \{4, 5, 6, 7, 8\}$ such that $M_3(k, d_0) = \omega(k^2)$. In particular, is $M_3(k, 4) = O(k^2)$, or even $M_3(k, 4) = o(k^3)$? Conversely, does there exist a superquadratic $3$-sunflower-free construction at cap $6$ or $7$?
+Determine the smallest integer $d_0(3) \in \{4, 5, 6, 7, 8\}$ such that $M_3(k, d_0(3)) = \omega(k^2)$. In particular, is $M_3(k, 4) = O(k^2)$, or even $M_3(k, 4) = o(k^3)$? Conversely, does there exist a superquadratic $3$-sunflower-free construction at cap $6$ or $7$?
 \end{problem}
 
-\begin{problem}[Exponent growth with the pair cap]\label{prob:exponent}
+\begin{problem}[Exponent growth and intermediate-cap regime]\label{prob:exponent}
 For fixed $d \ge 4$, determine the polynomial growth exponent $\alpha(d) = \limsup_{k \to \infty} \frac{\log M_3(k, d)}{\log k}$. Corollary~\ref{cor:general-ub} and Theorem~\ref{thm:poly-degree} currently yield
 \[
-  \Omega\left(\frac{\log d}{\log\log d}\right) \le \alpha(d) \le d - 1.
+  \left(\frac{1}{2} - o(1)\right)\log_2 d \le \alpha(d) \le d - 1.
 \]
-Can $D_m$ in Theorem~\ref{thm:poly-degree} be reduced to polynomial (or linear) in $m$, or can the upper bound $O_d(k^{d-1})$ be improved?
+Can $D_m$ in Theorem~\ref{thm:poly-degree} be reduced from $O(4^m)$ to $O(2^m)$, polynomial, or linear in $m$ (which would yield $\alpha(d) \ge (1 - o(1))\log_2 d$, $\alpha(d) \ge d^c$, or $\alpha(d) = \Omega(d)$), or can the upper bound $O_d(k^{d-1})$ be improved for $d \ge 4$? More broadly, in the intermediate regime $d = k^\alpha$ ($0 < \alpha < 1$) between Corollary~\ref{cor:general-ub} (which beats Chizewer's exponential bound up to $d = o(k / \log k)$) and Chizewer~\cite[Question~1.7]{chizewer2024}, does $M_3(k, d) \le (C k / d)^{c d}$ hold?
 \end{problem}
 
-\begin{problem}[Higher petal counts]\label{prob:higher-r}
-Does there exist an absolute constant $d$ independent of $r$ such that $M_r(k, d) = \omega(k^2)$ for every fixed $r \ge 3$ (or for $r = 4$), or does the superquadratic threshold cap grow with $r$? Note that Theorem~\ref{thm:cap3} holds for all fixed $r \ge 3$, whereas Theorems~\ref{thm:cap8} and~\ref{thm:poly-degree} forbid $3$-sunflowers only.
+\begin{problem}[Higher petal counts and $r$-dependence]\label{prob:higher-r}
+By monotonicity $M_3(k, d) \le M_r(k, d)$, Theorems~\ref{thm:cap3} and~\ref{thm:cap8} imply that the superquadratic threshold $d_0(r) := \min\{d : M_r(k, d) = \omega(k^2)\}$ is nonincreasing in $r$ and satisfies $4 \le \dots \le d_0(4) \le d_0(3) \le 8$. Does $d_0(r)$ strictly drop below $d_0(3)$ as $r$ grows---in particular, is $M_4(k, 4) = \omega(k^2)$ (or $M_r(k, 4) = \omega(k^2)$ for some fixed $r$), even if $M_3(k, 4) = O(k^2)$? Separately, Theorem~\ref{thm:cap3} achieves single-exponential $r$-dependence $O(r^3 4^r k^2)$ (optimal for hereditary pairwise-disjointness arguments); can it be sharpened further to $\mathrm{poly}(r)\, k^2$?
 \end{problem}
 
-\begin{problem}[Sharpening recurring-pair clique bounds]\label{prob:w1}
-By Theorem~\ref{thm:recurring} and Corollary~\ref{cor:recurring-equiv}, combining~\eqref{eq:recurring-L1} with a constant-base bound $S_r(w) \le C_r^w$~\cite{openai2026} forces $|\F| = 2^{o(k)}$ whenever $w_1(\F) = o(k)$. Can the exponent $2 w_1(\F)$ in~\eqref{eq:recurring-L1} be tightened to $w_1(\F)$, or can $w_L(\F)$ be quantitatively linked to the maximum pairwise intersection size (cf.\ Chizewer~\cite[Question~1.7]{chizewer2024})?
+\begin{problem}[Sharpening recurring-clique bounds]\label{prob:w1}
+By Theorems~\ref{thm:recurring} and~\ref{thm:recurring-tuples} together with a constant-base bound $S_r(w) \le C_r^w$~\cite{openai2026}, $|\F| = 2^{o(k)}$ whenever $w_1(\F) = o(k)$, and $|\F| = O_{r,t,w}(L k^t)$ whenever $w_L^{(t)}(\F) = O(1)$. Can the exponent $2 w_1(\F)$ in~\eqref{eq:recurring-L1} (or $t w_L^{(t)}(\F)$ in~\eqref{eq:recurring-tuples}) be tightened to $w_1(\F)$ (which requires going beyond $M_3$-deletion, since Proposition~\ref{prop:cap2-lb} already attains $\alpha(\F, M_3) = \Theta(\sqrt{N}/k)$), or can $w_L^{(t)}(\F)$ be quantitatively linked to the maximum pairwise intersection size (cf.\ Chizewer~\cite[Question~1.7]{chizewer2024})?
 \end{problem}
 
 %=============================================================================

@@ -40,6 +40,13 @@ jobs:
           import SunflowerCrownJewels
           #print axioms SunflowerCrownJewels.CapThree.card_le_of_pairCap_two
           #print axioms SunflowerCrownJewels.CapThree.card_le_of_pairCap_three
+          #print axioms SunflowerCrownJewels.IntervalCap.card_le_of_pairCap
+          #print axioms SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_step
+          #print axioms SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_width_two
+          #print axioms SunflowerCrownJewels.IntervalCap.card_le_cap_four_no_singletons
+          #print axioms SunflowerCrownJewels.IntervalCap.card_le_cap_six_min_three
+          #print axioms SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_field
+          #print axioms SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_all_ranks
           #print axioms SunflowerCrownJewels.OverlapMoment.weighted_turan
           #print axioms SunflowerCrownJewels.OverlapMoment.exists_frequent_point_three
           #print axioms SunflowerCrownJewels.OverlapMoment.exists_frequent_point_general
@@ -47,9 +54,17 @@ jobs:
           #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_sharp
           #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs
           #print axioms SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one
+          #print axioms SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_sharp
+          #print axioms SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples
+          #print axioms SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_nat
           #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_field
           #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_pow_two
           #print axioms SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks
+          #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_field
+          #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_pow_two
+          #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks
+          #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap
+          #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly
           EOF
 
           set -o pipefail
@@ -62,6 +77,13 @@ jobs:
           expected = [
               "SunflowerCrownJewels.CapThree.card_le_of_pairCap_two",
               "SunflowerCrownJewels.CapThree.card_le_of_pairCap_three",
+              "SunflowerCrownJewels.IntervalCap.card_le_of_pairCap",
+              "SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_step",
+              "SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_width_two",
+              "SunflowerCrownJewels.IntervalCap.card_le_cap_four_no_singletons",
+              "SunflowerCrownJewels.IntervalCap.card_le_cap_six_min_three",
+              "SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_field",
+              "SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_all_ranks",
               "SunflowerCrownJewels.OverlapMoment.weighted_turan",
               "SunflowerCrownJewels.OverlapMoment.exists_frequent_point_three",
               "SunflowerCrownJewels.OverlapMoment.exists_frequent_point_general",
@@ -69,9 +91,17 @@ jobs:
               "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_sharp",
               "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs",
               "SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one",
+              "SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_sharp",
+              "SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples",
+              "SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_nat",
               "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_field",
               "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_pow_two",
               "SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks",
+              "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_field",
+              "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_pow_two",
+              "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks",
+              "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap",
+              "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly",
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -121,6 +151,9 @@ jobs:
 
       - name: Run Python verification scripts
         run: |
+          python3 scripts/verify_interval_cap.py
+          python3 scripts/verify_binary_poly_degree.py
+          python3 scripts/verify_recurring_tuples.py
           python3 scripts/verify_mate_checks.py
           python3 scripts/verify_exceptional_density.py
           python3 scripts/verify_cubic_cap8.py

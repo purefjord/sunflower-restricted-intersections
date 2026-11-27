@@ -10,19 +10,43 @@ formalizations:
     preprint: preprints/restricted-intersection-sunflowers/main.tex
     preprint_results:
       - Equation (1) (M_r(k, 2) <= (r-1)^3 k^2)
-      - Theorem 1.2 (M_r(k, 3) = O_r(k^2) for all r >= 3, k >= 1)
+      - Theorem 1.2 (9 M_r(k, 3) <= 4 (4^{r-1} - 1) (4(r-1)^3 + 1) k^2 = O(r^3 4^r k^2); M_3(k, 3) <= 220 k^2)
     module: SunflowerCrownJewels.CapThree
     file: lean/SunflowerCrownJewels/CapThree.lean
     theorems:
       - name: SunflowerCrownJewels.CapThree.card_le_of_pairCap_two
-        line: 241
+        line: 243
       - name: SunflowerCrownJewels.CapThree.card_le_of_pairCap_three
-        line: 957
+        line: 1066
+
+  - id: shifted-interval-ceilings
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Proposition 1.3 (M_r(k, 2) > k^2 / 36 for k >= 6 and shifted matching lower bound)
+      - Corollary 1.4 (M_r(k, d) = O_{r,d}(k^{d-1}) with single-exponential r-dependence for all r >= 3, d >= 3, k >= 1)
+      - Theorem 1.5 (Single-exponential-r shifted cap-interval reduction for d < (sqrt(t)+1)^2; M_r(k, {0,t,t+1,t+2}) = Theta_{r,t}(k^2); M_3(k, {0,2,3,4}) <= 4231 k^2; M_r(k, {0,3,4,5,6}) = O_r(k^3))
+    module: SunflowerCrownJewels.IntervalCap
+    file: lean/SunflowerCrownJewels/IntervalCap.lean
+    theorems:
+      - name: SunflowerCrownJewels.IntervalCap.card_le_of_pairCap
+        line: 56
+      - name: SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_step
+        line: 463
+      - name: SunflowerCrownJewels.IntervalCap.card_le_of_pairInterInInterval_width_two
+        line: 579
+      - name: SunflowerCrownJewels.IntervalCap.card_le_cap_four_no_singletons
+        line: 646
+      - name: SunflowerCrownJewels.IntervalCap.card_le_cap_six_min_three
+        line: 687
+      - name: SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_field
+        line: 1087
+      - name: SunflowerCrownJewels.IntervalCap.exists_quadratic_interval_all_ranks
+        line: 1113
 
   - id: cubic-cap-eight-construction
     preprint: preprints/restricted-intersection-sunflowers/main.tex
     preprint_results:
-      - Theorem 1.5 (Explicit F_{2^m} cap-8 3-sunflower-free family of size q^3; M_3(k, 8) > ((k+4)/12)^3 for all k >= 20)
+      - Theorem 1.6 (Explicit F_{2^m} cap-8 3-sunflower-free family of size q^3; M_r(k, 8) > ((k+4)/12)^3 for all r >= 3, k >= 20)
     module: SunflowerCrownJewels.CubicCapEight
     file: lean/SunflowerCrownJewels/CubicCapEight.lean
     theorems:
@@ -33,10 +57,28 @@ formalizations:
       - name: SunflowerCrownJewels.CubicCapEight.exists_cubic_cap_eight_all_ranks
         line: 1370
 
+  - id: binary-poly-degree-construction
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Theorem 1.7 (Characteristic-2 subspace construction: M_r(k, 2^{2m-1}) > (k / 2^{m+2})^m for all r >= 3, m >= 2, k >= 2^{2m}; growing-cap bound M_r(k, d) > (k / (4 sqrt(2d)))^m for 8 <= d <= k/2; half-rank diagonal bound M_r(k, k/2) > (sqrt(k)/4)^m for k >= 16)
+    module: SunflowerCrownJewels.BinaryPolyDegree
+    file: lean/SunflowerCrownJewels/BinaryPolyDegree.lean
+    theorems:
+      - name: SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_field
+        line: 1420
+      - name: SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_pow_two
+        line: 1484
+      - name: SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks
+        line: 1508
+      - name: SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap
+        line: 1641
+      - name: SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly
+        line: 1701
+
   - id: recurring-pairs-clique-bound
     preprint: preprints/restricted-intersection-sunflowers/main.tex
     preprint_results:
-      - Theorem 1.7 (Cap-free recurring-pair clique bound and sharp L = 1 integer corollary)
+      - Theorem 1.8 (Cap-free recurring-pair clique bound and sharp L = 1 integer corollary)
     module: SunflowerCrownJewels.RecurringPairs
     file: lean/SunflowerCrownJewels/RecurringPairs.lean
     theorems:
@@ -46,6 +88,20 @@ formalizations:
         line: 943
       - name: SunflowerCrownJewels.RecurringPairs.card_le_recurring_pairs_one
         line: 970
+
+  - id: recurring-tuples-clique-bound
+    preprint: preprints/restricted-intersection-sunflowers/main.tex
+    preprint_results:
+      - Theorem 1.10 (Cap-free recurring t-tuple clique bound via Bell numbers B(t) <= t! for all r >= 3, t >= 2, L >= 1)
+    module: SunflowerCrownJewels.RecurringTuples
+    file: lean/SunflowerCrownJewels/RecurringTuples.lean
+    theorems:
+      - name: SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_sharp
+        line: 797
+      - name: SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples
+        line: 1100
+      - name: SunflowerCrownJewels.RecurringTuples.card_le_recurring_tuples_nat
+        line: 1134
 
   - id: overlap-moment-criterion
     preprint: preprints/overlap-moment-criterion/erdos20_review_note.tex
