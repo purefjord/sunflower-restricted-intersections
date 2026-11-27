@@ -26,7 +26,22 @@ A complete index of the manuscripts, Lean 4 formalizations, finite verification 
     * Lean 4: [`RecurringPairs.lean`](lean/SunflowerCrownJewels/RecurringPairs.lean) (`card_le_recurring_pairs_sharp`, `card_le_recurring_pairs`, `card_le_recurring_pairs_one`), [`RecurringTuples.lean`](lean/SunflowerCrownJewels/RecurringTuples.lean) (`card_le_recurring_tuples_sharp`, `card_le_recurring_tuples`, `card_le_recurring_tuples_nat`)
     * Python check: [`scripts/verify_recurring_tuples.py`](scripts/verify_recurring_tuples.py)
 
-### 1.2 An Overlap-Moment Criterion for Sunflowers *(Companion Note)*
+### 1.2 Structural Rigidity of Cap-Four Sunflower-Free Set Families
+* **Directory:** [`preprints/cap-four-rigidity/`](preprints/cap-four-rigidity/)
+* **PDF (auto-built from `main`):** [cap_four_rigidity.pdf](https://github.com/purefjord/sunflower-restricted-intersections/releases/download/latest-papers/cap_four_rigidity.pdf)
+* **LaTeX source:** [`preprints/cap-four-rigidity/main.tex`](preprints/cap-four-rigidity/main.tex)
+* **Contents:**
+  * **Theorems 2.1, 2.3 & 2.4; Lemma 2.2** — Exact cap-4 factorial-moment defect identity, triangle-free disjointness dichotomy, unique balanced bipartite point-link graphon limit $`W_{\mathrm{bip}}`$ ($`2/3`$ across, $`0`$ within), and spectral $`C_3/C_4`$ cycle supersaturation ($`\frac{9}{4}(\frac{2}{81}-\bar{t}_4) \le \bar{t}_3 \le 3(\frac{2}{81}-\bar{t}_4)`$, $`\liminf \bar{k} S_1 \ge \frac{81}{4}\varepsilon^2`$).
+    * Lean 4: [`CapFourRigidity.lean`](lean/SunflowerCrownJewels/CapFourRigidity.lean) (`cap_four_moment_defect_identity`, `exists_subfamily_small_disj_or_intersecting`, `spectral_cycle_supersaturation`, `spectral_cycle_multiplicity_two`)
+  * **Theorems 3.1, 3.3 & 3.6; Propositions 3.4 & 3.5** — Finite Graham–Pollak defect inequality $`\sum_{i \neq j}(L(i,j)-1)^2 \ge \frac{n^2}{h+1} - n`$ & biclique bound $`h \ge n - 1`$, two-orbit cap-four quadratic ceiling $`M_3^{\text{2-orbit}}(k,4) = O(k^2)`$ (plus incidence-transitive variant and symmetric supersaturation $`\liminf k S_1 \ge 1/324`$), and matching explicit two-orbit $`\{1, 4\}`$ construction of size $`q^2`$ over $`\mathbb{F}_q`$ ($`q \equiv 3 \bmod 4`$) padded to all ranks $`k \ge 14`$.
+    * Lean 4: [`CapFourRigidity.lean`](lean/SunflowerCrownJewels/CapFourRigidity.lean) (`graham_pollak_defect_ineq`, `graham_pollak_biclique_partition`, `exists_two_orbit_one_four_field`, `exists_two_orbit_one_four_all_ranks`)
+  * **Theorems 4.1, 4.3, 4.4 & 4.5** — Four-set multiplicity bound $`72|\mathcal{C}|^2 \le d\bigl(|\mathcal{F}|\binom{k}{2}\bigr)^2`$ ($`|\mathcal{F}| = O(k^2\sqrt{\max(1,D)})`$), cap-free variable-intersection bound $`(r-1)|\mathcal{F}| \le 4k((r-1)+(k-1)(t-1))`$, $`|\mathcal{I}(\mathcal{F})| \ge |\mathcal{F}| - 1`$ distinct realized intersections, and uniform $`5/9`$ global row-retention lower bound.
+    * Lean 4: [`CapFourRigidity.lean`](lean/SunflowerCrownJewels/CapFourRigidity.lean) (`card_fourInter_le_of_pair_multiplicity`, `card_le_of_min_inter_and_pair_codegree`, `card_realized_intersections_ge`)
+  * **Theorems 5.1, 5.3, 5.4 & 5.6; Proposition 5.2; Corollary 5.5** — Odd-conflict $`3`$-sunflower-freeness and finite zero-conflict clique bound $`|\mathcal{F}| \le 2^k \omega(H)`$, signed energy $`B`$ dichotomy (diverging rank vs.\ four-point tournament sink test), exact subset-parity identity & sharp $`m=2`$ private-subset bound ($`3 S_{\mathrm{odd}} \le 2 S_{\mathrm{all}} + S_{\mathrm{priv,odd}}`$, giving $`\frac{1+2\gamma}{3} - o(1)`$ private-triple fraction), and explicit $`\mathbb{F}_{3^e}/\mathbb{F}_{2^b}`$ balanced point-link model with $`\Theta(k^2)`$ private triples per row.
+    * Lean 4: [`CapFourRigidity.lean`](lean/SunflowerCrownJewels/CapFourRigidity.lean) (`sunflowerFree_of_odd_sign_conflicts`, `subset_parity_identity`, `private_odd_subset_bound`, `card_le_two_pow_mul_zeroConflict_clique`)
+    * Python checks: [`scripts/verify_cap4_rigidity.py`](scripts/verify_cap4_rigidity.py), [`scripts/verify_two_orbit_symmetry.py`](scripts/verify_two_orbit_symmetry.py), [`scripts/verify_point_link_triples.py`](scripts/verify_point_link_triples.py)
+
+### 1.3 An Overlap-Moment Criterion for Sunflowers *(Companion Note)*
 * **Directory:** [`preprints/overlap-moment-criterion/`](preprints/overlap-moment-criterion/)
 * **PDF (auto-built from `main`):** [erdos20_review_note.pdf](https://github.com/purefjord/sunflower-restricted-intersections/releases/download/latest-papers/erdos20_review_note.pdf) (also committed locally at [`erdos20_review_note.pdf`](preprints/overlap-moment-criterion/erdos20_review_note.pdf))
 * **LaTeX source:** [`preprints/overlap-moment-criterion/erdos20_review_note.tex`](preprints/overlap-moment-criterion/erdos20_review_note.tex)
@@ -44,14 +59,14 @@ A complete index of the manuscripts, Lean 4 formalizations, finite verification 
 * **Documentation:** [`lean/README.md`](lean/README.md)
 * **Machine-readable catalogue:** [`lean/formalization.yaml`](lean/formalization.yaml)
 * **Toolchain:** `leanprover/lean4:v4.37.0-rc1` (with Mathlib pinned in [`lean/lake-manifest.json`](lean/lake-manifest.json))
-* **Audit status:** 27 headline theorems audited automatically in CI (`.github/workflows/ci.yml`), zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+* **Audit status:** 42 headline theorems audited automatically in CI (`.github/workflows/ci.yml`), zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
 ---
 
 ## 3. Finite Verification Scripts
 
 * **Directory:** [`scripts/`](scripts/) ([full index](scripts/README.md))
-* Covers shifted cap-interval discriminants and constructions, characteristic-2 subspace arbitrary-degree and growing-cap constructions ($`m = 2, 3, 4`$), Bell/Stirling recurring $`t`$-tuple obstruction counts and single-exponential-$`r`$ constants, odd-char linearized $`m = 4`$ checks, finite-field forced-mate identities, degree-$`(2p-1)`$ resonance, char-5 cap-8 mixing and deletions, signed two-sided point links, two-orbit symmetry & Graham–Pollak defect checks, shuffled cubic charts, Zykov link extrema, projective normal curves, and singleton-core survival. All 13 scripts run in CI.
+* Covers shifted cap-interval discriminants and constructions, characteristic-2 subspace arbitrary-degree and growing-cap constructions ($`m = 2, 3, 4`$), Bell/Stirling recurring $`t`$-tuple obstruction counts and single-exponential-$`r`$ constants, cap-four defect identity / spectral supersaturation / multiplicity / signed clique checks, odd-char linearized $`m = 4`$ checks, finite-field forced-mate identities, degree-$`(2p-1)`$ resonance, char-5 cap-8 mixing and deletions, signed two-sided point links, two-orbit symmetry & Graham–Pollak defect checks, shuffled cubic charts, Zykov link extrema, projective normal curves, and singleton-core survival. All 14 scripts run in CI.
 
 ---
 

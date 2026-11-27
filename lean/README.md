@@ -12,7 +12,7 @@ lake exe cache get   # fetch prebuilt Mathlib .olean cache
 lake build           # compile and check all modules
 ```
 
-To audit the exact axiom footprint of all 27 headline theorems:
+To audit the exact axiom footprint of all 42 headline theorems:
 
 ```bash
 lake env lean --stdin <<'EOF'
@@ -44,6 +44,21 @@ import SunflowerCrownJewels
 #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks
 #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap
 #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly
+#print axioms SunflowerCrownJewels.CapFourRigidity.cap_four_moment_defect_identity
+#print axioms SunflowerCrownJewels.CapFourRigidity.exists_subfamily_small_disj_or_intersecting
+#print axioms SunflowerCrownJewels.CapFourRigidity.spectral_cycle_supersaturation
+#print axioms SunflowerCrownJewels.CapFourRigidity.spectral_cycle_multiplicity_two
+#print axioms SunflowerCrownJewels.CapFourRigidity.graham_pollak_defect_ineq
+#print axioms SunflowerCrownJewels.CapFourRigidity.graham_pollak_biclique_partition
+#print axioms SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_field
+#print axioms SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_all_ranks
+#print axioms SunflowerCrownJewels.CapFourRigidity.card_fourInter_le_of_pair_multiplicity
+#print axioms SunflowerCrownJewels.CapFourRigidity.card_le_of_min_inter_and_pair_codegree
+#print axioms SunflowerCrownJewels.CapFourRigidity.card_realized_intersections_ge
+#print axioms SunflowerCrownJewels.CapFourRigidity.sunflowerFree_of_odd_sign_conflicts
+#print axioms SunflowerCrownJewels.CapFourRigidity.subset_parity_identity
+#print axioms SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound
+#print axioms SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
 EOF
 ```
 
@@ -61,3 +76,4 @@ See [`formalization.yaml`](formalization.yaml) for the machine-readable mapping 
 * [`SunflowerCrownJewels/RecurringTuples.lean`](SunflowerCrownJewels/RecurringTuples.lean): Generalization of `RecurringPairs` to arbitrary `t`-tuples (`t ≥ 2`), proving `B(t) ≤ t!`, uniform Stirling-partition obstruction counts `t! * |M_{s+1}| ≤ S(t, s) * L * |F|^s * k^t`, and `|F| ≤ L k^t (t!/(t!-1) * (r-1) S_r + (B(t)-1)/(t!-1))^t ≤ L k^t (2(r-1)S_r + 1)^t`.
 * [`SunflowerCrownJewels/CubicCapEight.lean`](SunflowerCrownJewels/CubicCapEight.lean): Characteristic-2 finite-field geometry and index-2 Artin–Schreier subgroup pigeonhole lemma, explicit `(6q - 4)`-uniform cap-8 `3`-sunflower-free family of size `q^3` over any binary field `F` (`|F| ≥ 4`), instantiation on `GaloisField 2 m` (`m ≥ 2`), and privately padded universal lower bound `(k + 4)^3 < 12^3 * |F|` for all `k ≥ 20`.
 * [`SunflowerCrownJewels/BinaryPolyDegree.lean`](SunflowerCrownJewels/BinaryPolyDegree.lean): Characteristic-2 subspace-scaled linearized polynomial construction achieving every fixed polynomial degree `m ≥ 2` at exponential pair cap `D_m ≤ 2^{2m-1} - 6`, width `< 2^{m+1} q`, and max point frequency `≤ 1/q`, yielding `k^m < (2^{m+2})^m * |F|` for all `r ≥ 3`, `m ≥ 2`, `k ≥ 2^{2m}`, plus growing-cap (`8 ≤ d ≤ k/2`) and half-rank diagonal (`d = k/2`) superpolynomial lower bounds.
+* [`SunflowerCrownJewels/CapFourRigidity.lean`](SunflowerCrownJewels/CapFourRigidity.lean): Fifteen finite structural rigidity theorems for cap-four sunflower-free families: exact cap-4 factorial-moment defect identity, triangle-free disjointness dichotomy, spectral `C_3`/`C_4` cycle supersaturation and multiplicity-two thresholds, finite Graham–Pollak defect inequality and biclique partition bound, symmetric two-orbit `{1, 4}` quadratic construction over `𝔽_q` (`q ≡ 3 mod 4`) and all ranks `k ≥ 14` with explicit transitive ground automorphisms, four-set multiplicity bound (`72 |C|^2 ≤ d (|F| C(k,2))^2`), variable-intersection finite bound, `m - 1` distinct realized pair intersections, odd-conflict 3-sunflower-freeness, exact subset-parity double-counting identity, sharp `m = 2` private-subset bound (`3 S_odd ≤ 2 S_all + S_{priv,odd}`), and finite signed zero-conflict clique inequality (`|F| ≤ 2^k ω(H)`).

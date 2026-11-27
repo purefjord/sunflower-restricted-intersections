@@ -121,3 +121,46 @@ formalizations:
         line: 1314
       - name: SunflowerCrownJewels.OverlapMoment.sunflower_bound_of_missing_theorem_E
         line: 1335
+
+  - id: cap-four-structural-rigidity
+    preprint: preprints/cap-four-rigidity/main.tex
+    preprint_results:
+      - Theorem 2.1 & Lemma 2.2 (Exact cap-4 factorial-moment defect identity and triangle-free disjointness dichotomy)
+      - Theorem 2.4(1) & Proposition 3.5 (Spectral C_3 / C_4 cycle supersaturation and multiplicity-two threshold t_3 >= 1/36, t_4 <= 1/72)
+      - Theorem 3.1 (Finite Graham-Pollak defect inequality and classical biclique partition bound h >= n - 1)
+      - Theorem 3.6 (Symmetric two-orbit {1, 4} quadratic construction over F_q for q = 3 mod 4 and all ranks k >= 14 with explicit transitive ground automorphisms)
+      - Theorems 4.1, 4.3 & 4.4 (Four-set multiplicity bound 72 |C|^2 <= d (|F| C(k,2))^2, variable-intersection finite bound, and m - 1 distinct realized pair intersections)
+      - Theorems 5.1 & 5.4 (Odd-conflict 3-sunflower-freeness, exact subset-parity double-counting identity, sharp m = 2 private-subset bound 3 S_odd <= 2 S_all + S_{priv,odd}, and finite zero-conflict clique bound |F| <= 2^k omega(H))
+    module: SunflowerCrownJewels.CapFourRigidity
+    file: lean/SunflowerCrownJewels/CapFourRigidity.lean
+    theorems:
+      - name: SunflowerCrownJewels.CapFourRigidity.cap_four_moment_defect_identity
+        line: 220
+      - name: SunflowerCrownJewels.CapFourRigidity.exists_subfamily_small_disj_or_intersecting
+        line: 286
+      - name: SunflowerCrownJewels.CapFourRigidity.spectral_cycle_supersaturation
+        line: 392
+      - name: SunflowerCrownJewels.CapFourRigidity.spectral_cycle_multiplicity_two
+        line: 441
+      - name: SunflowerCrownJewels.CapFourRigidity.graham_pollak_defect_ineq
+        line: 648
+      - name: SunflowerCrownJewels.CapFourRigidity.graham_pollak_biclique_partition
+        line: 802
+      - name: SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_field
+        line: 1359
+      - name: SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_all_ranks
+        line: 1652
+      - name: SunflowerCrownJewels.CapFourRigidity.card_fourInter_le_of_pair_multiplicity
+        line: 1697
+      - name: SunflowerCrownJewels.CapFourRigidity.card_le_of_min_inter_and_pair_codegree
+        line: 1853
+      - name: SunflowerCrownJewels.CapFourRigidity.card_realized_intersections_ge
+        line: 2068
+      - name: SunflowerCrownJewels.CapFourRigidity.sunflowerFree_of_odd_sign_conflicts
+        line: 2164
+      - name: SunflowerCrownJewels.CapFourRigidity.subset_parity_identity
+        line: 2305
+      - name: SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound
+        line: 2447
+      - name: SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
+        line: 2470

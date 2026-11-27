@@ -65,6 +65,21 @@ jobs:
           #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks
           #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap
           #print axioms SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly
+          #print axioms SunflowerCrownJewels.CapFourRigidity.cap_four_moment_defect_identity
+          #print axioms SunflowerCrownJewels.CapFourRigidity.exists_subfamily_small_disj_or_intersecting
+          #print axioms SunflowerCrownJewels.CapFourRigidity.spectral_cycle_supersaturation
+          #print axioms SunflowerCrownJewels.CapFourRigidity.spectral_cycle_multiplicity_two
+          #print axioms SunflowerCrownJewels.CapFourRigidity.graham_pollak_defect_ineq
+          #print axioms SunflowerCrownJewels.CapFourRigidity.graham_pollak_biclique_partition
+          #print axioms SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_field
+          #print axioms SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_all_ranks
+          #print axioms SunflowerCrownJewels.CapFourRigidity.card_fourInter_le_of_pair_multiplicity
+          #print axioms SunflowerCrownJewels.CapFourRigidity.card_le_of_min_inter_and_pair_codegree
+          #print axioms SunflowerCrownJewels.CapFourRigidity.card_realized_intersections_ge
+          #print axioms SunflowerCrownJewels.CapFourRigidity.sunflowerFree_of_odd_sign_conflicts
+          #print axioms SunflowerCrownJewels.CapFourRigidity.subset_parity_identity
+          #print axioms SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound
+          #print axioms SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique
           EOF
 
           set -o pipefail
@@ -102,6 +117,21 @@ jobs:
               "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_poly_degree_all_ranks",
               "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_growing_cap",
               "SunflowerCrownJewels.BinaryPolyDegree.exists_binary_diagonal_superpoly",
+              "SunflowerCrownJewels.CapFourRigidity.cap_four_moment_defect_identity",
+              "SunflowerCrownJewels.CapFourRigidity.exists_subfamily_small_disj_or_intersecting",
+              "SunflowerCrownJewels.CapFourRigidity.spectral_cycle_supersaturation",
+              "SunflowerCrownJewels.CapFourRigidity.spectral_cycle_multiplicity_two",
+              "SunflowerCrownJewels.CapFourRigidity.graham_pollak_defect_ineq",
+              "SunflowerCrownJewels.CapFourRigidity.graham_pollak_biclique_partition",
+              "SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_field",
+              "SunflowerCrownJewels.CapFourRigidity.exists_two_orbit_one_four_all_ranks",
+              "SunflowerCrownJewels.CapFourRigidity.card_fourInter_le_of_pair_multiplicity",
+              "SunflowerCrownJewels.CapFourRigidity.card_le_of_min_inter_and_pair_codegree",
+              "SunflowerCrownJewels.CapFourRigidity.card_realized_intersections_ge",
+              "SunflowerCrownJewels.CapFourRigidity.sunflowerFree_of_odd_sign_conflicts",
+              "SunflowerCrownJewels.CapFourRigidity.subset_parity_identity",
+              "SunflowerCrownJewels.CapFourRigidity.private_odd_subset_bound",
+              "SunflowerCrownJewels.CapFourRigidity.card_le_two_pow_mul_zeroConflict_clique",
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -160,6 +190,7 @@ jobs:
           python3 scripts/verify_four_parameter_stage.py
           python3 scripts/verify_point_link_triples.py
           python3 scripts/verify_two_orbit_symmetry.py
+          python3 scripts/verify_cap4_rigidity.py
           python3 scripts/verify_shuffled_cubic_charts.py
 
       - name: Run Node.js verification scripts
@@ -191,6 +222,13 @@ jobs:
           working_directory: preprints/restricted-intersection-sunflowers
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
+      - name: Compile cap-four rigidity manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: preprints/cap-four-rigidity
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
       - name: Compile companion overlap-moment note
         uses: xu-cheng/latex-action@v3
         with:
@@ -202,6 +240,7 @@ jobs:
         run: |
           mkdir -p /tmp/release-pdfs
           cp preprints/restricted-intersection-sunflowers/main.pdf /tmp/release-pdfs/restricted_intersection_sunflowers.pdf
+          cp preprints/cap-four-rigidity/main.pdf /tmp/release-pdfs/cap_four_rigidity.pdf
           cp preprints/overlap-moment-criterion/erdos20_review_note.pdf /tmp/release-pdfs/erdos20_review_note.pdf
 
       - name: Upload compiled PDFs as workflow artifact
@@ -217,7 +256,8 @@ jobs:
         run: |
           NOTES="Automatically compiled PDFs from \`main\` (\`${GITHUB_SHA::7}\`).
 
-          - \`restricted_intersection_sunflowers.pdf\` — Main standalone manuscript
+          - \`restricted_intersection_sunflowers.pdf\` — Main standalone manuscript (cap-three ceiling, shifted intervals, cubic/arbitrary-degree constructions, recurring-tuple reductions)
+          - \`cap_four_rigidity.pdf\` — Standalone cap-four structural rigidity manuscript (point-link graphons, two-orbit symmetry, multiplicities, signed compatibility)
           - \`erdos20_review_note.pdf\` — Companion overlap-moment note"
 
           if gh release view latest-papers >/dev/null 2>&1; then
